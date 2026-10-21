@@ -13,8 +13,19 @@ description: >
 3. Bepaal de volgorde waarin deze skills moeten worden uitgevoerd, rekening houdend met eventuele afhankelijkheden of logische stappen — governance en compliance komen doorgaans vóór technische of inhoudelijke inrichting.
 4. Geef een geordende lijst terug met de relevante skills. Gebruik per skill dit formaat:
    - Titel als: `**[nummer]. [Skillnaam]** — *[wanneer uitvoeren, in 3–6 woorden]*`
+   - **Wat doet deze skill** *([Type output])*: twee à drie zinnen in gewone taal, gebaseerd op de kolom **Wat doet deze skill?** in de tabel onderaan, maar volledig toegespitst op de use case. Volg dit patroon:
+     1. Begin met *"Deze skill gaat na …"* of *"Deze skill checkt of …"* en benoem wat er concreet wordt getoetst voor déze assistent.
+     2. Beschrijf daarna het resultaat: *"Het resultaat is …"* (of *"Je krijgt …"*) — het tastbare product dat de gebruiker in handen krijgt en voor wie het bedoeld is.
+     3. Gebruik namen en details uit de use case: de naam van de assistent, de organisatie, de doelgroep, de bronnen, de talen, de betrokken functionarissen. Vermijd jargon en vakafkortingen zonder uitleg.
    - **Waarom relevant**: koppel expliciet aan de use case — benoem het concrete gegeven (bijv. "de assistent verwerkt BSN-nummers", "het gaat om vergunningverlening", "burgers zien de interface") dat de skill noodzakelijk maakt.
-   - **Waarmee helpt deze skill**: gebruik het format `([Type output] )[beschrijving]` op basis van de tabel in de sectie **Beschikbare skills** onderaan dit bestand. Pas de beschrijving aan op de specifieke use case.
+
+   Voorbeeld (use case: VacciChat, een meertalige vaccinatiechatbot van GGD Rotterdam-Rijnmond):
+
+   > **1. IAMA** — *vóór de bouw starten*
+   >
+   > **Wat doet deze skill** *(Controlelijst + Wegwijzer)*: Deze skill gaat na of de chatbot grondrechten van burgers raakt (privacy, non-discriminatie, toegang tot gezondheidszorg). Je beantwoordt screeningvragen en het resultaat is een ingevuld toetsingsdossier voor de FG en juridisch adviseur van de GGD.
+   >
+   > **Waarom relevant**: …
 
    Sluit de lijst af met een **Niet aanbevolen** sectie voor skills die je hebt overwogen maar niet relevant acht. Gebruik per skill één bulletpoint:
    - `- **[Skillnaam]** — [één zin waarom niet van toepassing op deze use case]`
@@ -42,19 +53,19 @@ description: >
 
 Roep een skill aan met de **skillnaam**. In een plugin-installatie kan die worden voorafgegaan door de pluginnaam (bijv. `plugin-skills:iama`).
 
-| Skill | Skillnaam | Type output | Waarmee helpt deze skill? |
+| Skill | Skillnaam | Type output | Wat doet deze skill? |
 |---|---|---|---|
-| IAMA — Grondrechten & Juridische Toetsing | `iama` | Controlelijst + Wegwijzer | Antwoorden op screeningvragen, een dossieropzet, en doorverwijzing naar de FG en juridisch adviseur |
-| EU AI Act — Hoog-Risico Classificatie | `ai-act-high-risk` | Risico-oordeel + Wegwijzer | Een onderbouwde keuze voor laag/hoog risico of verboden, een lijst verplichtingen, en doorverwijzing naar juridische afdeling |
-| Privacy & Anonimisering | `privacy-anonimisering` | Bouwadvies + Controlelijst | Een dataopzet met twee losse lagen, keuzes over AVG-grondslag, en regels voor hoeveel gegevens je mag tonen |
-| Algoritmeregister Publicatie | `algoritmeregister-publicatie` | Inleverdocument | Een ingevuld registratieformulier (tekst + JSON), klaar om te uploaden, plus een lijstje met wat nog ontbreekt |
-| WCAG Toegankelijkheid | `wcag-accessibility` | Controlelijst | Een gecontroleerde interface met testresultaten voor contrast, toetsenbord en schermlezer, plus een plan voor de toegankelijkheidsverklaring |
-| Organisatie Huisstijl | `organisatie-huisstijl` | Bouwadvies | Een tokenbestand met kleuren, lettertype en logo van de organisatie, gekoppeld aan de interface |
-| Kleinste Model per Taak | `kleinste-model-per-taak` | Bouwadvies | Een configuratiebestand waarin per taak staat welk model je gebruikt |
-| Menselijke Controle | `menselijke-controle` | Bouwadvies + Controlelijst | Een menselijk toezichtplan met escalatiepad, override-bediening in de UI, logboek van menselijke beslissingen, en een RACI-matrix voor verantwoordelijkheden |
-| Monitoring, Evaluatie en LLMOps | `llmops-monitoring` | Bouwadvies + Controlelijst | Een observability-opzet met Langfuse, RAGAS-kwaliteitsscores (faithfulness, answer relevancy, context precision, context recall), tokenbudgetten per toepassing, en een feedbackloop vanuit productie |
-| RAG Pijplijn | `rag-pijplijn` | Bouwadvies | Een volledig RAG-pipeline ontwerp met chunking, embeddings, hybrid retrieval en bronvermelding, afgestemd op overheidsgebruik |
-| RAG Evaluatie | `rag-evaluatie` | Validatietool + Golden dataset | Een golden dataset, gesplitste retrieval- en generatiemetrieken (RAGAS), en een offline evaluatiepijplijn als CI-gate |
+| IAMA — Grondrechten & Juridische Toetsing | `iama` | Wegwijzer + Controlelijst | Gaat na of de assistent grondrechten van burgers raakt (bijv. privacy, non-discriminatie, toegang tot dienstverlening). Je beantwoordt screeningvragen; het resultaat is een ingevuld toetsingsdossier voor de FG en juridisch adviseur van de organisatie. |
+| EU AI Act — Hoog-Risico Classificatie | `ai-act-high-risk` | Wegwijzer + Risico-oordeel| Checkt of de assistent onder de hoog-risico categorie van de EU AI Act valt. Je krijgt een classificatie met onderbouwing en, als het hoog risico is, een concrete lijst verplichtingen waaraan de organisatie vóór go-live moet voldoen. |
+| Privacy & Anonimisering | `privacy-anonimisering` | Bouwadvies + Controlelijst | Gaat na welke persoonsgegevens de assistent verwerkt en of dat AVG-proof is. Concreet advies over welke grondslag van toepassing is, wat er geanonimiseerd moet worden en wat de assistent niet mag bewaren van gebruikerssessies. |
+| Menselijke Controle | `menselijke-controle` | Bouwadvies + Controlelijst | Checkt of er een werkend vangnet is als de assistent een fout antwoord geeft. Het resultaat is een escalatieprotocol: wie in de organisatie wordt gewaarschuwd, hoe een medewerker kan ingrijpen en wie verantwoordelijk is voor correcties. |
+| RAG Pijplijn | `rag-pijplijn` | Bouwadvies | Gaat na hoe de assistent zijn antwoorden ophaalt uit officiële bronnen. Het resultaat is een blauwdruk voor de technische pipeline: hoe documenten worden opgesplitst en doorzocht, en hoe elk antwoord terugverwijst naar een officiële bron. |
+| RAG Evaluatie | `rag-evaluatie` | Validatietool + Golden dataset | Checkt hoe goed de assistent vragen beantwoordt. Je bouwt een testset van echte vragen en meet automatisch of antwoorden kloppen en uit de juiste bron komen — als aantoonbaar bewijs van kwaliteit vóór uitrol. |
+| Monitoring, Evaluatie en LLMOps | `llmops-monitoring` | Bouwadvies + Controlelijst | Gaat na of er zicht is op de kwaliteit van de assistent ná uitrol. Het resultaat is een dashboard waarmee de organisatie continu volgt welke antwoorden slecht scoren, waar de assistent vastloopt en hoe dat wordt verbeterd. |
+| WCAG Toegankelijkheid | `wcag-accessibility` | Controlelijst | Checkt of de interface bruikbaar is voor mensen met een beperking, lage digitale vaardigheid of afhankelijkheid van een schermlezer. Het resultaat is een toegankelijkheidsverklaring die de organisatie wettelijk verplicht is te publiceren. |
+| Organisatie Huisstijl | `organisatie-huisstijl` | Bouwadvies | Gaat na of de assistent visueel herkenbaar is als dienst van de organisatie. Het resultaat is een configuratiebestand met de kleuren, het lettertype en het logo van de organisatie, direct gekoppeld aan de interface. |
+| Kleinste Model per Taak | `kleinste-model-per-taak` | Bouwadvies | Checkt of voor elke deeltaak van de assistent het juiste (en niet onnodig dure) AI-model wordt gebruikt. Het resultaat is een configuratiebestand dat per taak het meest passende model toekent. |
+| Algoritmeregister Publicatie | `algoritmeregister-publicatie` | Inleverdocument | Gaat na of de assistent correct is geregistreerd in het Algoritmeregister van de Nederlandse overheid. Het resultaat is een ingevuld registratieformulier, klaar om te uploaden op het moment van go-live. |
 
 ## Afsluiting
 
