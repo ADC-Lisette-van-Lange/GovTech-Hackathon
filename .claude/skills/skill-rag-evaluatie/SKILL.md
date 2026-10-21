@@ -1,63 +1,63 @@
 ---
 name: rag-evaluatie
-description: "Use this skill whenever a developer is building, testing, tuning, or trying to trust a Retrieval-Augmented Generation (RAG) solution and needs to know whether it actually works — separating whether retrieval finds the right sources from whether the generated answer is correct and grounded. It covers building a RAG golden dataset (questions with ideal answers AND expected sources), retrieval metrics versus generation/faithfulness metrics, LLM-judges (kept simple and calibrated against humans), and offline validation as a CI gate before production. Triggers include 'evaluate RAG', 'RAG evaluation', 'RAGAS', 'faithfulness', 'groundedness', 'hallucination', 'retrieval recall', 'retrieval precision', 'golden dataset', 'LLM judge', 'offline evaluation', 'context precision', 'context recall', or any work measuring or improving the quality of a retrieval-augmented assistant. Pair it with the rag-pijplijn skill, which builds the pipeline this skill measures."
+description: "Gebruik deze skill wanneer een ontwikkelaar een Retrieval-Augmented Generation (RAG)-oplossing bouwt, test, afstemt of wil kunnen vertrouwen, en moet weten of die echt werkt — door te scheiden tussen de vraag of retrieval de juiste bronnen vindt en de vraag of het gegenereerde antwoord correct en gegrond is. De skill behandelt het opbouwen van een RAG golden dataset (vragen met ideale antwoorden EN verwachte bronnen), retrievalmetrics versus generatie- en faithfulness-metrics, LLM-judges (eenvoudig gehouden en gekalibreerd op mensen) en offline validatie als CI-gate voor productie. Triggers zijn onder meer 'evaluate RAG', 'RAG evaluation', 'RAGAS', 'faithfulness', 'groundedness', 'hallucination', 'retrieval recall', 'retrieval precision', 'golden dataset', 'LLM judge', 'offline evaluation', 'context precision', 'context recall' of elk werk dat de kwaliteit van een retrieval-augmented assistent meet of verbetert. Combineer deze skill met `skill-rag-pijplijn`, die de pijplijn bouwt die hier gemeten wordt."
 ---
 
-# Evaluating a RAG solution
+# Een RAG-oplossing evalueren
 
-You cannot claim a RAG system is good without measuring it, and a demo that works proves almost nothing — a single prompt change can silently break ten other questions. This skill makes RAG quality measurable. Its central principle: **evaluate retrieval and generation separately.** "Did the system fetch the right sources?" and "is the generated answer correct and grounded in them?" are different questions with different failure modes — a right answer drawn from the wrong sources, and a wrong answer despite the right sources, both need catching, and only a split evaluation finds them.
+Je kunt niet beweren dat een RAG-systeem goed is zonder het te meten, en een demo die werkt bewijst bijna niets — één promptwijziging kan stilletjes tien andere vragen breken. Deze skill maakt RAG-kwaliteit meetbaar. Het centrale principe: **evalueer retrieval en generatie afzonderlijk.** "Haalt het systeem de juiste bronnen op?" en "is het gegenereerde antwoord correct en daarop gegrond?" zijn verschillende vragen met verschillende faalmodi — een goed antwoord uit de verkeerde bron en een fout antwoord ondanks de juiste bron moeten allebei worden onderschept, en alleen een gesplitste evaluatie laat dat zien.
 
-## The golden dataset is the foundation
+## De golden dataset is de basis
 
-Everything here rests on a curated **golden dataset**: questions with their ideal answers — and, for RAG specifically, the **expected sources/chunks per question**, so you can score retrieval on its own. Key practices (detail in `references/golden-dataset.md`):
+Alles rust hier op een samengestelde **golden dataset**: vragen met hun ideale antwoorden — en, specifiek voor RAG, de **verwachte bronnen/chunks per vraag**, zodat je retrieval apart kunt scoren. Belangrijke werkwijzen (uitgewerkt in `references/golden-dataset.md`):
 
-- **Seed from what exists.** If the assistant replaces a manual process, start from historical Q&A pairs, curated cases, or past email answers — don't build from zero.
-- **Experts author the edge cases.** A set of only average questions measures only the easy part; exceptions, sensitive situations, and legal edges reveal where the assistant breaks.
-- **Expand with AI, but validate every sample with a human.** An LLM can generate paraphrases and variants, but an unreviewed generated set tests the model that made it, not reality.
-- **Add the expected sources per question.** Map which documents/chunks *should* be retrieved for each input — this is what lets you evaluate retrieval independently of the final answer.
-- **Treat it as a living document, versioned like code.** Feed production failures back in; version the set with PR review so you always know what you're comparing against. Document ownership in a RACI matrix and build it with diverse stakeholders (engineers can't do it alone).
+- **Begin met wat er al is.** Vervangt de assistent een handmatig proces, start dan met historische Q&A-paren, gecureerde casussen of eerdere e-mailantwoorden — begin niet vanaf nul.
+- **Laat experts de edge cases schrijven.** Een set met alleen gemiddelde vragen meet alleen het makkelijke deel; uitzonderingen, gevoelige situaties en juridische randen laten zien waar de assistent breekt.
+- **Breid uit met AI, maar laat elk sample door een mens valideren.** Een LLM kan parafrases en varianten genereren, maar een ongereviewde gegenereerde set test het model dat hem maakte, niet de werkelijkheid.
+- **Voeg de verwachte bronnen per vraag toe.** Leg vast welke documenten/chunks *zouden moeten* worden opgehaald voor elke input — dat maakt het mogelijk retrieval los van het eindantwoord te evalueren.
+- **Behandel de dataset als een levend document, geversioneerd als code.** Voer productiefouten terug in; versioneer de set via PR-review zodat je altijd weet waarmee je vergelijkt. Leg eigenaarschap vast in een RACI-matrix en bouw de set met diverse stakeholders (engineers kunnen dit niet alleen).
 
-Start from `templates/rag-golden-dataset.example.yaml`.
+Start met `templates/rag-golden-dataset.example.yaml`.
 
-## Two layers of metrics
+## Twee lagen metrics
 
-Score the two halves separately (definitions and tooling in `references/metrics-and-judges.md`):
+Scoor beide helften apart (definities en tooling in `references/metrics-and-judges.md`):
 
-- **Retrieval** — did it fetch the right chunks? Recall@k and precision@k against the expected sources, plus ranking measures (MRR, nDCG) and context precision/recall. This is independent of the language model.
-- **Generation** — given the retrieved context, is the answer **faithful/grounded** (no claims beyond the evidence), **relevant**, and **correct**? Faithfulness/groundedness is the direct measure of hallucination.
+- **Retrieval** — haalde het de juiste chunks op? Recall@k en precision@k tegen de verwachte bronnen, plus rankingmaten (MRR, nDCG) en context precision/recall. Dit staat los van het taalmodel.
+- **Generatie** — gegeven de opgehaalde context, is het antwoord **faithful/gegrond** (geen claims buiten het bewijs), **relevant** en **correct**? Faithfulness/groundedness is de directe maat voor hallucinatie.
 
-Splitting them tells you *where* to fix: weak retrieval metrics → tune chunking/embeddings/hybrid/rerank (the `rag-pijplijn` skill); good retrieval but weak faithfulness → tune the grounding prompt or the generation model.
+Door ze te scheiden weet je *waar* je moet repareren: zwakke retrievalmetrics → tune chunking/embeddings/hybrid/rerank (de `rag-pijplijn` skill); goede retrieval maar zwakke faithfulness → tune de grounding-prompt of het generatiemodel.
 
-## LLM-judges for scale (calibrated, not blind)
+## LLM-judges op schaal (gekalibreerd, niet blind)
 
-Humans can't grade thousands of answers a day; LLM-judges can — if you keep them honest:
+Mensen kunnen niet duizenden antwoorden per dag beoordelen; LLM-judges wel — als je ze eerlijk houdt:
 
-- **Keep scoring simple — prefer binary** (good / not good) with a clear definition. Five-point scales sound precise but measure unreliably.
-- **One judge, one task.** A judge asked to assess correctness, tone, and compliance at once is inconsistent; one judge per dimension is better and explainable.
-- **Calibrate against humans.** Have a QA analyst and the judge score the same sample (~100 cases) and adjust the judge prompt until they converge — an uncalibrated judge is a random meter.
-- **Aggregate runs** (or multiple models) to cut stochastic noise.
-- **Use judges to surface edge cases, not as the sole arbiter** — they flag the doubtful cases that a human then adjudicates, keeping human review manageable (ties to the `menselijke-controle` skill).
-- **Version judge prompts as code** (Git, PR review) — a judge prompt is measurement instrumentation; changing it shifts all historical metrics.
-- **Use existing frameworks**: RAGAS gives faithfulness, answer relevancy, context precision and context recall out of the box; DeepEval integrates into CI/CD; Langfuse/LangWatch add tracing with judges. Start there rather than building your own.
+- **Houd scoring eenvoudig — bij voorkeur binair** (goed / niet goed) met een heldere definitie. Vijfpuntsschalen lijken precies, maar meten onbetrouwbaarder.
+- **Eén judge, één taak.** Een judge die tegelijk correctheid, toon en compliance moet beoordelen, wordt inconsistent; één judge per dimensie is beter en uitlegbaar.
+- **Kalibreer tegen mensen.** Laat een QA-analist en de judge dezelfde steekproef (~100 cases) scoren en pas de judge-prompt aan totdat ze convergeren — een ongekalibreerde judge is een willekeurige meter.
+- **Aggegreer runs** (of gebruik meerdere modellen) om stochastische ruis te verminderen.
+- **Gebruik judges om twijfelgevallen boven water te halen, niet als enige scheidsrechter** — ze markeren de twijfelgevallen die daarna door een mens worden beoordeeld, zodat menselijke review beheersbaar blijft (sluit aan op de `menselijke-controle` skill).
+- **Versioneer judge-prompts als code** (Git, PR-review) — een judge-prompt is meetinstrumentatie; een wijziging verschuift alle historische metrics.
+- **Gebruik bestaande frameworks**: RAGAS levert faithfulness, answer relevancy, context precision en context recall out of the box; DeepEval integreert in CI/CD; Langfuse/LangWatch voegen tracing met judges toe. Begin daarmee in plaats van iets eigens te bouwen.
 
-## Offline validation as a CI gate
+## Offline validatie als CI-gate
 
-- **Start small in PoC** — 20–50 representative questions with ideal answers already catch regressions. Waiting for a perfect dataset is an excuse not to start.
-- **Automate it and gate on it.** Run the offline evals on every prompt, model, or index change *before* production — this is the minimum CI pipeline for an LLM system; manual runs get skipped on busy days.
-- **Keep the eval set out of any training/fine-tuning data**, or you test the model on data it has already seen.
-- **Offline vs. online**: offline dominates in PoC/pilot and stays a gate in production; online (real-user signals) becomes the continuous compass in production. Both at once in PoC is overkill; online-only in production is irresponsible.
+- **Begin klein in de PoC** — 20–50 representatieve vragen met ideale antwoorden vangen al regressies af. Wachten op een perfecte dataset is een excuus om niet te beginnen.
+- **Automatiseer het en maak er een gate van.** Draai de offline-evals op elke prompt-, model- of indexwijziging *vóór* productie — dit is de minimale CI-pijplijn voor een LLM-systeem; handmatige runs worden op drukke dagen overgeslagen.
+- **Houd de evalset buiten alle training- of fine-tuningdata**, anders test je op data die het model al heeft gezien.
+- **Offline versus online**: offline domineert in PoC/pilot en blijft een gate in productie; online (echte gebruikerssignalen) wordt in productie het continue kompas. Beide tegelijk in een PoC is overkill; alleen online in productie is onverantwoord.
 
-## Close the loop from production
+## Sluit de lus vanuit productie
 
-Capture negative signals (thumbs-down, rejected actions, complaints), label them, add them to the golden dataset, and use them to sharpen both the pipeline and the judges. An evaluation set that doesn't grow with reality is outdated within months.
+Vang negatieve signalen op (duimpje omlaag, afgewezen acties, klachten), label ze, voeg ze toe aan de golden dataset en gebruik ze om zowel de pijplijn als de judges aan te scherpen. Een evaluatieset die niet meegroeit met de werkelijkheid is binnen enkele maanden verouderd.
 
-## How this fits the rest of the library
+## Hoe dit past in de rest van de bibliotheek
 
-- **`rag-pijplijn`** — the pipeline this skill measures; the metrics here point straight back to its knobs.
-- **`menselijke-controle`** — judges surface candidates; humans (and domain experts) adjudicate; this is human oversight applied to evaluation.
-- The golden dataset, offline-validation, and LLM-judge practices generalise beyond RAG, but here they are scoped to retrieval-augmented assistants.
+- **`rag-pijplijn`** — de pijplijn die deze skill meet; de metrics wijzen rechtstreeks terug naar de afstelknoppen daarvan.
+- **`menselijke-controle`** — judges halen kandidaten omhoog; mensen (en domeinexperts) beslissen; dit is menselijk toezicht toegepast op evaluatie.
+- De golden dataset-, offline-validatie- en LLM-judge-praktijken zijn breder toepasbaar dan RAG, maar zijn hier toegespitst op retrieval-augmented assistenten.
 
-## Sources
+## Bronnen
 
 - RAGAS (faithfulness, answer relevancy, context precision/recall): https://docs.ragas.io/
 - DeepEval ("Pytest for LLMs"): https://deepeval.com/

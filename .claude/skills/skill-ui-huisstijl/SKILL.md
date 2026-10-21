@@ -1,65 +1,65 @@
 ---
 name: organisatie-huisstijl
-description: "Use this skill when building or styling a user-facing surface of a digital assistant and need to apply an organisation's house style / corporate identity — colours, typography, and logo. Finds the organisation's official house style (preferring an existing NL Design System theme, then their brand/style guide) and expresses it as design tokens. Triggers include 'huisstijl', 'house style', 'corporate identity', 'branding', 'brand', 'logo', 'kleuren', 'colours', 'lettertype', 'font', 'design tokens', 'NL Design System', 'NLDS', 'make it look like [organisation]', 'in de stijl van [gemeente/organisatie]', or any UI work tied to a named government body or organisation, even when styling is not requested explicitly. Do NOT use for backend, API, data, model, or infrastructure work with no user-facing surface."
+description: "Gebruik deze skill wanneer je een gebruikersgerichte interface van een digitale assistent bouwt of stijlt en de huisstijl / corporate identity van een organisatie moet toepassen — kleuren, typografie en logo. De skill zoekt de officiële huisstijl van de organisatie op (bij voorkeur een bestaand NL Design System-thema, daarna de brand/style guide) en drukt die uit als design tokens. Triggers zijn onder meer 'huisstijl', 'house style', 'corporate identity', 'branding', 'brand', 'logo', 'kleuren', 'colours', 'lettertype', 'font', 'design tokens', 'NL Design System', 'NLDS', 'make it look like [organisation]', 'in de stijl van [gemeente/organisatie]' of elk UI-werk gekoppeld aan een genoemde overheidsorganisatie of andere organisatie, ook als styling niet expliciet is gevraagd. Gebruik deze skill NIET voor backend, API, data, model of infrastructuur zonder gebruikersoppervlak."
 ---
 
-# Organisation house style for assistant interfaces
+# Organisatiehuisstijl voor assistentinterfaces
 
-A digital assistant for a public body should look and feel like that body — citizens trust an interface that visibly belongs to their municipality or agency, and an off-brand one reads as untrustworthy or even fake. This skill applies an organisation's **house style (huisstijl)**: its colours, typography, logo, and spacing. For Dutch government the right vehicle is the **NL Design System (NLDS)**: white-label, accessibility-tested components that you theme per organisation with **design tokens**. This skill finds the organisation's house style (or asks for it) and expresses it as those tokens, then wires the interface to consume them.
+Een digitale assistent voor een publieke organisatie moet eruitzien en aanvoelen als die organisatie zelf — burgers vertrouwen een interface die zichtbaar bij hun gemeente of uitvoeringsorganisatie hoort, en een off-brand interface oogt al snel onbetrouwbaar of zelfs nep. Deze skill past de **huisstijl** van een organisatie toe: kleuren, typografie, logo en spacing. Voor de Nederlandse overheid is het juiste voertuig het **NL Design System (NLDS)**: white-label componenten die op toegankelijkheid zijn getest en die je per organisatie thematiseert met **design tokens**. Deze skill vindt de huisstijl van de organisatie (of vraagt ernaar) en vertaalt die naar zulke tokens, waarna de interface ze gebruikt.
 
-## First: does this apply, and to which organisation?
+## Eerst: is dit van toepassing, en voor welke organisatie?
 
-Apply this skill only when your work produces a user-facing surface (chat/chatbot UI, web app, web page, form, rendered email, citizen-facing document). If there is no UI — backend, API, data pipeline, model/prompt, infrastructure — there is nothing to brand; skip it.
+Gebruik deze skill alleen wanneer je werk een gebruikersgericht oppervlak oplevert (chat/chatbot-UI, webapp, webpagina, formulier, gerenderde e-mail, burgergericht document). Is er geen UI — backend, API, datapijplijn, model/prompt, infrastructuur — dan is er niets om te branden; sla de skill dan over.
 
-You also need to know **which** organisation the assistant is for. If the surface is user-facing but no organisation is named, ask one question first: *"Which organisation is this assistant for? I'll match its house style."* Don't guess, and don't quietly apply a generic look — getting the wrong municipality's identity onto a government service is worse than asking.
+Je moet ook weten **voor welke** organisatie de assistent bedoeld is. Is de interface gebruikersgericht maar wordt er geen organisatie genoemd, stel dan eerst één vraag: *"Voor welke organisatie is deze assistent? Dan stem ik de huisstijl daarop af."* Ga niet gokken, en pas ook niet stilzwijgend een generieke stijl toe — de verkeerde gemeentelijke identiteit op een overheidsdienst is erger dan even doorvragen.
 
-## Prefer the NL Design System
+## Geef de voorkeur aan het NL Design System
 
-Don't restyle components by hand. NLDS components are **white-label and already tested for accessibility**, and they take an organisation's identity purely through a three-layer token model — **Brand → Common → Component**. You supply the organisation's *Brand* tokens (its raw colours and fonts), link them to the *Common* (semantic) tokens, and the whole interface — buttons, forms, navigation — adapts automatically. Building on NLDS inherits its accessibility work and removes whole classes of bespoke-styling bugs (this is also why the `wcag-accessibility` skill recommends NLDS). Read `references/nl-design-system.md` for the token model, where themes live, how to build one, and the licensing rules.
+Restyle componenten niet met de hand. NLDS-componenten zijn **white-label en al getest op toegankelijkheid**, en nemen de identiteit van een organisatie puur over via een drielaags tokenmodel — **Brand → Common → Component**. Je levert de *Brand*-tokens van de organisatie aan (de ruwe kleuren en lettertypes), koppelt die aan de *Common* (semantische) tokens, en de hele interface — knoppen, formulieren, navigatie — past zich automatisch aan. Bouwen op NLDS neemt het toegankelijkheidswerk mee en verwijdert hele klassen aan maatwerk-stylingbugs (daarom beveelt ook de `wcag-accessibility` skill NLDS aan). Lees `references/nl-design-system.md` voor het tokenmodel, waar thema's leven, hoe je er een bouwt en welke licentieregels gelden.
 
-## Find the house style — a ladder, best source first
+## Vind de huisstijl — een ladder, beste bron eerst
 
-Work top-down and stop at the first rung that yields an **authoritative** result. Whatever rung you land on, you must confirm before applying (see below).
+Werk van boven naar beneden en stop op de eerste trede die een **gezaghebbend** resultaat oplevert. Welke trede je ook gebruikt, bevestig die altijd vóór toepassing (zie hieronder).
 
-1. **An existing NLDS theme for this organisation.** Check the NL Design System Themes Storybook and the `nl-design-system/themes` repository — and, for central government, the Rijkshuisstijl Community. If an official theme exists, use its design tokens directly: it is authoritative, maintained, and already accessibility-aware. This is the best outcome — don't reinvent a theme that already exists.
-2. **The organisation's own brand / style guide.** Find its official *huisstijl* / *stijlgids* / *merkbeleid* and extract: primary and secondary colours (as hex), typography (font families and how to obtain them), the official logo (the asset itself plus its usage rules), and any spacing or border-radius conventions. (Worked example: Gemeente Amsterdam's living style guide is **Stijlweb**; its typeface is **Amsterdam Sans** and its core colours are **Amsterdam red and black**. See `references/finding-house-styles.md`.)
-3. **Ask the developer.** If neither yields a reliable source, ask them to provide it — give the concrete checklist below.
+1. **Een bestaand NLDS-thema voor deze organisatie.** Controleer de NL Design System Themes Storybook en de repository `nl-design-system/themes` — en voor het Rijk de Rijkshuisstijl Community. Bestaat er een officieel thema, gebruik dan direct de design tokens daarvan: dat is gezaghebbend, onderhouden en al toegankelijkheidsbewust. Dit is de beste uitkomst — herontwerp geen thema dat al bestaat.
+2. **De eigen brand- of stijlgids van de organisatie.** Zoek de officiële *huisstijl* / *stijlgids* / *merkbeleid* en haal daaruit: primaire en secundaire kleuren (in hex), typografie (fontfamilies en hoe je ze legaal verkrijgt), het officiële logo (asset plus gebruiksregels), en eventuele spacing- of border-radiusconventies. (Voorbeeld: de levende stijlgids van Gemeente Amsterdam is **Stijlweb**; het lettertype is **Amsterdam Sans** en de kernkleuren zijn **Amsterdam rood en zwart**. Zie `references/finding-house-styles.md`.)
+3. **Vraag het de ontwikkelaar.** Levert geen van beide een betrouwbare bron op, vraag dan om die aan te leveren — gebruik daarvoor de concrete checklist hieronder.
 
-**Always show what you found and get explicit confirmation before applying it** — the source URL, the colours, the font, the logo. Scraped or inferred brand values are frequently wrong, outdated, or from an unofficial page, and applying them silently risks shipping the wrong brand or breaching brand policy. If you cannot browse the web in this environment, skip straight to asking the developer; never fabricate brand values to fill the gap.
+**Laat altijd zien wat je hebt gevonden en vraag expliciete bevestiging voordat je het toepast** — de bron-URL, de kleuren, het lettertype, het logo. Gescrapete of afgeleide brandwaarden zijn vaak fout, verouderd of afkomstig van een onofficiële pagina, en ze stil toepassen kan leiden tot de verkeerde merkidentiteit of schending van brandbeleid. Kun je in deze omgeving niet browsen, sla dan direct over op het vragen aan de ontwikkelaar; fabriceer nooit brandwaarden om een gat op te vullen.
 
-## What to ask for when nothing is published
+## Wat je vraagt als er niets is gepubliceerd
 
-If there is no usable published house style, ask the developer for:
+Als er geen bruikbare gepubliceerde huisstijl is, vraag de ontwikkelaar dan om:
 
-- the **logo** as official files (SVG preferred), with any clear-space and usage rules;
-- the **primary** and **secondary/accent** colours as hex;
-- a **neutral / background** palette (surfaces, borders, text);
-- the **font family** for headings and for body text — and where to obtain it legally (many government fonts are licensed, supplier-download only);
-- the **border-radius / spacing** feel (sharp and formal, or soft and rounded);
-- any **dark-mode** or **high-contrast** variant they need.
+- het **logo** als officiële bestanden (bij voorkeur SVG), inclusief clear-space- en gebruiksregels;
+- de **primaire** en **secundaire/accent**-kleuren in hex;
+- een **neutrale / achtergrond**-palette (surfaces, borders, tekst);
+- de **font family** voor koppen en bodytekst — en waar die legaal te verkrijgen is (veel overheidsfonts zijn gelicentieerd en alleen voor leveranciersdownload beschikbaar);
+- het gevoel van **border-radius / spacing** (strak en formeel, of juist zacht en afgerond);
+- eventuele **dark mode**- of **high-contrast**-varianten die nodig zijn.
 
-Then build the theme from those values.
+Bouw daarna het thema op basis van die waarden.
 
-## Express it as design tokens, never hard-coded values
+## Druk dit uit als design tokens, nooit als hardcoded waarden
 
-Emit a token file (start from `templates/theme-tokens.css.template`): put the organisation's raw values in Brand tokens, then link them to the NLDS Common tokens so every component picks them up. Tokens keep the brand swappable, consistent across the whole interface, and themeable (light / dark / high-contrast); hard-coding `#EC0000` in fifty places is unmaintainable and drifts out of sync. After generating the tokens, **wire the interface to consume them** — don't leave a token file the components never read.
+Maak een tokenbestand aan (start met `templates/theme-tokens.css.template`): zet de ruwe waarden van de organisatie in Brand-tokens, en koppel die vervolgens aan de NLDS Common-tokens zodat elke component ze oppikt. Tokens houden de merkidentiteit verwisselbaar, consistent over de hele interface en themeable (light / dark / high-contrast); `#EC0000` op vijftig plekken hardcoden is onhoudbaar en loopt uit sync. Na het genereren van de tokens moet je de interface ze ook **echt laten gebruiken** — laat geen tokenbestand achter dat componenten nooit uitlezen.
 
-Reference the real logo and font from their official source; do not recreate or approximate them in code (see IP, below).
+Verwijs naar het echte logo en lettertype vanuit de officiële bron; maak ze niet na en benader ze ook niet in code (zie IP hieronder).
 
-## Respect intellectual property and brand policy
+## Respecteer intellectueel eigendom en merkbeleid
 
-This is a legal and reputational matter, not a style preference:
+Dit is een juridische en reputatiekwestie, geen smaakdiscussie:
 
-- **Don't reuse another organisation's theme, tokens, or styled components as-is** for a different organisation — that needs the maker's permission (for example, Utrecht's design system is copyrighted, and an Amsterdam-styled component will make your site look like Amsterdam). Build the *target* organisation's own theme.
-- **Logos and custom fonts are protected and licensed.** Don't embed a logo or self-host a licensed font (e.g. Amsterdam Sans) unless the developer confirms they have the right to use it; point them to the official source instead (for Amsterdam, the typeface page on Stijlweb).
-- **Never recreate a logo with code or generate a look-alike.** Use the official asset only.
-- The NLDS components themselves are open source (EUPL 1.2); the *house style applied to them* is the organisation's intellectual property.
+- **Hergebruik het thema, de tokens of gestylede componenten van een andere organisatie niet één-op-één** voor een andere organisatie — daarvoor heb je toestemming van de maker nodig (bijvoorbeeld: het design system van Utrecht is auteursrechtelijk beschermd, en een component in Amsterdam-stijl laat je site eruitzien als Amsterdam). Bouw het eigen thema van de *doelorganisatie*.
+- **Logo's en maatwerkfonts zijn beschermd en gelicentieerd.** Embed geen logo en host geen gelicenseerd font zelf (zoals Amsterdam Sans) tenzij de ontwikkelaar bevestigt dat dat mag; verwijs anders naar de officiële bron (voor Amsterdam: de lettertypepagina op Stijlweb).
+- **Maak een logo nooit opnieuw in code en genereer geen look-alike.** Gebruik alleen het officiële asset.
+- De NLDS-componenten zelf zijn open source (EUPL 1.2); de *huisstijl die erop wordt toegepast* is intellectueel eigendom van de organisatie.
 
-## Accessibility outranks brand exactness
+## Toegankelijkheid gaat vóór merknauwkeurigheid
 
-A brand colour still has to be legible. Run a contrast check on every brand foreground/background and UI pair — the companion `wcag-accessibility` skill bundles `scripts/check_contrast.py` for exactly this. If a brand pair fails WCAG AA, **accessibility wins**: pick an accessible token from the organisation's palette, or derive an accessible variant of the brand colour, and tell the developer about the adjustment. A perfectly on-brand button that nobody can read is a failure, not a brand win. See the `wcag-accessibility` skill for the full standard.
+Een merkkleur moet nog steeds leesbaar zijn. Draai een contrastcheck op elk merk-foreground/background-paar en elk UI-paar — de companion skill `wcag-accessibility` bevat daar `scripts/check_contrast.py` voor. Faalt een merkpaar op WCAG AA, dan **wint toegankelijkheid**: kies een toegankelijk token uit het palet van de organisatie, of leid een toegankelijke variant van de merkkleur af, en meld die aanpassing expliciet aan de ontwikkelaar. Een knop die perfect in merkstijl is maar die niemand kan lezen, is geen merkzege maar een mislukking. Zie de `wcag-accessibility` skill voor de volledige standaard.
 
-## Sources
+## Bronnen
 
 - NL Design System: https://nldesignsystem.nl/
 - NL Design System — design tokens (handbook): https://nldesignsystem.nl/handboek/huisstijl/design-tokens/

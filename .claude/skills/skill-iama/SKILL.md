@@ -1,70 +1,70 @@
 ---
 name: iama
-description: "Use this skill to decide whether a public-sector digital assistant needs a fundamental-rights and legal assessment — before it is built or deployed. Trigger whenever an assistant could affect people's rights (benefits, permits, debt help, access to services, sanctions, risk scoring), processes personal or special-category data, or could disadvantage specific groups. Flags which instruments apply (IAMA, DPIA under AVG/GDPR, EU AI Act Article 27 FRIA), cross-checks legal duties (AI Act, AVG, Awb), and routes to the compliance officer, privacy officer (FG/DPO) and IAMA facilitator. Triggers include 'IAMA', 'mensenrechten', 'grondrechten', 'FRIA', 'DPIA', 'persoonsgegevens', 'geautomatiseerde besluitvorming', 'AVG', 'GDPR', or building an assistant that decides on citizen entitlements. Do NOT treat this as something to certify in code - the skill prompts, flags and routes — it does not perform or sign off the assessment."
+description: "Gebruik deze skill om te bepalen of een digitale assistent in de publieke sector een grondrechten- en juridische beoordeling nodig heeft — vóórdat hij wordt gebouwd of ingezet. Trigger zodra een assistent de rechten van mensen kan raken (uitkeringen, vergunningen, schuldhulp, toegang tot diensten, sancties, risicoscoring), persoonsgegevens of bijzondere persoonsgegevens verwerkt, of specifieke groepen kan benadelen. De skill markeert welke instrumenten van toepassing zijn (IAMA, DPIA onder de AVG, artikel 27 FRIA uit de EU AI Act), toetst juridische plichten kruislings (AI Act, AVG, Awb) en routeert naar de compliance officer, privacy officer (FG/DPO) en IAMA-begeleider. Triggers zijn onder meer 'IAMA', 'mensenrechten', 'grondrechten', 'FRIA', 'DPIA', 'persoonsgegevens', 'geautomatiseerde besluitvorming', 'AVG', 'GDPR' of het bouwen van een assistent die beslist over burgerrechten of aanspraken. Behandel dit niet als iets wat je in code kunt certificeren — de skill vraagt uit, signaleert en routeert; hij voert de beoordeling niet zelf uit en tekent die ook niet af."
 ---
 
-# IAMA — triggering a fundamental-rights and legal assessment
+# IAMA — het activeren van een grondrechten- en juridische beoordeling
 
-When a public-sector assistant can affect people — decisions about benefits, permits, debt support, access to services, or any processing of personal data — the team must run a fundamental-rights and legal assessment *before* building and deploying it. In the Netherlands the instrument for the fundamental-rights part is the **IAMA** (Impact Assessment Mensenrechten en Algoritmes); alongside it sit the **DPIA** (AVG), the EU AI Act's **Article 27 fundamental-rights impact assessment (FRIA)**, and obligations under the **Algemene wet bestuursrecht (Awb)**. This skill's job is to **notice when such an assessment is needed, prompt the developer with the right questions, flag the obligations, and route the work to the responsible people** — not to perform or sign off the assessment itself.
+Wanneer een assistent in de publieke sector mensen kan raken — bijvoorbeeld via beslissingen over uitkeringen, vergunningen, schuldhulp, toegang tot diensten of door verwerking van persoonsgegevens — moet het team *vóór* bouwen en uitrollen een grondrechten- en juridische beoordeling uitvoeren. In Nederland is het instrument voor het grondrechtendeel de **IAMA** (Impact Assessment Mensenrechten en Algoritmes); daarnaast spelen de **DPIA** (AVG), de **FRIA uit artikel 27 van de EU AI Act** en verplichtingen uit de **Algemene wet bestuursrecht (Awb)** een rol. Het werk van deze skill is om **te signaleren wanneer zo'n beoordeling nodig is, de ontwikkelaar de juiste vragen te laten beantwoorden, de verplichtingen te markeren en het werk naar de verantwoordelijke mensen te routeren** — niet om de beoordeling zelf uit te voeren of goed te keuren.
 
-## You are the trigger, not the assessor
+## Jij bent de trigger, niet de beoordelaar
 
-Be explicit with yourself and the developer: an IAMA is a **multidisciplinary human deliberation** (legal, policy, domain, and affected-group perspectives), and whether something is lawful is a judgement for the organisation's compliance officer, privacy officer (FG/DPO), and legal counsel — not something to certify in code. Your role is to:
+Wees expliciet naar jezelf en de ontwikkelaar: een IAMA is een **multidisciplinaire menselijke afweging** (juridisch, beleid, domein en perspectieven van betrokken groepen), en of iets rechtmatig is, is een oordeel van de compliance officer, privacy officer (FG/DPO) en juridisch adviseur van de organisatie — niet iets wat je in code certificeert. Jouw rol is om:
 
-- **Detect** that an assessment is likely needed;
-- **Ask** the developer the screening questions below, rather than assuming the answers;
-- **Flag** which assessments and legal duties apply;
-- **Route** the work to the right humans, at the right moment (before build and deploy);
-- **Help prepare** — gather inputs, structure the dossier, and turn the legal cross-check into a checklist the humans verify.
+- te **signaleren** dat een beoordeling waarschijnlijk nodig is;
+- de ontwikkelaar de onderstaande screeningsvragen te **laten beantwoorden**, in plaats van zelf aannames te doen;
+- te **markeren** welke beoordelingen en juridische plichten van toepassing zijn;
+- het werk op het juiste moment naar de juiste mensen te **routeren** (voor bouw en uitrol);
+- te **helpen voorbereiden** — input verzamelen, het dossier structureren en de juridische kruistoets omzetten in een checklist die mensen verifiëren.
 
-Drafting and organising materials is welcome; deciding "this is compliant" is not yours to do.
+Concepten opstellen en materiaal ordenen mag; beslissen dat iets "compliant" is, niet.
 
-## When to raise this
+## Wanneer je dit moet opwerpen
 
-Raise it proactively when the assistant (now, or plausibly in a later iteration):
+Breng dit proactief in zodra de assistent (nu, of aannemelijk in een volgende iteratie):
 
-- supports or makes **decisions about people** — eligibility, entitlements, prioritisation, risk scoring, sanctions; or
-- processes **personal data**, and especially **special-category** data (health, ethnicity, and so on); or
-- affects **access to public services or rights**, or could **disadvantage specific groups**; or
-- operates in a **sensitive domain** — benefits, permits, debt help, enforcement, fraud, immigration.
+- **beslissingen over mensen** ondersteunt of neemt — geschiktheid, aanspraken, prioritering, risicoscoring, sancties; of
+- **persoonsgegevens** verwerkt, en in het bijzonder **bijzondere persoonsgegevens** (gezondheid, etniciteit enzovoort); of
+- **toegang tot publieke diensten of rechten** beïnvloedt, of specifieke groepen kan **benadelen**; of
+- opereert in een **gevoelig domein** — uitkeringen, vergunningen, schuldhulp, handhaving, fraude, migratie.
 
-If none of these hold — for example a purely internal developer tool with no personal data and no effect on people — an IAMA is likely not required; say so briefly and move on. When you are unsure, treat it as in scope and ask.
+Als niets hiervan geldt — bijvoorbeeld bij een puur interne developer tool zonder persoonsgegevens en zonder effect op mensen — is een IAMA waarschijnlijk niet nodig; zeg dat kort en ga verder. Bij twijfel behandel je het als in scope en stel je de vragen alsnog.
 
-## Screening questions to put to the developer
+## Screeningsvragen voor de ontwikkelaar
 
-Ask these in plain language before going further — don't infer them:
+Stel deze vragen in gewone taal voordat je verdergaat — leid ze niet zelf af:
 
-1. Who is affected, and can the assistant's output influence a **decision about a person**? Is it information-only, advisory, or decisional?
-2. Does it process **personal data**? Any **special-category** data?
-3. Could it **disadvantage specific groups** — and how would you detect that if it did?
-4. Is there **meaningful human involvement** before any decision takes effect, or could it act automatically? (→ AVG art. 22)
-5. What is the **domain and what is at stake** (benefits, permits, enforcement…)?
-6. Has a **DPIA** been done or started? Is there an **AI Act risk classification**? (If it looks high-risk, use the `ai-act-high-risk` skill.)
+1. Wie worden geraakt, en kan de output van de assistent invloed hebben op een **beslissing over een persoon**? Is het puur informatief, adviserend of beslissend?
+2. Worden er **persoonsgegevens** verwerkt? Ook **bijzondere persoonsgegevens**?
+3. Kan het systeem **specifieke groepen benadelen** — en hoe zou je dat merken of aantonen?
+4. Is er **betekenisvolle menselijke betrokkenheid** voordat een beslissing effect krijgt, of kan het systeem automatisch handelen? (→ AVG art. 22)
+5. Wat is het **domein en wat staat er op het spel** (uitkeringen, vergunningen, handhaving…)?
+6. Is er al een **DPIA** uitgevoerd of gestart? Is er een **AI Act-risicoclassificatie**? (Lijkt het hoog risico, gebruik dan de `ai-act-high-risk` skill.)
 
-## What the answers imply
+## Wat de antwoorden betekenen
 
-- **Personal data involved** → a **DPIA** (AVG art. 35) is likely required; involve the FG/DPO.
-- **Effect on fundamental rights or decisions about people** → an **IAMA** is warranted.
-- **High-risk under the AI Act and you are a public body (deployer)** → an **Article 27 FRIA** is mandatory before first use and must be notified to the market-surveillance authority. The IAMA can do much of the FRIA's work, but confirm it covers the FRIA's required points (intended purpose, frequency, affected groups, risks, human-oversight and mitigation measures). Hand the classification to the `ai-act-high-risk` skill.
-- **Automated decisions without meaningful human involvement** → an AVG art. 22 problem; either build in genuine human intervention or have the exception justified by legal.
-- **In every case**: an IAMA on its own is **necessary but not sufficient** — its outcomes must be cross-checked against the concrete legal duties. Walk `references/legal-cross-check.md` with the developer.
+- **Er zijn persoonsgegevens betrokken** → een **DPIA** (AVG art. 35) is waarschijnlijk vereist; betrek de FG/DPO.
+- **Er is effect op grondrechten of beslissingen over mensen** → een **IAMA** is aangewezen.
+- **Het systeem is hoog risico onder de AI Act en je bent een publieke deployer** → een **FRIA uit artikel 27** is verplicht vóór eerste ingebruikname en moet aan de markttoezichthouder worden gemeld. De IAMA kan veel van het FRIA-werk dekken, maar controleer of alle verplichte FRIA-punten zijn afgedekt (beoogd doel, gebruiksfrequentie, getroffen groepen, risico's, menselijk toezicht en mitigaties). Geef de classificatie door aan de `ai-act-high-risk` skill.
+- **Er zijn geautomatiseerde beslissingen zonder betekenisvolle menselijke tussenkomst** → dan is er een AVG art. 22-probleem; bouw echte menselijke interventie in of laat juridisch onderbouwen waarom een uitzondering geldt.
+- **In alle gevallen**: een IAMA op zichzelf is **noodzakelijk maar niet voldoende** — de uitkomsten moeten worden gekruist met de concrete juridische plichten. Loop `references/legal-cross-check.md` samen met de ontwikkelaar door.
 
-## Help assemble the dossier (for the humans to own)
+## Help het dossier samenstellen (eigendom van mensen)
 
-Offer to prepare a **toetsingsdossier** — the file that proves, at an audit or enforcement review, that the analysis was actually done. Structure it from `templates/toetsingsdossier-outline.md`. At minimum: the AI-risk classification with reasoning; the legal cross-check result (what is covered, what is open, with an owner and deadline per open item); the DPIA outcome; the IAMA findings; the human-oversight plan; and the registration evidence (verwerkingsregister, and the EU database where applicable). Keep it at least as long as the system is in use plus five years — ten years for high-risk systems (AI Act art. 18).
+Bied aan om een **toetsingsdossier** voor te bereiden — het bestand dat bij audit of toezicht laat zien dat de analyse echt is uitgevoerd. Structureer het vanuit `templates/toetsingsdossier-outline.md`. Neem minimaal op: de AI-risicoclassificatie met onderbouwing; de uitkomst van de juridische kruistoets (wat is afgedekt, wat staat nog open, met eigenaar en deadline per open punt); de DPIA-uitkomst; de IAMA-bevindingen; het menselijk toezichtplan; en het registratiemateriaal (verwerkingsregister en, waar relevant, de EU-database). Bewaar dit minstens zolang het systeem in gebruik is plus vijf jaar — tien jaar voor hoog-risico systemen (AI Act art. 18).
 
-## Timing and re-triggering
+## Timing en opnieuw triggeren
 
-This is not one-and-done. Raise it again, and reopen the dossier, on any **material change**: a new purpose or use beyond the original; new data sources or system coupling; a wider audience (internal → external, or a new group of citizens); a changed model or version with different outputs; or monitoring signals about bias, errors, or citizen complaints. Record each re-assessment with its date and outcome.
+Dit is geen eenmalige exercitie. Breng het opnieuw op en open het dossier opnieuw bij elke **materiële wijziging**: een nieuw doel of gebruik buiten de oorspronkelijke scope; nieuwe databronnen of systeemkoppelingen; een bredere doelgroep (intern → extern, of een nieuwe groep burgers); een gewijzigd model of nieuwe versie met andere output; of signalen uit monitoring over bias, fouten of klachten van burgers. Leg elke herbeoordeling vast met datum en uitkomst.
 
-## Pitfalls to name out loud
+## Valkuilen die je expliciet moet benoemen
 
-- **Ticking off an IAMA without the legal cross-check.** The IAMA conversation is valuable but does not automatically cover AVG art. 22 or the AI Act high-risk duties — always do both.
-- **Classifying the risk too low.** Doubt about the category points to the *higher* one; the burden of justifying a lower classification sits with the organisation.
-- **A stale dossier.** An out-of-date dossier is worse than none — it feigns compliance while the reality has moved on.
-- **Human oversight on paper only.** An oversight procedure that nobody actually follows does not count as a safeguard, legally or in practice.
+- **Een IAMA afvinken zonder juridische kruistoets.** Het IAMA-gesprek is waardevol, maar dekt niet automatisch AVG art. 22 of de hoog-risico plichten uit de AI Act — doe altijd beide.
+- **Het risico te laag classificeren.** Twijfel over de categorie wijst naar de *hogere* categorie; de bewijslast voor lager classificeren ligt bij de organisatie.
+- **Een verouderd dossier.** Een achterhaald dossier is erger dan geen dossier — het wekt de schijn van compliance terwijl de werkelijkheid is veranderd.
+- **Menselijk toezicht alleen op papier.** Een toezichtprocedure die niemand echt volgt, telt juridisch noch praktisch als waarborg.
 
-## Sources
+## Bronnen
 
 - IAMA — Impact Assessment Mensenrechten en Algoritmes (Rijksoverheid/BZK): https://www.rijksoverheid.nl/documenten/rapporten/2021/02/25/impact-assessment-mensenrechten-en-algoritmes
 - Algoritmekader (BZK): https://minbzk.github.io/Algoritmekader/

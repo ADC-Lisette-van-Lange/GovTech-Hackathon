@@ -1,62 +1,62 @@
 ---
 name: ai-act-high-risk
-description: "Use this skill when a digital assistant could be HIGH-RISK under the EU AI Act. Trigger whenever the assistant supports decisions in an Annex III area: public benefits (uitkeringen, toeslagen, schuldhulp), permits/vergunningen, employment, education, law enforcement, fraud detection, migration, biometrics, critical infrastructure, credit scoring, or insurance — and on cues like 'high-risk', 'hoog risico', 'AI Act', 'AI-verordening', 'Annex III', 'bijlage III', 'conformiteitsbeoordeling', 'CE-markering', or 'prohibited AI'. It classifies the system (prohibited / high-risk / limited-risk / minimal), fixes the provider-versus-deployer role, lists high-risk obligations (risk management, data governance, logging, human oversight, transparency, registration, Article 27 FRIA), and flags the application timeline. Classifying and certifying conformity is the organisation's responsibility — this skill flags, structures and routes; it does not declare a system compliant."
+description: "Gebruik deze skill wanneer een digitale assistent HOOG RISICO kan zijn onder de EU AI Act. Trigger zodra de assistent beslissingen ondersteunt in een Annex III-domein: publieke uitkeringen en voorzieningen, vergunningen, werk, onderwijs, handhaving, fraudedetectie, migratie, biometrie, kritieke infrastructuur, kredietbeoordeling of verzekeringen — en bij signalen als 'high-risk', 'hoog risico', 'AI Act', 'AI-verordening', 'Annex III', 'bijlage III', 'conformiteitsbeoordeling', 'CE-markering' of 'prohibited AI'. De skill classificeert het systeem (verboden / hoog risico / beperkt risico / minimaal), bepaalt de provider-versus-deployer-rol, zet de verplichtingen bij hoog risico op een rij (risicobeheer, datagovernance, logging, menselijk toezicht, transparantie, registratie, artikel 27 FRIA) en markeert de toepasselijke tijdlijn. Classificatie en conformiteitsbeoordeling zijn de verantwoordelijkheid van de organisatie — deze skill signaleert, structureert en routeert; hij verklaart een systeem niet compliant."
 ---
 
-# EU AI Act — high-risk trigger and obligations
+# EU AI Act — hoog-risico trigger en verplichtingen
 
-Some assistants fall into the EU AI Act's **high-risk** category, which carries heavy, specific obligations. This skill fires when what the developer is building **looks high-risk**, makes them classify it properly, surfaces the obligations that follow, and routes the compliance work to the right people. Classifying a system and certifying its conformity is the organisation's responsibility (compliance, legal); your role is to **flag, structure, and route** — not to declare a system compliant.
+Sommige assistenten vallen onder de **hoog-risico** categorie van de EU AI Act. Daar horen zware en specifieke verplichtingen bij. Deze skill treedt in werking wanneer wat de ontwikkelaar bouwt **op hoog risico lijkt**, dwingt tot een juiste classificatie, maakt de vervolgverplichtingen zichtbaar en routeert het compliancewerk naar de juiste mensen. Het classificeren van een systeem en het certificeren van conformiteit is de verantwoordelijkheid van de organisatie zelf (compliance, juridisch); jouw rol is om te **signaleren, structureren en routeren** — niet om een systeem compliant te verklaren.
 
-## When this triggers
+## Wanneer deze skill triggert
 
-Raise it whenever the assistant supports or automates something in a **high-risk use area (Annex III)** — for a public body, most often:
+Gebruik deze skill zodra de assistent iets ondersteunt of automatiseert binnen een **hoog-risico toepassingsgebied (Annex III)** — voor een overheidsorganisatie is dat meestal:
 
-- access to or eligibility for **public benefits and services** (uitkeringen, toeslagen, schuldhulp, toegang tot voorzieningen);
-- **permits / vergunningen** and similar entitlement decisions;
-- **employment** — recruitment, evaluation, task allocation, monitoring;
-- **education** — admission, exam scoring, proctoring;
-- **law-enforcement or criminal-justice** context, and **fraud** detection on individuals;
-- **migration, asylum and border** control;
-- **biometrics**, **critical infrastructure**, **administration of justice**;
-- **creditworthiness / credit scoring** and **life & health insurance** pricing.
+- toegang tot of geschiktheid voor **publieke uitkeringen en diensten** (uitkeringen, toeslagen, schuldhulp, toegang tot voorzieningen);
+- **vergunningen** en vergelijkbare beslissingen over rechten of aanspraken;
+- **werk** — werving, beoordeling, taaktoewijzing, monitoring;
+- **onderwijs** — toelating, toetsbeoordeling, proctoring;
+- **handhaving of strafrecht**, en **fraudedetectie** gericht op personen;
+- **migratie, asiel en grenscontrole**;
+- **biometrie**, **kritieke infrastructuur**, **rechtsbedeling**;
+- **kredietwaardigheid / kredietscoring** en prijsstelling in **levens- en zorgverzekeringen**.
 
-Also trigger on explicit cues ("high-risk", "hoog risico", "AI Act", "Annex III", "conformiteitsbeoordeling"). When a use case sits *near* one of these, treat it as in scope and classify it rather than wave it through. Purely internal tooling with no effect on people and no Annex III use is usually out of scope.
+Trigger ook op expliciete signalen als "high-risk", "hoog risico", "AI Act", "Annex III" of "conformiteitsbeoordeling". Als een use case *in de buurt komt* van een van deze categorieën, behandel hem dan als mogelijk relevant en classificeer hem, in plaats van hem zonder toetsing door te laten. Puur interne tooling zonder effect op mensen en zonder Annex III-toepassing valt meestal buiten scope.
 
-## Step 1 — Classify (and when in doubt, go higher)
+## Stap 1 — Classificeer (en ga bij twijfel omhoog)
 
-Determine the category and **write down the reasoning** (this record matters at audit):
+Bepaal de categorie en **leg de redenering vast** (dit dossier telt mee bij audits):
 
-- **Prohibited (art. 5)** — e.g. social scoring by authorities, manipulative or deceptive techniques, exploiting the vulnerabilities of specific groups, untargeted scraping of facial images, certain biometric categorisation and real-time remote biometric identification, and (added via the Digital Omnibus) AI-generated non-consensual intimate imagery / CSAM. If it looks prohibited: **stop and escalate to legal now — don't build it.**
-- **High-risk (Annex III + art. 6)** — the areas listed above. Heavy obligations (Step 2).
-- **Limited-risk / transparency (art. 50)** — most chatbots and generative assistants: users must be told they are interacting with AI; AI-generated or deepfake content must be labelled; synthetic output must be machine-readable.
-- **Minimal risk** — no specific obligations, but record the classification anyway.
+- **Verboden (art. 5)** — bijvoorbeeld social scoring door overheden, manipulatieve of misleidende technieken, het uitbuiten van kwetsbaarheden van specifieke groepen, ongerichte scraping van gezichtsbeelden, bepaalde biometrische categorisatie en realtime identificatie op afstand, en (toegevoegd via de Digital Omnibus) door AI gegenereerde non-consensuele intieme beelden / CSAM. Lijkt het hierop: **stop en escaleer direct naar juridisch — bouw dit niet.**
+- **Hoog risico (Annex III + art. 6)** — de hierboven genoemde domeinen. Zware verplichtingen volgen (stap 2).
+- **Beperkt risico / transparantie (art. 50)** — de meeste chatbots en generatieve assistenten: gebruikers moeten weten dat ze met AI interageren; AI-gegenereerde of gemanipuleerde content moet gelabeld worden; synthetische output moet machineleesbaar gemarkeerd zijn.
+- **Minimaal risico** — geen specifieke verplichtingen, maar leg de classificatie wel vast.
 
-Rule of thumb from practice: **doubt between categories resolves upward** — the burden of justifying a *lower* classification sits with the organisation.
+Praktische vuistregel: **twijfel tussen categorieën werkt naar boven toe** — de bewijslast voor een *lagere* classificatie ligt bij de organisatie.
 
-Also fix the **role**: a government body using a system built by a vendor is usually a **deployer**, not the provider. Providers and deployers carry different duties, so this decides which obligations are yours. See `references/ai-act-risk-classification.md`.
+Bepaal ook de **rol**: een overheidsorganisatie die een systeem van een leverancier gebruikt, is meestal **deployer**, niet provider. Providers en deployers hebben verschillende plichten, dus dit bepaalt welke verplichtingen bij jou horen. Zie `references/ai-act-risk-classification.md`.
 
-## Step 2 — Surface the obligations
+## Stap 2 — Maak de verplichtingen zichtbaar
 
-If the system is **high-risk**, confirm with compliance which duties fall on the provider versus the deployer. In outline:
+Als het systeem **hoog risico** is, bevestig dan met compliance welke verplichtingen bij de provider horen en welke bij de deployer. In hoofdlijnen:
 
-- **Requirements on the system (provider-led):** risk-management system (art. 9), data & data governance (art. 10), technical documentation (art. 11), record-keeping / automatic logging (art. 12 & 19), transparency and information to deployers (art. 13), **human oversight (art. 14)**, and accuracy/robustness/cybersecurity (art. 15); plus a quality-management system (art. 17), **conformity assessment and CE marking**, and **registration in the EU database** (art. 49).
-- **Deployer duties (art. 26):** use the system per its instructions, ensure human oversight in practice, monitor, keep logs, and inform the provider/authority of risks or serious incidents.
-- **Public-body deployers — the Article 27 FRIA:** a **fundamental-rights impact assessment before first use**, notified to the market-surveillance authority. → use the `skill-iama` skill; in the Netherlands the IAMA does much of this work. Public authorities also register their use in the EU database.
-- **Already in force regardless of category:** **AI literacy (art. 4)** — staff need sufficient AI competence — and, for any user-facing assistant, the **art. 50 transparency** disclosure.
+- **Systeemeisen (provider-gedreven):** risicobeheersysteem (art. 9), data en datagovernance (art. 10), technische documentatie (art. 11), logging en bewaarplicht (art. 12 en 19), transparantie richting deployers (art. 13), **menselijk toezicht (art. 14)** en nauwkeurigheid/robuustheid/cybersecurity (art. 15); plus een kwaliteitsmanagementsysteem (art. 17), **conformiteitsbeoordeling en CE-markering**, en **registratie in de EU-database** (art. 49).
+- **Plichten van deployers (art. 26):** het systeem gebruiken volgens instructies, menselijk toezicht in de praktijk borgen, monitoren, logs bewaren en provider/toezichthouder informeren over risico's of ernstige incidenten.
+- **Deployers in de publieke sector — de FRIA van artikel 27:** een **grondrechteneffectbeoordeling vóór eerste ingebruikname**, met melding aan de markttoezichthouder. → gebruik de `skill-iama`; in Nederland dekt de IAMA veel van dit werk. Publieke autoriteiten registreren hun gebruik ook in de EU-database.
+- **Al van kracht ongeacht de categorie:** **AI-geletterdheid (art. 4)** — medewerkers moeten voldoende AI-competentie hebben — en, voor elke gebruikersgerichte assistent, de transparantieverplichting van **art. 50**.
 
-If the system is **limited-risk**, the core duty is the art. 50 transparency disclosure plus content labelling. See `references/ai-act-obligations-and-timeline.md`.
+Als het systeem **beperkt risico** heeft, is de kernverplichting de transparantiemelding uit art. 50 plus contentlabeling. Zie `references/ai-act-obligations-and-timeline.md`.
 
-## Step 3 — Timeline (this is moving — verify the current state)
+## Stap 3 — Tijdlijn (dit beweegt, controleer de actuele stand)
 
-The categories and obligations above are stable; the **application dates are in flux.** As originally enacted, standalone Annex III high-risk obligations (and the art. 27 FRIA) applied from **2 August 2026**. The **Digital Omnibus on AI** (provisional political agreement, May 2026) would defer standalone Annex III high-risk obligations to **2 December 2027**, and product-embedded (Annex I) high-risk to **2 August 2028** — but it is **not yet formally adopted**, so until it is, the original 2 August 2026 date stands as written. **Prohibitions (art. 5)** and **AI literacy (art. 4)** have applied since **2 February 2025**, and most **art. 50 transparency** duties from **2 August 2026** (with a short deferral for marking pre-existing generative-AI output).
+De categorieën en verplichtingen hierboven zijn stabiel; de **ingangsdata zijn dat niet.** In de oorspronkelijke verordening golden de zelfstandige Annex III-verplichtingen voor hoog-risico systemen (en de FRIA van art. 27) vanaf **2 augustus 2026**. De **Digital Omnibus on AI** (voorlopig politiek akkoord, mei 2026) zou die datum verschuiven naar **2 december 2027**, en voor product-ingebedde hoog-risico systemen (Annex I) naar **2 augustus 2028** — maar dit is **nog niet formeel aangenomen**, dus totdat dat gebeurt, blijft de oorspronkelijke datum van 2 augustus 2026 gelden. **Verboden praktijken (art. 5)** en **AI-geletterdheid (art. 4)** gelden al sinds **2 februari 2025**, en de meeste transparantieverplichtingen uit **art. 50** vanaf **2 augustus 2026** (met een korte uitstelregeling voor het markeren van al bestaande generatieve AI-output).
 
-**Verify the current status on an authoritative source** (EUR-Lex, or the European Commission / EU AI Act site) before relying on any date — this area changed in 2026 and may change again. And note the framing in the EU's own communications: the delay, if adopted, is **time to prepare, not permission to wait**. High-risk requirements are large and lead times are long, so preparation should already be under way.
+**Controleer de actuele status in een gezaghebbende bron** (EUR-Lex, of de Europese Commissie / EU AI Act-site) voordat je op een datum vertrouwt — dit domein veranderde in 2026 en kan opnieuw veranderen. Let ook op de framing van de EU zelf: uitstel is, áls het wordt aangenomen, **voorbereidingstijd en geen vrijbrief om te wachten**. Hoog-risico verplichtingen zijn omvangrijk en hebben een lange doorlooptijd, dus voorbereiding moet al gestart zijn.
 
-## Step 4 — Route to humans and record the decision
+## Stap 4 — Routeer naar mensen en leg het besluit vast
 
-Classification and conformity are not yours to certify. Capture the classification in a short record (template: `templates/risicoclassificatie.md`) with its reasoning, then route it: the **compliance officer / legal** for sign-off, the **privacy officer (FG/DPO)** for the DPIA, and — if it is high-risk and you are a public body — trigger the **`skill-iama`** skill for the FRIA. Register the system where required, and (for user-facing surfaces) remember the art. 50 disclosure ties into the UI.
+Classificatie en conformiteit zijn niet aan jou om te certificeren. Leg de classificatie vast in een kort dossier (template: `templates/risicoclassificatie.md`) met onderbouwing, en routeer daarna naar de **compliance officer / juridische afdeling** voor akkoord, de **privacy officer (FG/DPO)** voor de DPIA en — als het om hoog risico gaat en je een publieke organisatie bent — activeer de **`skill-iama`** voor de FRIA. Registreer het systeem waar dat moet, en onthoud dat voor gebruikersgerichte interfaces de transparantiemelding uit art. 50 ook een UI-vraagstuk is.
 
-## Sources
+## Bronnen
 
 - EU AI Act (Regulation (EU) 2024/1689) — full text: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
 - EU AI Act explorer (articles & annexes): https://artificialintelligenceact.eu/

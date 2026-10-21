@@ -1,65 +1,65 @@
 /* =====================================================================
-   <ORGANISATION> — house-style theme (NL Design System)
+   <ORGANISATIE> — huisstijlthema (NL Design System)
    ---------------------------------------------------------------------
-   How to use this file:
-   1. Fill in the BRAND tokens below with the organisation's real values
-      (from its style guide, or values the developer confirmed).
-   2. Map them to the SEMANTIC / Common tokens. IMPORTANT: replace the
-      placeholder names in section 2 with the actual NL Design System
-      Common token names — see https://nldesignsystem.nl/handboek/huisstijl/design-tokens/
-      so that NLDS components actually pick up these values.
-   3. Load this file in the application and let the components consume it.
+   Hoe je dit bestand gebruikt:
+   1. Vul de BRAND-tokens hieronder met de echte waarden van de organisatie
+      (uit de stijlgids, of waarden die de ontwikkelaar heeft bevestigd).
+   2. Koppel ze aan de SEMANTIC / Common-tokens. BELANGRIJK: vervang de
+      placeholdernamen in sectie 2 door de echte NL Design System
+      Common-tokennamen — zie https://nldesignsystem.nl/handboek/huisstijl/design-tokens/
+      zodat NLDS-componenten deze waarden ook daadwerkelijk oppikken.
+   3. Laad dit bestand in de applicatie en laat de componenten het gebruiken.
 
-   Rules to keep in mind (see SKILL.md):
-   - Run a contrast check on every text/background and UI pair. If a brand
-     pair fails WCAG AA, accessibility wins — adjust the token, don't ship
-     unreadable text. (The wcag-accessibility skill bundles check_contrast.py.)
-   - Reference the official logo and font from their official source.
-     Do not self-host a licensed font or recreate a logo without the right.
-   - Build THIS organisation's theme; don't copy another organisation's.
+    Regels om in gedachten te houden (zie SKILL.md):
+    - Draai een contrastcheck op elk tekst-/achtergrondpaar en elk UI-paar.
+       Faalt een merkpaar op WCAG AA, dan wint toegankelijkheid — pas het token aan,
+       lever geen onleesbare tekst op. (De skill wcag-accessibility bevat check_contrast.py.)
+    - Verwijs naar het officiële logo en font vanuit de officiële bron.
+       Host een gelicenseerd font niet zelf en maak een logo niet na zonder toestemming.
+    - Bouw het thema van DEZE organisatie; kopieer dat van een andere niet.
 
-   The commented values show the Gemeente Amsterdam shape as an example —
-   replace them with the target organisation's confirmed values.
+   De gecommentarieerde waarden tonen Gemeente Amsterdam als voorbeeld —
+   vervang ze door de bevestigde waarden van de doelorganisatie.
    ===================================================================== */
 
 :root {
-  /* ---- 1. BRAND tokens — the organisation's raw values --------------
-     These are the only values that change per organisation. Naming is
-     free at this layer. */
+  /* ---- 1. BRAND-tokens — de ruwe waarden van de organisatie ----------
+     Dit zijn de enige waarden die per organisatie veranderen. Naamgeving is
+     vrij op deze laag. */
 
-  /* Colour — identity */
-  --brand-color-primary:        #______;   /* e.g. Amsterdam red  #EC0000 */
-  --brand-color-on-primary:     #______;   /* text/icons on primary, e.g. #FFFFFF */
+   /* Kleur — identiteit */
+   --brand-color-primary:        #______;   /* bijv. Amsterdam rood  #EC0000 */
+   --brand-color-on-primary:     #______;   /* tekst/iconen op primair, bijv. #FFFFFF */
   --brand-color-secondary:      #______;
   --brand-color-on-secondary:   #______;
 
-  /* Colour — neutrals / surfaces */
-  --brand-color-text:           #______;   /* body text, e.g. Amsterdam black #000000 */
-  --brand-color-text-subtle:    #______;   /* secondary text (watch contrast!) */
+   /* Kleur — neutralen / surfaces */
+   --brand-color-text:           #______;   /* bodytekst, bijv. Amsterdam zwart #000000 */
+   --brand-color-text-subtle:    #______;   /* secundaire tekst (let op contrast!) */
   --brand-color-background:     #FFFFFF;
-  --brand-color-surface:        #______;   /* cards, message bubbles */
+   --brand-color-surface:        #______;   /* cards, message bubbles */
   --brand-color-border:         #______;
   --brand-color-link:           #______;
 
-  /* Colour — feedback */
+   /* Kleur — feedback */
   --brand-color-error:          #______;
   --brand-color-success:        #______;
   --brand-color-warning:        #______;
 
-  /* Typography */
-  --brand-font-heading:  "______", system-ui, sans-serif;  /* e.g. "Amsterdam Sans", ... */
+   /* Typografie */
+   --brand-font-heading:  "______", system-ui, sans-serif;  /* bijv. "Amsterdam Sans", ... */
   --brand-font-body:     "______", system-ui, sans-serif;
   --brand-font-weight-normal: 400;
   --brand-font-weight-bold:   700;
 
-  /* Shape & spacing */
-  --brand-radius-default: ___px;   /* e.g. 0 for a sharp/formal feel */
-  --brand-radius-pill:    9999px;  /* for chips / quick replies */
-  --brand-space-unit:     ___px;   /* base spacing step, e.g. 8px */
+   /* Vorm & spacing */
+   --brand-radius-default: ___px;   /* bijv. 0 voor een strak/formeel gevoel */
+   --brand-radius-pill:    9999px;  /* voor chips / quick replies */
+   --brand-space-unit:     ___px;   /* basis spacingstap, bijv. 8px */
 
-  /* ---- 2. SEMANTIC / Common tokens ---------------------------------
-     Map brand values to the names NLDS components read. REPLACE these
-     placeholder names with the real NLDS Common token names. */
+  /* ---- 2. SEMANTIC / Common-tokens ----------------------------------
+     Koppel brandwaarden aan de namen die NLDS-componenten lezen. VERVANG deze
+     placeholdernamen door de echte NLDS Common-tokennamen. */
 
   --color-primary:            var(--brand-color-primary);
   --color-on-primary:         var(--brand-color-on-primary);
@@ -81,9 +81,9 @@
   --space-1:                  var(--brand-space-unit);
 }
 
-/* ---- 3. Optional accessible variants --------------------------------
-   A high-contrast theme is often the cleanest way to satisfy contrast
-   requirements without abandoning the brand. Override only what changes. */
+/* ---- 3. Optionele toegankelijke varianten ----------------------------
+   Een high-contrast-thema is vaak de schoonste manier om aan contrast-eisen
+   te voldoen zonder de merkidentiteit los te laten. Override alleen wat wijzigt. */
 
 /*
 [data-theme="high-contrast"] {
@@ -93,9 +93,9 @@
 }
 */
 
-/* ---- 4. Font loading (only if you have the right to self-host) -------
-   Many government fonts are licensed and must be obtained from the
-   organisation's official source — do not self-host without permission.
+/* ---- 4. Font loading (alleen als je het recht hebt om zelf te hosten) -
+   Veel overheidsfonts zijn gelicentieerd en moeten via de officiële bron van de
+   organisatie worden verkregen — host niet zelf zonder toestemming.
 
 @font-face {
   font-family: "______";

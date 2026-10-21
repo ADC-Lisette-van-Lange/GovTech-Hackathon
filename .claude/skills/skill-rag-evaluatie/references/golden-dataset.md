@@ -1,30 +1,30 @@
-# The RAG golden dataset
+# De RAG golden dataset
 
-Read this to build the dataset everything else depends on. A golden dataset is a curated collection of questions with their "ideal answers" — and for RAG, the **expected sources** per question — against which you test every change to prompts, models, or the pipeline. It either grows with reality or goes stale within months.
+Lees dit om de dataset te bouwen waar al het andere op steunt. Een golden dataset is een samengestelde verzameling vragen met hun "ideale antwoorden" — en voor RAG de **verwachte bronnen** per vraag — waartegen je elke wijziging in prompts, modellen of de pijplijn test. Zo'n set groeit mee met de werkelijkheid, of veroudert binnen enkele maanden.
 
-## What makes it a *RAG* golden dataset
+## Wat maakt dit een *RAG* golden dataset
 
-A general golden set has questions and ideal answers. A RAG golden set adds, **per question, the documents/chunks that should be retrieved**. That extra column is what lets you evaluate retrieval on its own — "did the system find the right sources?" — separately from "was the final answer good?". Without expected sources you can only judge the end answer, and you can't tell whether a failure is in retrieval or in generation.
+Een algemene golden set heeft vragen en ideale antwoorden. Een RAG golden set voegt daar **per vraag de documenten/chunks aan toe die opgehaald zouden moeten worden**. Die extra kolom maakt het mogelijk retrieval apart te beoordelen — "vond het systeem de juiste bronnen?" — los van de vraag "was het uiteindelijke antwoord goed?". Zonder verwachte bronnen kun je alleen het eindantwoord beoordelen en weet je niet of een fout in retrieval of in generatie zit.
 
-## Building it
+## Opbouwen
 
-- **Seed from what exists.** If the assistant replaces a manual process, use existing Q&A pairs, curated cases, or historical email answers as the starting set. Don't start from zero.
-- **Cover the obvious *and* the edge cases.** Have domain experts write both. A set of only average questions measures only the easy part; exceptions, sensitive situations, and legal edges are where the assistant breaks and where the dataset earns its value.
-- **Expand with AI under human review.** An LLM can generate variants — paraphrases, minor language variation, malformed phrasings — but every generated sample must be validated by a human before it enters the set. An unreviewed generated set tests the model that produced it, not reality.
-- **Build with diverse stakeholders.** Engineers can't do it alone; domain experts, product managers, and users must be involved early for label curation and ground truth. A dataset with no user perspective misses exactly the signals that matter.
+- **Begin met wat er al is.** Vervangt de assistent een handmatig proces, gebruik dan bestaande Q&A-paren, gecureerde casussen of historische e-mailantwoorden als startset. Begin niet vanaf nul.
+- **Dek zowel het voor de hand liggende *als* de randgevallen af.** Laat domeinexperts beide schrijven. Een set met alleen gemiddelde vragen meet alleen het makkelijke deel; uitzonderingen, gevoelige situaties en juridische randgevallen zijn waar de assistent breekt en waar de dataset zijn waarde bewijst.
+- **Breid uit met AI onder menselijke review.** Een LLM kan varianten genereren — parafrases, kleine taalvariatie, misvormde formuleringen — maar elk gegenereerd sample moet door een mens worden gevalideerd voordat het in de set komt. Een ongereviewde gegenereerde set test het model dat hem maakte, niet de werkelijkheid.
+- **Bouw met diverse stakeholders.** Engineers kunnen dit niet alleen; domeinexperts, productmanagers en gebruikers moeten vroeg betrokken zijn bij labelcuratie en ground truth. Een dataset zonder gebruikersperspectief mist precies de signalen die ertoe doen.
 
-## Maintaining it
+## Onderhouden
 
-- **Treat it as a living document.** Feed real-world edge cases and discovered bugs back to domain experts for validation, and add them to the set.
-- **Version it like code.** Keep it in a repository with PR review on new samples and version labels on runs — otherwise you can't tell what a "better" result is being compared against.
-- **Keep it out of training data.** If you fine-tune, the evaluation set must not be in the training set, or you are testing on data the model has already seen — a common and dangerous mistake.
-- **Document ownership in a RACI matrix.** Who defines "good", who builds the set, who curates it, who runs evaluations? Without an explicit split the work falls through the cracks and the dataset goes quiet.
+- **Behandel het als een levend document.** Voer echte randgevallen en ontdekte bugs terug naar domeinexperts voor validatie, en voeg ze daarna toe aan de set.
+- **Versioneer het als code.** Houd het in een repository met PR-review op nieuwe samples en versielabels op runs — anders weet je niet waar een "beter" resultaat tegen wordt afgezet.
+- **Houd het buiten trainingsdata.** Als je fine-tunet, mag de evaluatieset niet in de trainingsset zitten, anders test je op data die het model al heeft gezien — een veelgemaakte en gevaarlijke fout.
+- **Leg eigenaarschap vast in een RACI-matrix.** Wie definieert "goed", wie bouwt de set, wie cureert die, wie draait evaluaties? Zonder expliciete splitsing valt dit werk tussen wal en schip en droogt de dataset op.
 
-## Record shape
+## Vorm van de records
 
-See `templates/rag-golden-dataset.example.yaml`. Each entry should carry at least: an id, the question, the ideal answer, the expected source(s)/chunk(s), tags (e.g. edge_case, sensitive, legal), and a last-validated date. Tags let you report quality per slice (e.g. faithfulness on sensitive cases specifically).
+Zie `templates/rag-golden-dataset.example.yaml`. Elke entry moet minimaal bevatten: een id, de vraag, het ideale antwoord, de verwachte bron(nen)/chunk(s), tags (bijvoorbeeld edge_case, sensitive, legal) en een datum van laatste validatie. Tags maken het mogelijk kwaliteit per slice te rapporteren (bijvoorbeeld faithfulness specifiek op gevoelige gevallen).
 
-## Sources
+## Bronnen
 
 - Overheidsbrede handreiking Generatieve AI (BZK): https://www.rijksoverheid.nl/documenten/rapporten/2025/04/16/overheidsbrede-handreiking-generatieve-ai
 - RAGAS (uses question / answer / contexts / ground-truth structure): https://docs.ragas.io/

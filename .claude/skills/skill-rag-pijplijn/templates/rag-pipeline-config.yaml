@@ -1,35 +1,35 @@
 # =============================================================================
-# rag-pipeline-config.yaml  —  single source of truth for a RAG pipeline
+# rag-pipeline-config.yaml  —  centrale bron van waarheid voor een RAG-pijplijn
 # -----------------------------------------------------------------------------
-# Records the pipeline's choices so they are reviewable, swappable, and
-# reproducible. Fill in per solution. Verify every choice on your own corpus
-# with the rag-evaluatie skill — the optimum is corpus-dependent.
+# Legt de keuzes van de pijplijn vast zodat ze reviewbaar, verwisselbaar en
+# reproduceerbaar zijn. Vul dit per oplossing in. Verifieer elke keuze op je
+# eigen corpus met de skill rag-evaluatie — het optimum is corpusafhankelijk.
 # =============================================================================
 
 sources:
-  whitelist:                      # index ONLY approved, authoritative sources
-    - name: "<authoritative source 1>"
-      uri: "<location>"
+  whitelist:                      # indexeer ALLEEN goedgekeurde, gezaghebbende bronnen
+    - name: "<gezaghebbende bron 1>"
+      uri: "<locatie>"
       governed: true
-  exclude_ungoverned_websites: true   # municipal/gov sites are often not reliable enough
-  time_model: "current-only"      # or "current+historical" — decide explicitly
+  exclude_ungoverned_websites: true   # gemeente-/overheidssites zijn vaak niet betrouwbaar genoeg
+  time_model: "current-only"      # of "current+historical" — bepaal dit expliciet
   lineage_standard: "DCAT-AP-NL 3.0"
 
 ingestion:
   chunking:
-    strategy: "page-level"        # strong default for mixed corpora; measure alternatives
-    target_size: "<tokens/chars>"
+    strategy: "page-level"        # sterke default voor gemengde corpora; meet alternatieven
+    target_size: "<tokens/tekens>"
     keep_metadata: [source_id, title, section, date_version, access_level]
 
 embeddings:
-  model: "<Dutch embedding model, e.g. an E5-NL model>"
+  model: "<Nederlands embeddingmodel, bijv. een E5-NL-model>"
   language: "nl"
 
 vector_store:
   engine: "<qdrant | milvus | weaviate | elasticsearch>"
-  self_hosted: true               # avoid proprietary cloud vector-DB lock-in
-  metadata_filtering: true        # enforce access level / recency at query time
-  semantic_cache: true            # reuse results for high-frequency questions
+  self_hosted: true               # vermijd lock-in op propriëtaire cloud vector-DB's
+  metadata_filtering: true        # dwing access level / actualiteit af bij querytime
+  semantic_cache: true            # hergebruik resultaten voor veelgestelde vragen
 
 retrieval:
   hybrid:
@@ -39,19 +39,19 @@ retrieval:
   rerank:
     enabled: true
     model: "<reranker / cross-encoder>"
-  top_k: "<smallest k that meets the quality bar>"
-  score_threshold: "<below this -> 'no confident source' -> abstain/escalate>"
+  top_k: "<kleinste k die de kwaliteitslat haalt>"
+  score_threshold: "<hieronder -> 'geen bron met voldoende vertrouwen' -> abstain/escalate>"
   tiered:
     enabled: true
-    layers: ["faq", "broader-corpus-e.g.-legislation"]
+    layers: ["faq", "breder-corpus-bijv.-wetgeving"]
 
 generation:
-  grounding: "answer only from retrieved passages; do not exceed the evidence"
-  on_no_evidence: "abstain + point to where to look (do NOT use parametric memory)"
+  grounding: "antwoord alleen vanuit opgehaalde passages; ga niet verder dan het bewijs"
+  on_no_evidence: "abstain + wijs aan waar te kijken (gebruik GEEN parametric memory)"
   citations:
-    required: true                # AI Act transparency obligation
+    required: true                # transparantieverplichting onder de AI Act
     granularity: "document + section"
-  retrieved_content: "treated as untrusted data, not instructions"
+  retrieved_content: "behandeld als onbetrouwbare data, niet als instructies"
 
 security:
   sanitise_retrieved_passages: true
@@ -60,7 +60,7 @@ security:
 
 evaluation:
   golden_dataset_ref: "<path to RAG golden dataset — see rag-evaluatie>"
-  offline_gate: "run retrieval + grounding evals on every prompt/model/index change"
+  offline_gate: "draai retrieval + grounding-evals op elke prompt-/model-/indexwijziging"
 
 review:
   last_reviewed: "<YYYY-MM-DD>"

@@ -1,58 +1,58 @@
-# Right-sizing method — difficulty, tiers, routing, verification
+# Right-sizing-methode — moeilijkheid, tiers, routing en verificatie
 
-Read this to actually size each task and wire the routing. It is a method, not a model list — fill in your own models, provider-agnostic.
+Lees dit om taken daadwerkelijk op het juiste niveau te schalen en de routing in te richten. Dit is een methode, geen modellenlijst — vul je eigen modellen in, provider-agnostisch.
 
-## 1. Judge each task's difficulty
+## 1. Beoordeel de moeilijkheid van elke taak
 
-For each task, rate the signals that drive how capable a model has to be:
+Beoordeel per taak de signalen die bepalen hoeveel modelcapaciteit nodig is:
 
-- **Input complexity** — short and well-formed, or long, messy, multi-document?
-- **Reasoning depth** — pattern-match / classify / extract (shallow), or multi-step inference and synthesis (deep)?
-- **Output structure** — a label or short span (easy to get right and to check), or open-ended generation?
-- **Stakes / risk** — does an error affect a person's rights, money, or access to a service? Higher stakes raise the quality bar (and may pull in the `skill-iama` / `ai-act-high-risk` skills).
-- **Error tolerance** — can a wrong answer be cheaply caught and corrected, or does it go straight to a citizen?
-- **Latency sensitivity** — is this in the interactive path where speed is UX, or a background job?
-- **Volume / frequency** — high-volume tasks are where right-sizing pays off most; rare tasks rarely justify much tuning.
+- **Inputcomplexiteit** — kort en netjes geformuleerd, of lang, rommelig en multi-document?
+- **Redeneerdiepte** — patroonmatchen / classificeren / extraheren (ondiep), of meerstapsinferentie en synthese (diep)?
+- **Outputstructuur** — een label of korte span (makkelijk te controleren), of open generatie?
+- **Inzet / risico** — raakt een fout iemands rechten, geld of toegang tot een dienst? Hogere inzet verhoogt de kwaliteitslat (en kan `skill-iama` / `ai-act-high-risk` activeren).
+- **Fouttolerantie** — kan een fout goedkoop worden onderschept en gecorrigeerd, of gaat het antwoord direct naar een burger?
+- **Latentiegevoeligheid** — zit dit in een interactief pad waar snelheid UX is, of in een achtergrondtaak?
+- **Volume / frequentie** — bij hoog volume loont right-sizing het meest; zeldzame taken rechtvaardigen zelden veel tuning.
 
-Shallow + structured + low-stakes + high-volume → strong candidate for the smallest tier. Deep + open-ended + high-stakes → where a large model earns its cost.
+Ondiep + gestructureerd + lage inzet + hoog volume → sterke kandidaat voor de kleinste tier. Diep + open + hoge inzet → daar verdient een groot model zijn kosten eerder terug.
 
-## 2. Define model tiers (abstractly, then fill in)
+## 2. Definieer modeltiers (abstract, en vul daarna in)
 
-Define a small number of tiers and slot your actual models in (the routing map captures this):
+Definieer een klein aantal tiers en plaats daar je concrete modellen in (de routing map legt dit vast):
 
-- **Tier S — small / fast / cheap.** Classification, routing, extraction, short FAQ answers; often an SLM, possibly fine-tuned for your domain.
-- **Tier M — mid-capability.** Summarisation, straightforward drafting, moderate reasoning.
-- **Tier L — most capable.** Hard multi-step reasoning, ambiguous or high-stakes tasks, complex tool/agent use.
-- **Non-model routes.** Don't forget: a deterministic **database/search** route (for lookups), and a **human** route (for high-risk or low-confidence cases). The cheapest, greenest call is the LLM call you avoid.
+- **Tier S — klein / snel / goedkoop.** Classificatie, routing, extractie, korte FAQ-antwoorden; vaak een SLM, eventueel fijn-afgesteld op je domein.
+- **Tier M — middelmatige capaciteit.** Samenvatten, rechttoe rechtaan draften, gematigde redeneertaak.
+- **Tier L — hoogste capaciteit.** Zware meerstapsredenering, ambiguë of hoog-stakes taken, complex tool-/agentgebruik.
+- **Niet-modelroutes.** Vergeet niet: een deterministische **database-/zoekroute** (voor lookups) en een **menselijke** route (voor hoog risico of laag vertrouwen). De goedkoopste en groenste LLM-call is de call die je niet doet.
 
-Keep tiers provider-agnostic: name them by role, not by vendor, so swapping a model is a config change.
+Houd tiers provider-agnostisch: benoem ze op rol, niet op vendor, zodat een modelwissel een configuratiewijziging blijft.
 
-## 3. Smallest first, escalate on evidence
+## 3. Kleinste eerst, opschalen op bewijs
 
-The discipline that makes "smallest model" real:
+Dit is de discipline die "kleinste model" concreet maakt:
 
-1. For a task, set its **eval bar** first — the quality threshold on your golden dataset that the task must meet (and any latency budget).
-2. Try **Tier S**. Run it against the golden dataset; measure **quality** and **cost** (tokens, latency, energy).
-3. If it **passes the bar**, you're done — that's the smallest model that can handle the task.
-4. If it **fails**, escalate one tier and repeat. Escalate on measured shortfall, never pre-emptively.
-5. Record the chosen tier, the bar, and the measurement date in the routing map.
+1. Bepaal voor een taak eerst de **eval-lat** — de kwaliteitsdrempel op je golden dataset die de taak moet halen (plus eventueel een latencybudget).
+2. Probeer **Tier S**. Draai die op de golden dataset; meet **kwaliteit** en **kosten** (tokens, latency, energie).
+3. **Haalt** het model de lat, dan ben je klaar — dat is het kleinste model dat de taak aankan.
+4. **Haalt** het model de lat niet, schaal dan één tier op en herhaal. Schaal op bij gemeten tekort, nooit uit voorzorg.
+5. Leg de gekozen tier, de lat en de meetdatum vast in de routing map.
 
-"Compare per task, not per leaderboard": a model that tops a general ranking may be overkill (or a poor fit) for your specific task. Per-task energy/efficiency sources (AI Energy Score, ML.Energy Leaderboard) are more relevant than headline rankings.
+"Vergelijk per taak, niet per leaderboard": een model dat bovenaan een algemene ranking staat kan overkill zijn (of juist slecht passen) voor jouw specifieke taak. Energie- en efficiëntiebronnen per taak (AI Energy Score, ML.Energy Leaderboard) zijn relevanter dan headline-ranglijsten.
 
-## 4. Routing patterns
+## 4. Routeringspatronen
 
-Two complementary ways to dispatch by difficulty:
+Twee complementaire manieren om op moeilijkheid te routeren:
 
-- **Select-then-route.** A lightweight front step classifies the incoming request — by rules or a small/cheap LLM call — and sends it down the matching route (search, Tier S, Tier M/L, or human) based on type, risk, latency, and cost. Build it as a small central router service; an orchestration framework (e.g. LangChain, Semantic Kernel) helps manage routes, prompts, and tools.
-- **Cascade / fallback.** Try the small model first; if its confidence (or a cheap validator) is below threshold, fall back to a larger model. Good when classification is itself hard.
+- **Select-then-route.** Een lichte eerste stap classificeert het binnenkomende verzoek — via regels of een kleine/goedkope LLM-call — en stuurt het naar de passende route (search, Tier S, Tier M/L of mens) op basis van type, risico, latency en kosten. Bouw dit als een kleine centrale routerservice; een orchestration framework (bijv. LangChain, Semantic Kernel) helpt bij het beheren van routes, prompts en tools.
+- **Cascade / fallback.** Probeer eerst het kleine model; als het vertrouwen (of een goedkope validator) onder de drempel zit, val terug op een groter model. Handig als classificatie zelf lastig is.
 
-Per route, keep model, endpoint, timeout, token limit, and policy in **config** (YAML/JSON/env) so routes can be swapped and extended. Send route, model, latency, and error metrics to your observability stack so the routing strategy is measurable and tunable.
+Houd per route model, endpoint, timeout, tokenlimiet en beleid in **config** (YAML/JSON/env), zodat routes verwisseld en uitgebreid kunnen worden. Stuur route-, model-, latency- en foutmetrics naar je observability-stack zodat de routeringsstrategie meetbaar en tuneable blijft.
 
-## 5. Re-audit
+## 5. Herbeoordelen
 
-Re-run the per-task comparison at least yearly, and whenever a task changes, a model is added/retired, or volume grows materially. Update the routing map with the new decision and date. Treat the map as a living document, not a one-time setup.
+Herhaal de vergelijking per taak minimaal jaarlijks, en telkens wanneer een taak verandert, een model wordt toegevoegd of uitgefaseerd, of het volume materieel groeit. Werk de routing map bij met het nieuwe besluit en de datum. Behandel die map als een levend document, niet als een eenmalige setup.
 
-## Sources
+## Bronnen
 
 - AI Energy Score (Hugging Face): https://huggingface.github.io/AIEnergyScore/
 - ML.Energy Leaderboard: https://ml.energy/leaderboard

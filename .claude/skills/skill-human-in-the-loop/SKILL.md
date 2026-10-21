@@ -1,61 +1,61 @@
 ---
 name: menselijke-controle
-description: "Use this skill when designing or building a digital assistant to ensure a human stays in control. Every solution must have a human-in-the-loop OPTION — a real way to review, intervene, override, or take over — and HIGH-RISK solutions must have MANDATORY, non-bypassable oversight before decisions take effect. Helps choose the right oversight model (human in / on / above / before the loop), makes it meaningful rather than a rubber stamp, and builds the override and escalation path into the architecture and UI. Triggers include 'human in the loop', 'HITL', 'menselijke controle', 'menselijk toezicht', 'human oversight', 'escalation', 'override', 'stop button', 'approval step', 'automated decision', 'geautomatiseerde besluitvorming', 'AVG art. 22', 'AI Act article 14', or finalising any assistant that makes decisions about people. Do not sign off without a human-control path — optional by default, mandatory when high-risk."
+description: "Gebruik deze skill wanneer je een digitale assistent ontwerpt of bouwt en wilt borgen dat een mens de controle houdt. Elke oplossing moet een human-in-the-loop OPTIE hebben — een echte manier om te beoordelen, in te grijpen, te overrulen of over te nemen — en HOOG-RISICO oplossingen moeten VERPLICHT, niet-omzeilbaar toezicht hebben voordat beslissingen effect krijgen. De skill helpt het juiste toezichtmodel te kiezen (human in / on / above / before the loop), maakt dat toezicht betekenisvol in plaats van een papieren vinkje, en bouwt override- en escalatiepaden in architectuur en UI. Triggers zijn onder meer 'human in the loop', 'HITL', 'menselijke controle', 'menselijk toezicht', 'human oversight', 'escalation', 'override', 'stop button', 'approval step', 'automated decision', 'geautomatiseerde besluitvorming', 'AVG art. 22', 'AI Act article 14', of het afronden van een assistent die beslissingen over mensen ondersteunt. Rond niets af zonder menselijk controlepad — standaard optioneel, verplicht bij hoog risico."
 ---
 
-# Human control over the assistant
+# Menselijke controle over de assistent
 
-A digital assistant may support the work, but it must never fully, autonomously make decisions that directly affect citizens. Two laws back this up: **AVG art. 22** (people have a right not to be subject to solely automated decisions with significant effects) and the **EU AI Act art. 14** (high-risk systems must allow effective human oversight). This skill makes sure a human can actually stay in control of the solution you build — and that the control is real, not a formality.
+Een digitale assistent mag werk ondersteunen, maar mag nooit volledig autonoom beslissingen nemen die burgers direct raken. Twee wettelijke kaders onderbouwen dat: **AVG art. 22** (mensen hebben het recht niet uitsluitend aan geautomatiseerde besluitvorming met ingrijpende gevolgen te worden onderworpen) en **EU AI Act art. 14** (hoog-risico systemen moeten effectief menselijk toezicht mogelijk maken). Deze skill zorgt ervoor dat een mens daadwerkelijk de controle kan houden over de oplossing die je bouwt — en dat die controle echt is, niet slechts een formaliteit.
 
-## The two rules this skill enforces
+## De twee regels die deze skill afdwingt
 
-1. **Every solution gets a human-in-the-loop *option*.** Whatever you build with this skill must include a genuine way for a person to review, intervene, override, or take over — an escalation path to a human, an override/stop control, and the ability to set the assistant's output aside. This holds even for low-risk assistants: a fallback to a human must exist and be reachable.
-2. **High-risk solutions get *mandatory*, non-bypassable human oversight.** If the solution is high-risk, a human must be in the loop **before any decision takes effect**, and that step cannot be silently disabled or skipped. Get the risk classification from the **`ai-act-high-risk`** skill; if it is high-risk (or it makes decisions about people in the sense of AVG art. 22), human-in-the-loop is required, not optional. Record it in the oversight plan and, for public bodies, in the FRIA (see the `skill-iama` skill).
+1. **Elke oplossing krijgt een human-in-the-loop *optie*.** Wat je met deze skill bouwt moet een echte manier bevatten voor een mens om te beoordelen, in te grijpen, te overrulen of over te nemen — een escalatiepad naar een mens, een override-/stopbediening en de mogelijkheid om de output van de assistent terzijde te leggen. Dit geldt ook voor laag-risico assistenten: een menselijke fallback moet bestaan en bereikbaar zijn.
+2. **Hoog-risico oplossingen krijgen *verplicht*, niet-omzeilbaar menselijk toezicht.** Als de oplossing hoog risico is, moet een mens in de lus zitten **voordat een beslissing effect krijgt**, en die stap mag niet stilzwijgend worden uitgeschakeld of overgeslagen. Haal de risicoclassificatie op via de **`ai-act-high-risk`** skill; als het hoog risico is (of beslissingen over mensen ondersteunt in de zin van AVG art. 22), is human-in-the-loop verplicht en niet optioneel. Leg dit vast in het toezichtplan en, voor publieke organisaties, ook in de FRIA (zie de `skill-iama`).
 
-If you cannot tell whether the solution is high-risk, treat the oversight as mandatory until the classification says otherwise.
+Kun je niet vaststellen of de oplossing hoog risico is, behandel het toezicht dan als verplicht totdat de classificatie iets anders uitwijst.
 
-## Choose the oversight model per use case
+## Kies het toezichtmodel per use case
 
-Don't apply one pattern blindly — pick deliberately, driven by risk, system type, and lifecycle phase (definitions in `references/oversight-models-and-meaningfulness.md`):
+Pas niet blind één patroon toe — kies bewust, gestuurd door risico, systeemtype en levenscyclusfase (definities in `references/oversight-models-and-meaningfulness.md`):
 
-- **Human in the loop** — a person reviews each output *before* a decision is made. The default for high-risk and for decisions about individuals.
-- **Human on the loop** — a person monitors and can intervene. Acceptable only with concrete intervention thresholds (see the sham-oversight warning below).
-- **Human above the loop** — a person steers at the strategic/ethical level.
-- **Human before the loop** — ethical considerations are built into the system up front.
+- **Human in the loop** — een mens beoordeelt elke relevante output *voordat* een beslissing wordt genomen. De standaard voor hoog risico en voor beslissingen over individuen.
+- **Human on the loop** — een mens monitort en kan ingrijpen. Alleen acceptabel met concrete interventiedrempels (zie de waarschuwing voor schijn-toezicht hieronder).
+- **Human above the loop** — een mens stuurt op strategisch en ethisch niveau.
+- **Human before the loop** — ethische en juridische randvoorwaarden worden vooraf in het systeem ingebouwd.
 
-At high volume, oversight shifts from the individual decision to the **decision system as a whole** — its goals, norms, data, exceptions, error rates, escalations, audits, and stop buttons. Design for that, not just for one reviewer clicking "approve".
+Bij hoog volume verschuift toezicht van de individuele beslissing naar het **beslissysteem als geheel** — doelen, normen, data, uitzonderingen, foutpercentages, escalaties, audits en stopknoppen. Ontwerp daarvoor, niet alleen voor één beoordelaar die op "goedkeuren" klikt.
 
-## Make the oversight meaningful, not a rubber stamp
+## Maak het toezicht betekenisvol, geen afvinkhandeling
 
-This is where human control usually fails. Hold these lines:
+Hier gaat menselijke controle meestal mis. Houd daarom deze lijnen vast:
 
-- **Intervene at the right moment.** Control *after* the system has already acted controls nothing. For high-risk, the human acts before the decision takes effect.
-- **Set concrete intervention thresholds.** "A human is on the loop" is sham oversight if it means glancing at dashboards. Define the specific conditions (confidence below X, certain case types, flagged risks) at which a human *must* step in.
-- **The reviewer must be able — and free — to intervene.** Oversight is only real if the person can halt the system, set output aside, or reverse a decision, both technically and organisationally. Build a working stop/override, and make sure reviewers are not penalised for going against the system.
-- **Watch for rubber-stamping.** If reviewers almost never deviate from the assistant's output, that is a signal there is effectively no human intervention — monitor the deviation rate and revise the process if it is near zero. Design against automation bias (show uncertainty, withhold the suggestion until the human has formed a view, etc.).
-- **Check all four dimensions.** The Autoriteit Persoonsgegevens frames meaningful intervention across **human, technology & design, process, and governance**. A control point strong on one but failing on another is not meaningful — verify all four.
+- **Grijp op het juiste moment in.** Controle *nadat* het systeem al heeft gehandeld, controleert niets. Bij hoog risico handelt de mens vóórdat de beslissing effect krijgt.
+- **Stel concrete interventiedrempels vast.** "Er kijkt een mens mee" is schijn-toezicht als dat neerkomt op vluchtig dashboards bekijken. Definieer de precieze condities (vertrouwen onder X, bepaalde casustypen, gemarkeerde risico's) waarbij een mens *moet* ingrijpen.
+- **De beoordelaar moet kunnen ingrijpen — en daartoe vrij zijn.** Toezicht is alleen echt als iemand het systeem technisch en organisatorisch kan stoppen, output terzijde kan leggen of een beslissing kan terugdraaien. Bouw een werkende stop/override en zorg dat beoordelaars niet worden benadeeld als zij tegen het systeem ingaan.
+- **Let op afstempelgedrag.** Als beoordelaars bijna nooit afwijken van de output van de assistent, is dat een signaal dat er feitelijk geen menselijke interventie is — monitor de afwijkingsgraad en pas het proces aan als die bijna nul is. Ontwerp tegen automation bias (toon onzekerheid, houd suggesties achter totdat de mens zelf een eerste oordeel heeft gevormd, enzovoort).
+- **Toets alle vier dimensies.** De Autoriteit Persoonsgegevens benadert betekenisvolle tussenkomst via **mens, technologie & ontwerp, proces en governance**. Een controlepunt dat sterk is op één dimensie maar faalt op een andere, is niet betekenisvol — verifieer alle vier.
 
-## Define what the system may never decide alone
+## Bepaal wat het systeem nooit alleen mag beslissen
 
-Per use case, write down which decisions are **always** made by a human, even when the assistant gives advice — and make that boundary hold in practice. Formal documentation is not enough if reviewers structurally adopt the output without independent judgement.
+Leg per use case vast welke beslissingen **altijd** door een mens worden genomen, ook als de assistent adviseert — en zorg dat die grens in de praktijk standhoudt. Formele documentatie is niet genoeg als beoordelaars structureel de output overnemen zonder zelfstandig oordeel.
 
-## Build it into the solution
+## Bouw dit in de oplossing in
 
-The control path is part of the deliverable, not a policy footnote:
+Het controlepad is onderdeel van de oplevering, geen beleidsvoetnoot:
 
-- a reachable **escalation / handoff to a human** (ties into your error-handling: hand off after difficulty, not only when the user demands it);
-- an **override / stop** control the overseer can actually use, surfaced in the UI (coordinate with the `wcag-accessibility` and `organisatie-huisstijl` skills so it is accessible and on-brand);
-- **routing thresholds** that send low-confidence or high-stakes cases to a person (this pairs with a select-then-route / model-routing setup);
-- **logging of human decisions** (who reviewed, what they changed, when) for auditability;
-- clear **responsibilities** — never one person for the whole of control. Capture in a RACI/VERI matrix who is responsible per phase, who is ultimately accountable for deviant behaviour, and who handles signals from operations. Don't offload process responsibility onto the individual reviewer.
+- een bereikbaar **escalatie- / overdrachtspad naar een mens** (gekoppeld aan je foutafhandeling: overdracht na moeilijkheden, niet pas als de gebruiker erom vraagt);
+- een **override- / stopbediening** die de toezichthouder echt kan gebruiken, zichtbaar in de UI (stem af met de skills `wcag-accessibility` en `organisatie-huisstijl` zodat dit toegankelijk en in huisstijl is);
+- **routeringsdrempels** die laagvertrouwen- of hoog-stakes cases naar een mens sturen (dit past bij een select-then-route / model-routing-opzet);
+- **logging van menselijke beslissingen** (wie beoordeelde, wat wijzigde, wanneer) voor auditability;
+- heldere **verantwoordelijkheden** — nooit één persoon voor de volledige controle. Leg in een RACI/VERI-matrix vast wie per fase verantwoordelijk is, wie eindverantwoordelijk is voor afwijkend gedrag en wie signalen uit operatie oppakt. Schuif procesverantwoordelijkheid niet af op de individuele beoordelaar.
 
-Capture all of this in `templates/human-oversight-plan.md` (which also feeds section 5 of the `skill-iama` toetsingsdossier).
+Leg dit alles vast in `templates/human-oversight-plan.md` (dit voedt ook sectie 5 van het toetsingsdossier uit `skill-iama`).
 
-## Don't call it done without a control path
+## Noem het niet af zonder controlepad
 
-Before treating the solution as finished, confirm the human-control path exists and works: optional for low-risk, mandatory and non-bypassable for high-risk. If it is missing, build it; if it is high-risk and the oversight can be skipped, that is a blocker, not a nice-to-have.
+Voordat je de oplossing als afgerond beschouwt, bevestig je dat het menselijke controlepad bestaat en werkt: optioneel voor laag risico, verplicht en niet-omzeilbaar voor hoog risico. Ontbreekt het, bouw het dan; en als het om hoog risico gaat en toezicht kan worden overgeslagen, dan is dat een blocker, geen nice-to-have.
 
-## Sources
+## Bronnen
 
 - Algoritmekader — Menselijke controle over algoritmes: https://minbzk.github.io/Algoritmekader/onderwerpen/menselijke-controle/
 - Algoritmekader — Betekenisvolle menselijke tussenkomst (maatregel): https://minbzk.github.io/Algoritmekader/voldoen-aan-wetten-en-regels/maatregelen/6-imp-03-menselijke-tussenkomst/index.html

@@ -1,61 +1,61 @@
 ---
 name: kleinste-model-per-taak
-description: "Use this skill when a digital assistant makes LLM calls and a model must be chosen — at architecture time, when wiring an inference call, or whenever the default is to reach for the biggest model. Enforces 'choose the smallest model that can handle the task': decompose the assistant into discrete tasks, judge difficulty, and make the developer pick — and write down — which model each task uses, escalating to a larger model only when evals show the small one falls short. Triggers include 'which model', 'model selection', 'kies een model', 'kleinste model', 'model routing', 'SLM', 'frontier model', 'too expensive', 'latency', 'token cost', 'inference cost', 'energy of inference', or building any LLM-backed feature. Also raise it when an assistant uses one large model for every task. Provider-agnostic — it gives a method, not specific model names."
+description: "Gebruik deze skill wanneer een digitale assistent LLM-calls maakt en een modelkeuze nodig is — in de architectuurfase, bij het aansluiten van inference, of zodra de reflex ontstaat om het grootste model te kiezen. De skill dwingt af: 'kies het kleinste model dat de taak aankan': splits de assistent op in discrete taken, beoordeel de moeilijkheid en laat de ontwikkelaar per taak vastleggen welk model wordt gebruikt, waarbij alleen naar een groter model wordt opgeschaald als evaluaties laten zien dat het kleine model tekortschiet. Triggers zijn onder meer 'which model', 'model selection', 'kies een model', 'kleinste model', 'model routing', 'SLM', 'frontier model', 'too expensive', 'latency', 'token cost', 'inference cost', 'energy of inference' of het bouwen van een feature die op LLM's draait. Gebruik de skill ook als een assistent één groot model voor alle taken gebruikt. Provider-agnostisch — deze skill geeft een methode, geen specifieke modelnamen."
 ---
 
-# Choose the smallest model that can handle the task
+# Kies het kleinste model dat de taak aankan
 
-Not every task needs a frontier model. Reaching for one big general-purpose model for everything is the easy default, and it is wasteful: it costs more, runs slower, and burns more energy than the work requires. At the volume a citizen-facing assistant handles, that waste compounds — a mature assistant spends most of its footprint on inference, so the model you pick per task is one of the highest-leverage decisions you make. The rule is simple: **per task, pick the smallest model that reliably does the job, and use a big model only where the task genuinely needs it.**
+Niet elke taak heeft een frontier model nodig. Eén groot generiek model voor alles kiezen is de makkelijke standaard, maar ook verspilling: het kost meer, is trager en verbruikt meer energie dan het werk vraagt. Op het volume van een burgergerichte assistent stapelt die verspilling zich op — een volwassen assistent besteedt het grootste deel van zijn footprint aan inference, dus het model dat je per taak kiest is een van de beslissingen met de meeste hefboom. De regel is simpel: **kies per taak het kleinste model dat het werk betrouwbaar aankan, en gebruik alleen een groot model waar de taak dat echt vereist.**
 
-Your role here is to make that choice **explicit and per-task** — not implicit and uniform. Make the developer decide, and record, which model each task uses.
+Jouw rol is om die keuze **expliciet en per taak** te maken — niet impliciet en uniform. Laat de ontwikkelaar beslissen, en vastleggen, welk model elke taak gebruikt.
 
-## Step 0 — does this task even need an LLM?
+## Stap 0 — heeft deze taak überhaupt een LLM nodig?
 
-Before choosing a model, ask whether the task needs an LLM at all. For deterministic work — a lookup in a table, a fixed set of answers, a query that maps to one source — a classic database or search function is typically orders of magnitude cheaper and greener than any LLM call. **AI is not a default; it is a choice with a cost.** Strip the tasks that don't need a model before sizing the ones that do.
+Vraag vóór modelkeuze eerst of de taak wel een LLM nodig heeft. Voor deterministisch werk — een tabelopzoeking, een vaste antwoordset, een query die naar één bron wijst — is een klassieke database- of zoekfunctie meestal ordes van grootte goedkoper en zuiniger dan een LLM-call. **AI is geen standaard, maar een keuze met kosten.** Haal de taken die geen model nodig hebben eerst uit de stroom, voordat je de rest gaat schalen.
 
-## Make the developer define the per-task mapping
+## Laat de ontwikkelaar de taak-naar-model mapping definiëren
 
-This is the heart of the skill. Don't let model choice stay implicit (a single `model=` constant threaded everywhere) or uniform (the biggest model for all). Instead:
+Dit is de kern van de skill. Laat modelkeuze niet impliciet blijven (één `model=`-constante overal door de code) of uniform worden (het grootste model voor alles). In plaats daarvan:
 
-1. **Decompose** the assistant into the discrete tasks it performs — e.g. intent classification, routing, entity extraction, FAQ answering, summarisation, drafting, multi-step reasoning, tool/agent use.
-2. For each task, have the developer choose a model and **write it down** in a routing map (start from `templates/model-routing-map.yaml`). The map is the single source of truth and lives in config, so models can be swapped without touching code.
-3. If the developer hasn't decided, **ask** them per task — or propose a draft mapping based on task difficulty for them to confirm. The choice is theirs to own; your job is to force the decision into the open and capture it.
+1. **Splits** de assistent op in de afzonderlijke taken die hij uitvoert — bijvoorbeeld intentclassificatie, routing, entity extraction, FAQ-beantwoording, samenvatten, draften, meerstapsredenering, tool- of agentgebruik.
+2. Laat de ontwikkelaar per taak een model kiezen en **vastleggen** in een routing map (start met `templates/model-routing-map.yaml`). Die map is de centrale bron van waarheid en leeft in configuratie, zodat modellen verwisseld kunnen worden zonder codewijzigingen.
+3. Als de ontwikkelaar nog niet heeft gekozen, **vraag** dan per taak door — of stel een conceptmapping voor op basis van taakmoeilijkheid ter bevestiging. De keuze blijft van de ontwikkelaar; jouw taak is de beslissing zichtbaar te maken en vast te leggen.
 
-A task→model map that someone deliberately filled in beats a buried default every time — it can be reviewed, measured, and changed.
+Een bewust ingevulde taak→model map is altijd beter dan een verstopt defaultgedrag — die kun je reviewen, meten en aanpassen.
 
-## Right-size each task: smallest first, escalate on evidence
+## Schaal taken passend: kleinste eerst, opschalen op bewijs
 
-For each task, start at the **smallest plausible model** and move up only when you have to:
+Begin voor elke taak met het **kleinst plausibele model** en schaal alleen op als het nodig blijkt:
 
-- **Start small, then measure.** Run the candidate model against your **golden dataset** (see your evaluation / offline-validation practice) and measure both **quality** and **cost** (tokens, latency, energy). Upgrade to a larger class **only when the quality demonstrably falls short** for that task — not because a bigger model "feels smarter".
-- **"Smallest that can handle the task" = smallest model that passes your eval bar** for that task. Define the bar per task before choosing.
-- **Compare per task, not per leaderboard.** A FAQ assistant and a document-searching agent have different needs; a general ranking doesn't know your use case. Where useful, consult per-task energy/efficiency sources rather than headline rankings.
-- Small, fine-tuned models (SLMs) are often a structurally cheaper, greener fit for narrow, domain-specific tasks — consider them, but still verify on your data.
+- **Begin klein, meet daarna.** Draai het kandidaatmodel op je **golden dataset** (zie je evaluatie- / offline-validatiepraktijk) en meet zowel **kwaliteit** als **kosten** (tokens, latency, energie). Schaal alleen op naar een grotere modelklasse **als de kwaliteit aantoonbaar tekortschiet** voor die taak — niet omdat een groter model "slimmer aanvoelt".
+- **"Het kleinste model dat de taak aankan" = het kleinste model dat je evaluatiedrempel haalt** voor die taak. Definieer die drempel per taak vóór de keuze.
+- **Vergelijk per taak, niet per leaderboard.** Een FAQ-assistent en een agent die documenten doorzoekt hebben andere behoeften; een algemene ranking kent jouw use case niet. Raadpleeg waar zinvol energie- of efficiëntiebronnen per taak, niet alleen headlines.
+- Kleine, fijn-afgestelde modellen (SLM's) zijn vaak structureel goedkoper en groener voor smalle, domeinspecifieke taken — overweeg ze, maar verifieer altijd op je eigen data.
 
-See `references/right-sizing-method.md` for difficulty signals, how to define tiers, and routing patterns.
+Zie `references/right-sizing-method.md` voor moeilijkheidssignalen, het definiëren van tiers en routeringspatronen.
 
-## Route instead of defaulting
+## Routeer in plaats van te standaardiseren
 
-Once tasks are sized, wire the dispatch so simple prompts go to a small model and only complex ones reach a large model — a **router** (select-then-route) or a **cascade** (try small first, fall back to large on low confidence). Small/large routing is the technique with the highest demonstrated efficiency at preserved quality. Keep every route's model, endpoint, timeout, and token limit in **configuration**, not hard-coded, so the mapping stays swappable. (Routing detail is in `references/right-sizing-method.md`; this composes with a dedicated select-then-route practice if you have one.)
+Zodra taken zijn geschaald, richt je de dispatch zo in dat eenvoudige prompts naar een klein model gaan en alleen complexe prompts een groot model bereiken — via een **router** (select-then-route) of een **cascade** (eerst klein proberen, bij laag vertrouwen terugvallen op groot). Routering klein/groot is de techniek met de hoogste aangetoonde efficiëntie bij behoud van kwaliteit. Houd model, endpoint, timeout en tokenlimiet per route in **configuratie**, niet hardcoded, zodat de mapping verwisselbaar blijft. (De routeringsdetails staan in `references/right-sizing-method.md`; dit combineert goed met een aparte select-then-route-praktijk als je die hebt.)
 
-## Re-audit periodically
+## Herbeoordeel periodiek
 
-Model choice is not set-and-forget. New models appear, tasks change, and usage grows — all of which shift the optimum. Re-run the comparison at least yearly (and whenever a task or its volume changes materially), and update the routing map with the date. A choice that was efficient one year can be outdated the next.
+Modelkeuze is geen set-and-forget. Nieuwe modellen verschijnen, taken veranderen en gebruik groeit — dat alles verschuift het optimum. Herhaal de vergelijking minimaal jaarlijks (en telkens als een taak of het volume ervan wezenlijk verandert) en werk de routing map bij met datum. Wat één jaar efficiënt was, kan het volgende jaar achterhaald zijn.
 
-## Pitfalls
+## Valkuilen
 
-- **Defaulting to the biggest model "to be safe."** At scale this quietly multiplies cost, latency, and energy; the safety is illusory if you never measured whether a smaller model passes.
-- **Choosing by vibes, not evals.** "Seems smarter" is not a basis — measure quality and cost on the golden dataset.
-- **One model for every task.** This couples easy and hard tasks to the same expensive tier; the win comes from separating them.
-- **Hard-coding model IDs throughout the code.** It makes right-sizing and swapping impossible — put the mapping in config.
-- **Escalating by default instead of as evidence.** Start small and move up on proof, not the reverse.
-- **Over-optimising no-volume tasks.** Don't spend a week shaving cents off a once-a-day call; match the effort to the task's volume too.
+- **Standaard naar het grootste model grijpen "voor de zekerheid".** Op schaal vermenigvuldigt dat stilzwijgend kosten, latency en energieverbruik; die schijnveiligheid is waardeloos als je nooit hebt gemeten of een kleiner model volstaat.
+- **Kiezen op gevoel in plaats van evaluaties.** "Voelt slimmer" is geen basis — meet kwaliteit en kosten op de golden dataset.
+- **Eén model voor alle taken.** Daarmee koppel je makkelijke en moeilijke taken aan dezelfde dure tier; de winst komt juist uit het scheiden ervan.
+- **Model-ID's overal in code hardcoden.** Dat maakt right-sizing en wisselen vrijwel onmogelijk — zet de mapping in configuratie.
+- **Standaard opschalen in plaats van op bewijs.** Begin klein en ga alleen omhoog bij aantoonbare noodzaak.
+- **Te veel optimaliseren op taken zonder volume.** Besteed geen week aan het wegschaven van centen op een call die één keer per dag draait; stem de inspanning af op het gebruiksvolume.
 
-## How this fits the rest of the framework
+## Hoe dit past in de rest van het framework
 
-Right-sizing is one lever among several for efficient, sustainable inference — it pairs with making each call itself leaner (output limits, streaming, caching, RAG tuning) and with the evaluation discipline that tells you whether a smaller model is good enough. It is also a sustainability decision, not only a technical one: weigh social and economic criteria alongside pure energy efficiency.
+Right-sizing is één van meerdere hefbomen voor efficiënte, duurzame inference — naast het zuiniger maken van elke call zelf (outputlimieten, streaming, caching, RAG-tuning) en de evaluatiediscipline die aantoont of een kleiner model goed genoeg is. Het is ook een duurzaamheidsbeslissing, niet alleen een technische: weeg sociale en economische criteria mee naast pure energie-efficiëntie.
 
-## Sources
+## Bronnen
 
 - AI Energy Score (Hugging Face) — per-task energy efficiency: https://huggingface.github.io/AIEnergyScore/
 - ML.Energy Leaderboard: https://ml.energy/leaderboard

@@ -1,60 +1,60 @@
-# Oversight models, meaningfulness, and the legal mapping
+# Toezichtmodellen, betekenisvolle tussenkomst en de juridische koppeling
 
-Read this to choose an oversight model and to judge whether the control you've designed is actually meaningful. Orientation, not legal advice — the obligation and its sufficiency are for compliance/legal and the FG/DPO to confirm.
+Lees dit om een toezichtmodel te kiezen en om te beoordelen of de ontworpen controle ook echt betekenisvol is. Dit is oriëntatie, geen juridisch advies — de verplichting en de toereikendheid ervan moeten door compliance/juridisch en de FG/DPO worden bevestigd.
 
-## The four oversight models
+## De vier toezichtmodellen
 
-Pick deliberately per use case; the right choice depends on the type of system, the risk, and the lifecycle phase. They are not mutually exclusive — a system often combines several.
+Kies bewust per use case; de juiste keuze hangt af van het systeemtype, het risico en de levenscyclusfase. De modellen sluiten elkaar niet uit — een systeem combineert er vaak meerdere.
 
-- **Human in the loop (HITL).** A person reviews each relevant output *before* a decision is made or an action is taken. Highest assurance; the default for high-risk systems and for any decision with significant effect on an individual.
-- **Human on the loop (HOTL).** A person monitors operation and can intervene, but the system acts without per-case approval. Only acceptable with **concrete intervention thresholds** and a real ability to stop the system — otherwise it degrades into sham oversight.
-- **Human above the loop.** A person governs at the strategic and ethical level — setting goals, norms, and boundaries, and reviewing aggregate behaviour rather than individual outputs.
-- **Human before the loop.** Ethical and legal considerations are designed into the system up front (constraints, refusals, guardrails) so that some bad outcomes are prevented by construction.
+- **Human in the loop (HITL).** Een mens beoordeelt elke relevante output *voordat* een beslissing wordt genomen of actie volgt. Hoogste mate van waarborg; de standaard voor hoog-risico systemen en voor beslissingen met significante gevolgen voor individuen.
+- **Human on the loop (HOTL).** Een mens monitort de werking en kan ingrijpen, maar het systeem handelt zonder goedkeuring per geval. Alleen acceptabel met **concrete interventiedrempels** en een echte mogelijkheid om het systeem te stoppen — anders vervalt het tot schijn-toezicht.
+- **Human above the loop.** Een mens stuurt op strategisch en ethisch niveau — doelen, normen en grenzen — en beoordeelt geaggregeerd gedrag in plaats van individuele outputs.
+- **Human before the loop.** Ethische en juridische overwegingen worden vooraf in het systeem ingebouwd (beperkingen, weigeringen, guardrails), zodat bepaalde slechte uitkomsten al constructief worden voorkomen.
 
-### When is human-in-the-loop mandatory (not just optional)?
+### Wanneer is human-in-the-loop verplicht (en niet alleen optioneel)?
 
-- The system is **high-risk** under the EU AI Act (Annex III) → **art. 14** requires effective human oversight; for public-body deployers this is part of the **art. 27 FRIA**. Use the `ai-act-high-risk` and `skill-iama` skills.
-- The system produces a **solely automated decision with legal or similarly significant effect** on a person → **AVG art. 22**: there must be meaningful human intervention, or a recognised exception that is justified.
-- When unsure, treat oversight as mandatory until the classification says otherwise.
+- Het systeem is **hoog risico** onder de EU AI Act (Annex III) → **art. 14** vereist effectief menselijk toezicht; voor publieke deployers is dit onderdeel van de **FRIA uit art. 27**. Gebruik `ai-act-high-risk` en `skill-iama`.
+- Het systeem produceert een **uitsluitend geautomatiseerde beslissing met juridische of vergelijkbaar significante gevolgen** voor een persoon → **AVG art. 22**: er moet betekenisvolle menselijke tussenkomst zijn, of een erkende uitzondering die juridisch is onderbouwd.
+- Bij twijfel behandel je toezicht als verplicht totdat de classificatie anders uitwijst.
 
-Optional-but-recommended HITL still applies everywhere else: even a low-risk assistant needs a reachable fallback to a human.
+Optionele maar aanbevolen HITL blijft elders ook relevant: zelfs een laag-risico assistent heeft een bereikbare menselijke fallback nodig.
 
-## Volume changes where oversight sits
+## Volume verandert waar toezicht landt
 
-Reviewing every output one-by-one does not scale. At high volume, the locus of control shifts from the **individual decision** to the **decision-making system as a whole**: its goals, norms, data quality, defined exceptions, error rates, escalation routes, audits, and stop buttons. Design oversight at that level — with sampling, thresholds, and monitoring — rather than pretending a human reads everything.
+Elke output één voor één beoordelen schaalt niet. Bij hoog volume verschuift het controlepunt van de **individuele beslissing** naar het **beslissysteem als geheel**: doelen, normen, datakwaliteit, gedefinieerde uitzonderingen, foutpercentages, escalatieroutes, audits en stopknoppen. Ontwerp toezicht op dát niveau — met steekproeven, drempels en monitoring — in plaats van te doen alsof iemand alles leest.
 
-## Meaningful vs. sham oversight
+## Betekenisvol versus schijn-toezicht
 
-A control point can exist on paper and mean nothing. Test it against these:
+Een controlepunt kan op papier bestaan en in de praktijk niets voorstellen. Toets het aan deze punten:
 
-- **Right moment** — intervention happens before the decision takes effect, not as a post-hoc audit.
-- **Concrete thresholds** — specific, written conditions trigger mandatory human action (low confidence, case type, flagged risk).
-- **Real power to act** — the reviewer can technically and organisationally halt the system, set aside output, or reverse a decision, and is not penalised for doing so.
-- **Independent judgement** — reviewers actually deviate from the system sometimes. A near-zero deviation rate is a red flag for rubber-stamping; monitor it and revise the process. Design against automation bias (e.g. surface uncertainty, or have the human form a view before seeing the suggestion).
-- **The boundary holds** — the decisions you said a human must always make are, in practice, made by a human.
+- **Juiste moment** — interventie vindt plaats vóórdat de beslissing effect krijgt, niet pas als audit achteraf.
+- **Concrete drempels** — specifieke, vastgelegde voorwaarden activeren verplichte menselijke actie (laag vertrouwen, casustype, gemarkeerd risico).
+- **Echte handelingsmacht** — de beoordelaar kan het systeem technisch en organisatorisch stoppen, output terzijde leggen of een beslissing terugdraaien, en wordt daar niet voor gestraft.
+- **Onafhankelijk oordeel** — beoordelaars wijken soms daadwerkelijk af van het systeem. Een afwijkingsgraad dicht bij nul is een alarmsignaal voor afstempelgedrag; monitor dit en pas het proces aan. Ontwerp tegen automation bias (bijvoorbeeld door onzekerheid te tonen of de mens eerst een oordeel te laten vormen).
+- **De grens houdt stand** — de beslissingen waarvan je zei dat een mens ze altijd moest nemen, worden in de praktijk ook echt door een mens genomen.
 
-### The Autoriteit Persoonsgegevens' four dimensions
+### De vier dimensies van de Autoriteit Persoonsgegevens
 
-The AP frames meaningful human intervention across four dimensions. Strength on one cannot compensate for a gap in another:
+De AP benadert betekenisvolle menselijke tussenkomst via vier dimensies. Sterkte op één dimensie compenseert geen tekort op een andere:
 
-1. **Human** — competence, authority, time, and willingness to intervene.
-2. **Technology & design** — the system surfaces what the human needs and provides working override/stop controls.
-3. **Process** — clear intervention moments, thresholds, and escalation procedures.
-4. **Governance** — roles, accountability, and monitoring that keep the oversight honest over time.
+1. **Mens** — competentie, bevoegdheid, tijd en bereidheid om in te grijpen.
+2. **Technologie & ontwerp** — het systeem toont wat de mens nodig heeft en biedt werkende override-/stopbediening.
+3. **Proces** — duidelijke interventiemomenten, drempels en escalatieprocedures.
+4. **Governance** — rollen, accountability en monitoring die het toezicht ook op termijn eerlijk houden.
 
-## Responsibilities — never one person
+## Verantwoordelijkheden — nooit één persoon alleen
 
-Capture in a RACI or VERI matrix who is responsible for human control **per lifecycle phase**, who is ultimately accountable when the system behaves unexpectedly, and who is the contact point for signals from operations. Do not offload responsibility for the whole control process onto the individual reviewer — that is both unfair and ineffective.
+Leg in een RACI- of VERI-matrix vast wie verantwoordelijk is voor menselijke controle **per levenscyclusfase**, wie uiteindelijk accountable is als het systeem onverwacht gedrag vertoont, en wie het aanspreekpunt is voor signalen uit de operatie. Schuif verantwoordelijkheid voor het hele controleproces niet af op de individuele beoordelaar — dat is zowel onrechtvaardig als ineffectief.
 
-## What to build (design checklist)
+## Wat je moet bouwen (ontwerpchecklist)
 
-- Reachable escalation / handoff to a human (proactive, not only on user demand).
-- A working override / stop control, surfaced accessibly in the UI.
-- Routing thresholds that send low-confidence or high-stakes cases to a person.
-- Logging of human decisions (who, what changed, when) for auditability.
-- Monitoring of the deviation rate and of whether the never-decide-alone boundary holds.
+- Bereikbare escalatie / overdracht naar een mens (proactief, niet alleen op verzoek van de gebruiker).
+- Een werkende override- / stopbediening, toegankelijk zichtbaar in de UI.
+- Routeringsdrempels die laagvertrouwen- of hoog-stakes cases naar een persoon sturen.
+- Logging van menselijke beslissingen (wie, wat wijzigde, wanneer) voor auditability.
+- Monitoring van de afwijkingsgraad en of de nooit-alleen-beslissen-grens standhoudt.
 
-## Sources
+## Bronnen
 
 - Algoritmekader — Menselijke controle: https://minbzk.github.io/Algoritmekader/onderwerpen/menselijke-controle/
 - Algoritmekader — Betekenisvolle menselijke tussenkomst: https://minbzk.github.io/Algoritmekader/voldoen-aan-wetten-en-regels/maatregelen/6-imp-03-menselijke-tussenkomst/index.html

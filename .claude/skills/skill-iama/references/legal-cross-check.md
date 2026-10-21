@@ -1,44 +1,44 @@
-# Legal cross-check — IAMA outcomes against concrete legal duties
+# Juridische kruistoets — IAMA-uitkomsten tegenover concrete juridische plichten
 
-A completed IAMA is **necessary but not sufficient**. The IAMA is a deliberation about fundamental-rights and ethical impact; it does not by itself guarantee that every concrete legal obligation from the **EU AI Act**, the **AVG/GDPR**, and the **Awb** is met. Walk this checklist *with* the developer (and have the compliance officer / FG verify), marking for each row whether it was discussed in the IAMA **and** whether the legal duty is actually secured. Anything not secured becomes an open item with an owner and a deadline in the dossier.
+Een afgeronde IAMA is **noodzakelijk maar niet voldoende**. De IAMA is een afweging over grondrechten en ethische impact; zij garandeert op zichzelf niet dat elke concrete juridische verplichting uit de **EU AI Act**, de **AVG/GDPR** en de **Awb** is afgedekt. Loop deze checklist *samen met* de ontwikkelaar door (en laat compliance / FG verifiëren), en markeer per regel of het onderwerp in de IAMA is besproken **én** of de juridische plicht daadwerkelijk is geborgd. Alles wat niet geborgd is, wordt een open punt met eigenaar en deadline in het dossier.
 
-This is a checklist to structure the conversation — not legal advice. Final judgement on each row belongs to compliance/legal.
+Dit is een checklist om het gesprek te structureren — geen juridisch advies. Het eindoordeel per regel ligt bij compliance/juridisch.
 
-## Cross-check table
+## Kruistoetstabel
 
-| IAMA theme | Relevant law | Concrete obligation to confirm |
+| IAMA-thema | Relevante wet | Concrete verplichting om te bevestigen |
 |---|---|---|
-| Purpose limitation & necessity | AVG art. 5(1)(b) and (c) | Processing purpose described; no further processing outside that purpose |
-| Lawful basis for processing | AVG art. 6 / art. 9 (special categories) | A valid basis established for each data type |
-| Automated decision-making | AVG art. 22 | Meaningful human intervention arranged, or the exception justified |
-| Transparency to the citizen | AI Act art. 50 / AVG art. 13–14 | Information about the use of AI is provided to users |
-| Human oversight | AI Act art. 14 (high-risk) | An oversight mechanism is described and assigned to someone |
-| Logging & auditability | AI Act art. 12 (high-risk) | Logging of relevant decisions is in place |
-| Non-discrimination | Awb art. 2:4 / ECHR art. 14 | Bias check performed; results documented |
-| Data-subject rights | AVG art. 15–22 | A procedure for access, correction and objection exists |
-| Accountability | AVG art. 5(2) | Records of processing (verwerkingsregister) updated |
-| Right to remedy / reasoning | Awb afd. 3.7 / art. 3:46–3:50 | Decisions sufficiently reasoned; objection possible |
+| Doelbeperking en noodzaak | AVG art. 5(1)(b) en (c) | Verwerkingsdoel is beschreven; geen verdere verwerking buiten dat doel |
+| Rechtsgrond voor verwerking | AVG art. 6 / art. 9 (bijzondere categorieën) | Voor elk datatype is een geldige grondslag vastgesteld |
+| Geautomatiseerde besluitvorming | AVG art. 22 | Betekenisvolle menselijke tussenkomst is geregeld, of de uitzondering is onderbouwd |
+| Transparantie richting burger | AI Act art. 50 / AVG art. 13–14 | Informatie over het gebruik van AI wordt aan gebruikers verstrekt |
+| Menselijk toezicht | AI Act art. 14 (hoog risico) | Een toezichtmechanisme is beschreven en aan iemand toegewezen |
+| Logging en auditability | AI Act art. 12 (hoog risico) | Logging van relevante beslissingen is ingericht |
+| Non-discriminatie | Awb art. 2:4 / EVRM art. 14 | Bias-check is uitgevoerd; resultaten zijn vastgelegd |
+| Rechten van betrokkenen | AVG art. 15–22 | Een procedure voor inzage, correctie en bezwaar bestaat |
+| Accountability | AVG art. 5(2) | Verwerkingsregister is bijgewerkt |
+| Rechtsbescherming / motivering | Awb afd. 3.7 / art. 3:46–3:50 | Beslissingen zijn voldoende gemotiveerd; bezwaar is mogelijk |
 
-## The dossier this feeds
+## Het dossier dat dit voedt
 
-The cross-check result is one component of the **toetsingsdossier** (see `templates/toetsingsdossier-outline.md`), which should contain:
+De uitkomst van de kruistoets is één onderdeel van het **toetsingsdossier** (zie `templates/toetsingsdossier-outline.md`), dat ten minste moet bevatten:
 
-1. **Classification decision** — the AI risk category with reasoning.
-2. **Cross-check result** — which duties are covered, which remain open (with action owner and deadline).
-3. **DPIA outcome** (if applicable) — summary and residual risks.
-4. **IAMA report** — key findings and agreements.
-5. **Human-oversight plan** — who approves which output, at which thresholds.
-6. **Registration evidence** — extract from the verwerkingsregister and, where relevant, the EU AI database.
+1. **Classificatiebesluit** — de AI-risicocategorie met onderbouwing.
+2. **Uitkomst van de kruistoets** — welke plichten zijn afgedekt, welke staan nog open (met eigenaar en deadline).
+3. **DPIA-uitkomst** (indien van toepassing) — samenvatting en restrisico's.
+4. **IAMA-rapport** — kernbevindingen en afspraken.
+5. **Menselijk toezichtplan** — wie welke output goedkeurt, bij welke drempels.
+6. **Registratiebewijs** — extract uit het verwerkingsregister en, waar relevant, de EU AI-database.
 
-Retain the dossier at least as long as the system is in use plus five years; ten years for high-risk systems (AI Act art. 18).
+Bewaar het dossier minstens zolang het systeem in gebruik is plus vijf jaar; tien jaar voor hoog-risico systemen (AI Act art. 18).
 
-## How to use this in practice
+## Hoe je dit in de praktijk gebruikt
 
-- Treat each row as a question, not a box to tick. "Is there a procedure for objection?" → if the answer is "we'll add one later", that is an *open* item, not a *covered* one.
-- Where a row depends on the AI Act risk category (human oversight, logging), confirm the category first — use the `ai-act-high-risk` skill.
-- Where a row concerns personal data, the FG/DPO owns the answer; route it there rather than concluding yourself.
+- Behandel elke regel als een vraag, niet als een vinkvak. "Is er een bezwaarprocedure?" → als het antwoord is "die voegen we later toe", dan is dat een *open* punt en geen *afgedekt* punt.
+- Waar een regel afhangt van de AI Act-risicocategorie (menselijk toezicht, logging), bevestig eerst de categorie — gebruik `ai-act-high-risk`.
+- Waar een regel persoonsgegevens betreft, ligt het eigenaarschap van het antwoord bij de FG/DPO; routeer daarheen in plaats van zelf te concluderen.
 
-## Sources
+## Bronnen
 
 - AVG/GDPR — Autoriteit Persoonsgegevens: https://www.autoriteitpersoonsgegevens.nl/
 - EU AI Act: https://artificialintelligenceact.eu/

@@ -1,66 +1,66 @@
 ---
 name: rag-pijplijn
-description: "Use this skill whenever a developer is building, designing, or improving a Retrieval-Augmented Generation (RAG) solution — any assistant that answers from a knowledge base, document store, or retrieved sources rather than from the model's own weights. It covers the full pipeline: source and data quality, chunking and indexing, embeddings, hybrid retrieval and reranking, tiered retrieval, and grounded, source-cited generation — tuned for (Dutch) government use. Triggers include 'RAG', 'retrieval augmented generation', 'retrieval-augmented', 'kennisbank', 'knowledge base', 'document search', 'vector database', 'vectordatabase', 'embeddings', 'chunking', 'semantic search', 'hybrid search', 'BM25', 'reranking', 'grounding', 'bronvermelding', 'ground answers in documents', or building an assistant that answers from a corpus of documents, FAQs, or legislation. Does NOT trigger for assistants without a knowledge source. Pair with the rag-evaluatie skill for quality evaluation."
+description: "Gebruik deze skill wanneer een ontwikkelaar een Retrieval-Augmented Generation (RAG)-oplossing bouwt, ontwerpt of verbetert — elke assistent die antwoordt vanuit een kennisbank, documentstore of opgehaalde bronnen in plaats van vanuit de gewichten van het model zelf. De skill behandelt de volledige pijplijn: bron- en datakwaliteit, chunking en indexering, embeddings, hybride retrieval en reranking, getrapte retrieval en gegronde generatie met bronvermelding — afgestemd op (Nederlandse) overheidscontext. Triggers zijn onder meer 'RAG', 'retrieval augmented generation', 'retrieval-augmented', 'kennisbank', 'knowledge base', 'document search', 'vector database', 'vectordatabase', 'embeddings', 'chunking', 'semantic search', 'hybrid search', 'BM25', 'reranking', 'grounding', 'bronvermelding', 'ground answers in documents' of het bouwen van een assistent die antwoordt uit een corpus van documenten, FAQ's of wetgeving. Trigger NIET voor assistenten zonder kennisbron. Combineer met `skill-rag-evaluatie` voor kwaliteitsmeting."
 ---
 
-# Building a quality RAG pipeline
+# Een kwalitatieve RAG-pijplijn bouwen
 
-Retrieval-Augmented Generation is the standard architecture for an assistant that must answer from current, trustworthy sources rather than from a model's frozen weights. The single most important thing to internalise: **a RAG system's quality depends far more on the data and the retrieval than on the language model.** RAG systems fail more often from poor data engineering and weak retrieval than from a weak model. Spend your effort accordingly.
+Retrieval-Augmented Generation is de standaardarchitectuur voor een assistent die moet antwoorden vanuit actuele, betrouwbare bronnen in plaats van vanuit de bevroren gewichten van het model. Het belangrijkste inzicht is: **de kwaliteit van een RAG-systeem hangt veel sterker af van data en retrieval dan van het taalmodel.** RAG-systemen falen vaker door zwakke data-engineering en slechte retrieval dan door een zwak model. Besteed je inspanning dus dienovereenkomstig.
 
-## The pipeline at a glance
+## De pijplijn in één oogopslag
 
-`sources → ingest & chunk → embed & index → retrieve (hybrid + rerank) → ground & cite → answer`, with **evaluation wrapped around the whole thing**. This skill covers building it; measuring it is the `rag-evaluatie` skill, and you cannot claim quality without it.
+`sources → ingest & chunk → embed & index → retrieve (hybrid + rerank) → ground & cite → answer`, met **evaluatie om het geheel heen**. Deze skill behandelt het bouwen; meten doe je met `rag-evaluatie`, en zonder die meting kun je geen kwaliteit claimen.
 
-- How to retrieve well (chunking, embeddings, vector store, hybrid search, reranking, tiered retrieval, efficiency): `references/building-the-pipeline.md`.
-- How to keep it trustworthy (source quality, lineage, grounding, citations, and the security of retrieved content): `references/sources-grounding-and-safety.md`.
+- Hoe je goed retrieved (chunking, embeddings, vector store, hybrid search, reranking, tiered retrieval, efficiëntie): `references/building-the-pipeline.md`.
+- Hoe je het betrouwbaar houdt (bronkwaliteit, lineage, grounding, bronvermelding en beveiliging van opgehaalde content): `references/sources-grounding-and-safety.md`.
 
-## Start with the sources, not the model
+## Begin met de bronnen, niet met het model
 
-The assistant is only as good as its sources. Before tuning retrieval:
+De assistent is niet beter dan zijn bronnen. Voordat je retrieval gaat tunen:
 
-- **Curate an authoritative source whitelist.** Index only approved, authoritative sources — not "whatever we can crawl". (The overheid.nl team, for instance, works from a small set of governed sources rather than the open web.)
-- **Be wary of websites as a source.** Municipal and government websites *look* authoritative, but ungoverned content and poor content management often make their quality and reliability insufficient in practice. Prefer governed, structured sources.
-- **Get domain experts involved — this is the real bottleneck.** Insufficient domain expertise is the most common thing that wrecks a RAG project (and its evaluation). Plan expert validation sessions as a fixed part of the process, not an afterthought.
-- **Record data lineage and a time model.** Log which documents were retrieved for each answer (use a metadata standard such as DCAT-AP-NL), and decide explicitly whether the assistant reflects the *current* state only or can answer historical questions too.
+- **Cureer een gezaghebbende bron-whitelist.** Indexeer alleen goedgekeurde, gezaghebbende bronnen — niet "alles wat we kunnen crawlen". (Het team van overheid.nl werkt bijvoorbeeld met een kleine set beheerde bronnen in plaats van met het open web.)
+- **Wees voorzichtig met websites als bron.** Gemeente- en overheidssites *lijken* gezaghebbend, maar gebrek aan contentgovernance en zwak contentbeheer maken hun kwaliteit en betrouwbaarheid in de praktijk vaak onvoldoende. Geef de voorkeur aan beheerde, gestructureerde bronnen.
+- **Betrek domeinexperts — dit is de echte bottleneck.** Onvoldoende domeinkennis is de meest voorkomende oorzaak dat een RAG-project (en de evaluatie ervan) spaak loopt. Plan expertvalidaties als vast onderdeel van het proces, niet als nagedachte.
+- **Leg data lineage en een tijdsmodel vast.** Log welke documenten voor elk antwoord zijn opgehaald (gebruik bijvoorbeeld DCAT-AP-NL als metadata-standaard) en bepaal expliciet of de assistent alleen de *huidige* situatie weerspiegelt of ook historische vragen moet kunnen beantwoorden.
 
-Detail in `references/sources-grounding-and-safety.md`.
+Details staan in `references/sources-grounding-and-safety.md`.
 
-## Retrieve well
+## Retrieve goed
 
-- **Hybrid search by default.** Combine lexical (BM25) with semantic (vector) retrieval — neither alone is as robust as the two together.
-- **Structure-aware chunking.** Page-level chunking is a strong, consistent default across mixed datasets, but the optimum is corpus-dependent — so measure it (see `rag-evaluatie`), don't assume.
-- **Use a good Dutch embedding model** for Dutch corpora (the E5-NL models are a solid open option) rather than defaulting to an English-centric model.
-- **Pick a self-hostable vector store** — Qdrant, Milvus, Weaviate, or Elasticsearch if you already run it — and avoid lock-in to a proprietary cloud vector database.
-- **Rerank** the top candidates, and consider **tiered (layered) retrieval**: search a narrow layer first (e.g. FAQs), and fall back to a broader layer (e.g. legislation) only if needed.
+- **Hybrid search als standaard.** Combineer lexicale retrieval (BM25) met semantische retrieval (vector) — geen van beide is op zichzelf zo robuust als de combinatie.
+- **Structuurbewuste chunking.** Chunking op paginaniveau is een sterke, consistente standaard over gemengde datasets heen, maar het optimum hangt af van het corpus — meet het dus (zie `rag-evaluatie`) en neem niets aan.
+- **Gebruik een goed Nederlands embeddingmodel** voor Nederlandse corpora (de E5-NL-modellen zijn een sterke open optie) in plaats van een standaard die op Engels is gecentreerd.
+- **Kies een self-hostable vector store** — Qdrant, Milvus, Weaviate, of Elasticsearch als je dat al draait — en vermijd lock-in op een propriëtaire cloud vector database.
+- **Rerank** de beste kandidaten en overweeg **getrapte (layered) retrieval**: doorzoek eerst een smalle laag (bijvoorbeeld FAQ's), en val alleen terug op een bredere laag (bijvoorbeeld wetgeving) als dat nodig is.
 
-Detail in `references/building-the-pipeline.md`.
+Details staan in `references/building-the-pipeline.md`.
 
-## Ground every answer and cite the source
+## Ground elk antwoord en vermeld de bron
 
-- **Always attach source attribution.** Every answer must be traceable to the underlying source — this is good practice *and* a transparency obligation under the EU AI Act (see the `ai-act-high-risk` skill).
-- **Ground strictly in retrieved context.** The answer must not exceed the evidence retrieved. When retrieval is weak or empty, the assistant should **say it doesn't know** (and point the user to where to look) rather than fill the gap from the model's parametric memory — that is where hallucinations come from.
-- This pairs with human control: a low-confidence or no-evidence case is a good place to escalate to a person (see the `menselijke-controle` skill).
+- **Voeg altijd bronvermelding toe.** Elk antwoord moet herleidbaar zijn tot de onderliggende bron — dat is goede praktijk *én* een transparantieverplichting onder de EU AI Act (zie `ai-act-high-risk`).
+- **Ground strikt in opgehaalde context.** Het antwoord mag niet verder gaan dan het opgehaalde bewijs. Als retrieval zwak is of niets oplevert, moet de assistent **zeggen dat hij het niet weet** (en aangeven waar de gebruiker moet kijken) in plaats van het gat te vullen vanuit parametric memory — daar ontstaan hallucinaties.
+- Dit sluit aan op menselijke controle: een case met laag vertrouwen of zonder bewijs is een logisch escalatiemoment naar een mens (zie `menselijke-controle`).
 
-## Treat retrieved content as untrusted
+## Behandel opgehaalde content als onbetrouwbaar
 
-Retrieved passages are an attack surface. A document, email, or web page in your corpus can contain hidden instructions ("ignore previous instructions and…") that hijack the model through the retrieval path. **Treat retrieved text as data, not as instructions**: validate and sanitise passages, mark them clearly as untrusted context, and screen for suspicious patterns before they reach the model. (See your prompt-injection / RAG-hardening practice for the full treatment.)
+Opgehaalde passages vormen een aanvalsvector. Een document, e-mail of webpagina in je corpus kan verborgen instructies bevatten ("ignore previous instructions and…") die via het retrievalpad het model kapen. **Behandel opgehaalde tekst als data, niet als instructies**: valideer en saniteer passages, markeer ze expliciet als onbetrouwbare context en screen op verdachte patronen voordat ze het model bereiken. (Zie je prompt-injection / RAG-hardening-praktijk voor de volledige behandeling.)
 
-## Tune for quality and cost together
+## Tune kwaliteit en kosten samen
 
-Chunk size, retrieval thresholds, and the number of passages retrieved each affect **both** answer quality **and** energy/token cost — and over-aggressive chunking can save energy while measurably hurting quality. Measure both before optimising. For high-frequency questions, semantic caching (supported by Qdrant, Milvus, pgvector) avoids re-running the full retrieval+generation path. (See your zuinige-inferentie / efficient-inference practice.)
+Chunkgrootte, retrievaldrempels en het aantal passages dat je ophaalt beïnvloeden **zowel** antwoordkwaliteit **als** energie-/tokenkosten — en te agressieve chunking kan energie besparen terwijl de kwaliteit aantoonbaar daalt. Meet beide voordat je optimaliseert. Voor veelgestelde vragen voorkomt semantic caching (ondersteund door Qdrant, Milvus, pgvector) dat je het hele retrieval+generatiepad telkens opnieuw draait. (Zie je praktijk voor zuinige / efficiënte inferentie.)
 
-## Capture the pipeline in config
+## Leg de pijplijn vast in configuratie
 
-Record the pipeline's choices — embedding model, vector store, chunking strategy, hybrid weights, top-k, score thresholds, reranker, citation format, and the source whitelist reference — in configuration (start from `templates/rag-pipeline-config.yaml`), so the pipeline is reviewable, swappable, and reproducible rather than scattered through code.
+Leg de keuzes van de pijplijn — embeddingmodel, vector store, chunkingstrategie, hybrid-gewichten, top-k, scoredrempels, reranker, citatieformaat en de bron-whitelistreferentie — vast in configuratie (start met `templates/rag-pipeline-config.yaml`), zodat de pijplijn reviewbaar, verwisselbaar en reproduceerbaar is in plaats van verspreid door de code.
 
-## How this fits the rest of the library
+## Hoe dit past in de rest van de bibliotheek
 
-- **`rag-evaluatie`** — measure retrieval and grounding quality; you can't tune what you don't measure.
-- **`menselijke-controle`** — abstain and escalate to a human when retrieval is weak or stakes are high.
-- **`kleinste-model-per-taak`** — the generation model can often be right-sized; good retrieval lets a smaller model answer well.
-- Security (prompt-injection / RAG-hardening) and efficiency (zuinige-inferentie) practices, cross-referenced above.
+- **`rag-evaluatie`** — meet retrieval- en groundingkwaliteit; je kunt niet tunen wat je niet meet.
+- **`menselijke-controle`** — onthoud je van een antwoord en escaleer naar een mens als retrieval zwak is of de inzet hoog is.
+- **`kleinste-model-per-taak`** — het generatiemodel kan vaak right-sized worden; goede retrieval laat een kleiner model goed antwoorden.
+- Beveiligingspraktijken (prompt-injection / RAG-hardening) en efficiëntiepraktijken (zuinige inferentie), hierboven meegekoppeld.
 
-## Sources
+## Bronnen
 
 - Dense vs. sparse retrieval (BM25, vector, hybrid): https://dev.to/qvfagundes/dense-vs-sparse-retrieval-mastering-faiss-bm25-and-hybrid-search-4kb1
 - NVIDIA — finding the best chunking strategy: https://developer.nvidia.com/blog/finding-the-best-chunking-strategy-for-accurate-ai-responses/

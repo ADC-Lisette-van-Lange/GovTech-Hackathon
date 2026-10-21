@@ -1,80 +1,80 @@
 ---
 name: wcag-accessibility
-description: "Use this skill whenever you are building, styling, or reviewing anything a person will see or operate as part of a digital assistant — a chat or chatbot interface, a web page, a web component, a form, a button, a rendered email, or a citizen-facing document/PDF — to make it conform to WCAG (Web Content Accessibility Guidelines) 2.2 level AA, the accessibility standard required for (Dutch) government digital services. Triggers include 'accessible', 'accessibility', 'toegankelijk', 'toegankelijkheid', 'WCAG', 'a11y', 'screen reader', 'schermlezer', 'contrast', 'keyboard navigation', 'toetsenbordbediening', or any work on a front-end / user interface, even when accessibility is not mentioned explicitly. Apply it especially to streamed chat messages, typing indicators, focus handling, colour contrast, and form errors. Do NOT use this skill for backend-only, API, data-pipeline, model/prompt, or infrastructure work that produces no user-facing surface — there is nothing to make accessible there."
+description: "Gebruik deze skill wanneer je iets bouwt, stijlt of reviewt dat iemand ziet of bedient als onderdeel van een digitale assistent — een chat- of chatbotinterface, webpagina, webcomponent, formulier, knop, gerenderde e-mail of burgergericht document/PDF — om het conform WCAG (Web Content Accessibility Guidelines) 2.2 niveau AA te maken, de toegankelijkheidsstandaard die vereist is voor (Nederlandse) digitale overheidsdiensten. Triggers zijn onder meer 'accessible', 'accessibility', 'toegankelijk', 'toegankelijkheid', 'WCAG', 'a11y', 'screen reader', 'schermlezer', 'contrast', 'keyboard navigation', 'toetsenbordbediening' of elk stuk werk aan front-end / gebruikersinterfaces, ook als toegankelijkheid niet expliciet is genoemd. Pas de skill vooral toe op gestreamde chatberichten, typing indicators, focusafhandeling, kleurcontrast en formulierfouten. Gebruik deze skill NIET voor puur backend, API, datapijplijn, model/prompt of infrastructuur zonder gebruikersoppervlak — daar valt niets toegankelijk te maken."
 ---
 
-# WCAG accessibility for user-facing assistant interfaces
+# WCAG-toegankelijkheid voor gebruikersgerichte assistentinterfaces
 
-Anything a person sees or operates in a digital assistant must be usable by people with disabilities — including those who navigate by keyboard, use a screen reader, rely on high contrast or magnification, or have cognitive or motor differences. This skill makes the user-facing parts you build conform to **WCAG 2.2 level AA**. For (Dutch) government services that conformance is also a legal obligation, not a nice-to-have.
+Alles wat iemand in een digitale assistent ziet of bedient, moet bruikbaar zijn voor mensen met een beperking — ook voor mensen die via toetsenbord navigeren, een schermlezer gebruiken, vertrouwen op hoog contrast of vergroting, of cognitieve of motorische verschillen hebben. Deze skill maakt de gebruikersgerichte onderdelen die je bouwt conform **WCAG 2.2 niveau AA**. Voor (Nederlandse) overheidsdiensten is die conformiteit bovendien een wettelijke plicht, geen nice-to-have.
 
-## First: does this even apply?
+## Eerst: is dit hier wel van toepassing?
 
-Apply this skill **only** when your work produces something a human will perceive or operate — a chat/chatbot interface, a web page or component, a form, a button, a rendered email, or a citizen-facing document (HTML/PDF). That is the gate, and it is deliberate.
+Gebruik deze skill **alleen** wanneer je werk iets oplevert dat een mens waarneemt of bedient — een chat/chatbotinterface, webpagina of component, formulier, knop, gerenderde e-mail of burgergericht document (HTML/PDF). Dat is de afbakening, en die is bewust.
 
-Do **not** spend accessibility effort on work with no user-facing surface: backend services, APIs, data pipelines, model or prompt engineering, infrastructure, batch jobs. WCAG is about the perception and operation of an interface; there is nothing to make perceivable in a cron job, and forcing accessibility framing onto non-UI code wastes effort and muddies scope.
+Besteed **geen** toegankelijkheidsinspanning aan werk zonder gebruikersoppervlak: backendservices, API's, datapijplijnen, model- of prompt-engineering, infrastructuur, batchjobs. WCAG gaat over de waarneembaarheid en bedienbaarheid van een interface; in een cronjob valt niets waarneembaar te maken, en toegankelijkheidskaders op niet-UI-code forceren verspilt tijd en vertroebelt de scope.
 
-If you are unsure whether a task is user-facing, ask the developer one question: *"Will a person see or interact with the output of this directly?"* If no, skip the skill. Note the common boundary case: an API that returns text which is later shown to a user is itself **not** the user-facing surface — the component that renders that text is. Apply the skill there, not in the API.
+Twijfel je of een taak gebruikersgericht is, stel de ontwikkelaar dan één vraag: *"Ziet of bedient een persoon deze output direct?"* Zo niet, sla de skill dan over. Let op het veelvoorkomende grensgeval: een API die tekst retourneert die later aan een gebruiker wordt getoond is op zichzelf **niet** het gebruikersoppervlak — dat is de component die die tekst rendert. Pas de skill daar toe, niet in de API.
 
-## The standard you build to
+## De standaard waar je naartoe bouwt
 
-**Build target: WCAG 2.2, level AA.**
+**Doelstandaard: WCAG 2.2, niveau AA.**
 
-- *Why 2.2 and not 2.1:* WCAG 2.2 is a strict superset of 2.1 — the same criteria plus a handful more — so building to 2.2 never violates 2.1. The added 2.2 criteria map directly onto real chat-UI problems: focus that isn't hidden behind a sticky header, minimum target sizes, accessible authentication, and a consistently placed help option. (One subtlety: success criterion 4.1.1 "Parsing" was *removed* in 2.2 — ignore it.)
-- *Why AA and not A or AAA:* AA is the conformance level governments require. AAA contains criteria that cannot be met for all content; reach for AAA where it is cheap, but never block delivery on it.
+- *Waarom 2.2 en niet 2.1:* WCAG 2.2 is een strikte superset van 2.1 — dezelfde criteria plus enkele extra — dus bouwen naar 2.2 schendt 2.1 nooit. Die extra 2.2-criteria sluiten direct aan op echte chat-UI-problemen: focus die niet achter een sticky header verdwijnt, minimale targetgrootte, toegankelijke authenticatie en een consistent geplaatste hulpoptie. (Eén nuance: succescriterium 4.1.1 "Parsing" is in 2.2 *verwijderd* — negeer dat criterium.)
+- *Waarom AA en niet A of AAA:* AA is het conformance-niveau dat overheden vereisen. AAA bevat criteria die niet voor alle content haalbaar zijn; pak AAA mee waar dat goedkoop kan, maar blokkeer oplevering er nooit op.
 
-**Legal floor (NL government): WCAG 2.1 level AA**, made binding through the European standard **EN 301 549** under the *Besluit digitale toegankelijkheid overheid* (now part of the Wet digitale overheid). WCAG 2.2 is not yet legally mandatory because it has not been folded into EN 301 549, but it is recommended for new builds and central government already reports against it. So treat 2.1 AA as the line you must never fall below, and 2.2 AA as what you actually ship. A **published accessibility statement** (toegankelijkheidsverklaring) is also legally required. Read `references/dutch-legal-context.md` before you consider the work done.
+**Wettelijke ondergrens (NL-overheid): WCAG 2.1 niveau AA**, bindend gemaakt via de Europese norm **EN 301 549** onder het *Besluit digitale toegankelijkheid overheid* (inmiddels onderdeel van de Wet digitale overheid). WCAG 2.2 is nog niet wettelijk verplicht omdat het nog niet in EN 301 549 is opgenomen, maar wordt wel aanbevolen voor nieuwbouw en het Rijk rapporteert er al op. Behandel 2.1 AA dus als de grens waar je nooit onder mag komen, en 2.2 AA als wat je daadwerkelijk oplevert. Een **gepubliceerde toegankelijkheidsverklaring** is ook wettelijk vereist. Lees `references/dutch-legal-context.md` voordat je het werk als af beschouwt.
 
-## Start from accessible building blocks
+## Begin met toegankelijke bouwblokken
 
-The cheapest accessibility is the bug you never write. Prefer components from the **NL Design System (NLDS)**: they are white-label and already tested for accessibility, and you apply the organisation's house style to them purely through design tokens (that is what the companion `organisatie-huisstijl` skill produces, and a community `nl-design-system` skill covers the components themselves in depth). Building on vetted components removes whole classes of contrast, focus, and semantics bugs before they start. Hand-rolling a custom `<div>`-based dropdown, modal, or tab set is where accessibility tends to die — if you must, budget real time for keyboard and screen-reader support.
+De goedkoopste toegankelijkheid is de bug die je nooit schrijft. Geef de voorkeur aan componenten uit het **NL Design System (NLDS)**: die zijn white-label, al op toegankelijkheid getest, en je past er de huisstijl van de organisatie op toe via design tokens (dat is precies wat de companion skill `organisatie-huisstijl` oplevert; een communityskill `nl-design-system` behandelt de componenten zelf verder). Bouwen op gevalideerde componenten voorkomt al vroeg hele klassen van contrast-, focus- en semantiekbugs. Zelf een custom dropdown, modal of tabsysteem op basis van `<div>`'s bouwen is precies waar toegankelijkheid vaak sneuvelt — moet het toch, reserveer dan echte tijd voor toetsenbord- en schermlezerondersteuning.
 
-## Get these right every time
+## Deze punten moeten altijd goed zijn
 
-These are the highest-leverage items. The complete level A + AA criteria list, with notes on what each means for a chat UI, is in `references/wcag-aa-checklist.md` — walk it before final review.
+Dit zijn de onderdelen met de meeste hefboom. De volledige lijst met A + AA-criteria, inclusief toelichting op wat elk criterium betekent voor een chat-UI, staat in `references/wcag-aa-checklist.md` — loop die door vóór de eindreview.
 
-- **Colour contrast.** Body text needs ≥ 4.5:1 against its background; large text (≈ 24px, or 18.66px bold) and meaningful UI elements/icons need ≥ 3:1. Do not eyeball it — run `scripts/check_contrast.py <foreground> <background>` on every text and UI token pair. Brand-palette colours frequently fail here; that is the main friction point with house style (see *How this fits with house style* below). (1.4.3, 1.4.11)
-- **Keyboard, fully.** Every action must be reachable and operable with the keyboard alone (Tab / Shift+Tab / Enter / Space / Esc / arrows), in a sensible order, with a **clearly visible focus indicator**, and no traps. Many users never touch a pointer device. Verify by navigating with the mouse unplugged. (2.1.1, 2.1.2, 2.4.3, 2.4.7)
-- **Real semantics and names.** Use real elements — `<button>`, `<nav>`, `<main>`, headings in order, `<label>` tied to each input. Every control needs an accessible name. Screen readers convey structure through semantics; a styled `<div>` communicates nothing to them. (1.3.1, 2.4.6, 4.1.2)
-- **Text alternatives.** Meaningful images get descriptive `alt`; purely decorative images get empty `alt=""` so they are skipped. Icons that carry meaning need an accessible label. (1.1.1)
+- **Kleurcontrast.** Gewone tekst heeft ≥ 4,5:1 contrast nodig ten opzichte van de achtergrond; grote tekst (≈ 24px, of 18,66px vet) en betekenisvolle UI-elementen/iconen ≥ 3:1. Schat dit niet op het oog in — draai `scripts/check_contrast.py <foreground> <background>` op elk tekst- en UI-tokenpaar. Kleuren uit merkpaletten falen hier vaak; dat is het belangrijkste spanningspunt met huisstijl (zie *Hoe dit samenhangt met huisstijl* hieronder). (1.4.3, 1.4.11)
+- **Toetsenbord, volledig.** Elke handeling moet alleen met het toetsenbord bereikbaar en bedienbaar zijn (Tab / Shift+Tab / Enter / Space / Esc / pijltjes), in een logische volgorde, met een **duidelijk zichtbare focusindicator**, en zonder vallen. Veel gebruikers raken nooit een aanwijsapparaat aan. Verifieer dit door zonder muis te navigeren. (2.1.1, 2.1.2, 2.4.3, 2.4.7)
+- **Echte semantiek en namen.** Gebruik echte elementen — `<button>`, `<nav>`, `<main>`, koppen in logische volgorde, `<label>` gekoppeld aan elk inputveld. Elke control heeft een toegankelijke naam nodig. Schermlezers halen structuur uit semantiek; een gestylede `<div>` communiceert niets. (1.3.1, 2.4.6, 4.1.2)
+- **Tekstalternatieven.** Betekenisvolle afbeeldingen krijgen een beschrijvende `alt`; puur decoratieve afbeeldingen krijgen lege `alt=""` zodat ze worden overgeslagen. Iconen met betekenis hebben een toegankelijk label nodig. (1.1.1)
 - **Never rely on colour or shape alone** to carry meaning — pair it with text or an icon. A red border with no message is invisible to a colour-blind user. (1.4.1, 1.3.3)
-- **Errors that help.** Tie each validation message to its field programmatically (`aria-describedby`), state the problem in plain text, and suggest a fix. (3.3.1–3.3.3)
+- **Fouten die helpen.** Koppel elke validatiemelding programmatisch aan het veld (`aria-describedby`), benoem het probleem in gewone taal en stel een oplossing voor. (3.3.1–3.3.3)
 
-## Conversational interfaces have their own traps
+## Gespreksinterfaces hebben hun eigen valkuilen
 
-This is where assistant UIs diverge from ordinary web pages, and where generic accessibility advice runs out. Handle these explicitly — they are easy to miss and badly hurt the users who depend on them:
+Hier wijken assistentinterfaces af van gewone webpagina's, en hier houdt generiek toegankelijkheidsadvies vaak op. Behandel deze punten expliciet — ze zijn makkelijk te missen en raken juist de gebruikers die er het meest van afhankelijk zijn:
 
-- **Announce streamed replies.** A screen-reader user does not "see" a reply materialise token by token. Put the transcript (or a dedicated status region) in an ARIA live region — `aria-live="polite"`, often with `role="log"` on the message list — so a new assistant message is announced *after* the user's current activity rather than interrupting it. Announce **per completed message, not per token**, or you flood the user with noise. Never use `aria-live="assertive"` for ordinary replies.
-- **Make "assistant is typing" perceivable.** A bouncing-dots animation is invisible to a screen reader and a problem for reduced-motion users. Expose typing/loading state as text in a status region, and honour `prefers-reduced-motion`. (4.1.3, 2.3.3)
-- **Manage focus deliberately.** When a reply arrives, generally do *not* yank focus away from the input — that is disorienting mid-typing — but make the new content reachable and offer a way to jump to the latest message. When you open a panel or dialog, move focus into it and return focus to the trigger on close.
-- **Distinguish speakers without colour.** Tell user and assistant messages apart with labels, position, and structure, not just a colour swap; give any avatar a text alternative. (1.4.1)
-- **Sessions and timeouts.** If a conversation or form session can expire, warn first and let the user extend it — don't silently discard their input. (2.2.1)
-- **Quick-reply chips and buttons** must be keyboard-focusable, labelled, and at least ~24×24px as targets, and their focus ring must not be hidden behind a sticky chat header or footer. (2.5.8, 2.4.11 — both new in 2.2)
-- **If the assistant sits behind a login**, do not gate it with a cognitive puzzle (transcribe-this-distorted-text); allow password managers and passkeys. (3.3.8 — new in 2.2)
+- **Kondig gestreamde antwoorden aan.** Een schermlezergebruiker "ziet" niet hoe een antwoord token voor token verschijnt. Zet het transcript (of een aparte statusregio) in een ARIA live region — `aria-live="polite"`, vaak met `role="log"` op de berichtenlijst — zodat een nieuw assistentbericht wordt aangekondigd *na* de huidige activiteit van de gebruiker in plaats van die te onderbreken. Kondig **per afgerond bericht aan, niet per token**, anders overlaad je de gebruiker met ruis. Gebruik `aria-live="assertive"` nooit voor gewone antwoorden.
+- **Maak "de assistent typt" waarneembaar.** Een animatie met stuiterende puntjes is onzichtbaar voor een schermlezer en problematisch voor gebruikers met voorkeur voor minder beweging. Maak typing-/loadingstatus zichtbaar als tekst in een statusregio en respecteer `prefers-reduced-motion`. (4.1.3, 2.3.3)
+- **Beheer focus bewust.** Als een antwoord binnenkomt, trek de focus dan in het algemeen *niet* weg van het invoerveld — dat is desoriënterend tijdens het typen — maar zorg wel dat de nieuwe content bereikbaar is en bied een manier om naar het nieuwste bericht te springen. Open je een paneel of dialoog, verplaats de focus daar dan naartoe en geef hem na sluiten terug aan de trigger.
+- **Onderscheid sprekers zonder alleen kleur te gebruiken.** Maak gebruikers- en assistentberichten onderscheidbaar via labels, positie en structuur, niet alleen via kleurverschil; geef avatars waar nodig een tekstalternatief. (1.4.1)
+- **Sessies en time-outs.** Kan een gesprek of formulier verlopen, waarschuw dan eerst en laat de gebruiker verlengen — gooi input niet stilzwijgend weg. (2.2.1)
+- **Quick-reply chips en knoppen** moeten focusbaar zijn met het toetsenbord, een label hebben en minimaal ongeveer 24×24px aan targetgrootte bieden, en hun focusring mag niet verborgen raken achter een sticky chatheader of footer. (2.5.8, 2.4.11 — beide nieuw in 2.2)
+- **Als de assistent achter een login zit**, zet daar dan geen cognitieve puzzel voor (zoals vervormde tekst overtikken); laat passwordmanagers en passkeys toe. (3.3.8 — nieuw in 2.2)
 
-## Verify before you call it done
+## Verifieer voordat je het af noemt
 
-Accessibility is verified, not asserted. Run this pass and fix what it surfaces:
+Toegankelijkheid verifieer je; je claimt het niet alleen. Voer deze controle uit en los op wat eruit komt:
 
-1. **Contrast** — run `scripts/check_contrast.py` on every foreground/background and UI token pair. Re-derive or replace any pair that fails.
-2. **Automated scan** — run an automated checker against the rendered UI (e.g. `axe-core` via Playwright or `@axe-core/cli`, `pa11y`, or Lighthouse). Treat a pass as a floor, not a finish line: automated tools catch only roughly 30–50% of issues, so they are necessary but not sufficient.
-3. **Keyboard pass** — tab through everything: sensible order, focus always visible, no traps, every action reachable.
-4. **Screen-reader smoke test** — confirm new messages are announced, controls are named, and the typing indicator is perceivable.
-5. **Checklist** — walk `references/wcag-aa-checklist.md` for the criteria not covered above.
-6. **Statement** — ensure a toegankelijkheidsverklaring is planned or published; it is legally required for government services. See `references/dutch-legal-context.md`.
+1. **Contrast** — draai `scripts/check_contrast.py` op elk foreground/background- en UI-tokenpaar. Leid elk falend paar opnieuw af of vervang het.
+2. **Geautomatiseerde scan** — draai een automatische checker op de gerenderde UI (bijvoorbeeld `axe-core` via Playwright of `@axe-core/cli`, `pa11y` of Lighthouse). Zie een pass als ondergrens, niet als finishlijn: geautomatiseerde tools vangen maar ongeveer 30–50% van de problemen, dus ze zijn nodig maar niet voldoende.
+3. **Toetsenbordpass** — tab door alles heen: logische volgorde, focus altijd zichtbaar, geen vallen, elke actie bereikbaar.
+4. **Schermlezersmoke test** — bevestig dat nieuwe berichten worden aangekondigd, controls goed benoemd zijn en de typing indicator waarneembaar is.
+5. **Checklist** — loop `references/wcag-aa-checklist.md` door voor de criteria die hierboven niet zijn afgevangen.
+6. **Verklaring** — zorg dat er een toegankelijkheidsverklaring gepland of gepubliceerd is; die is wettelijk vereist voor overheidsdiensten. Zie `references/dutch-legal-context.md`.
 
-## How this fits with house style
+## Hoe dit samenhangt met huisstijl
 
-The companion `organisatie-huisstijl` skill chooses the organisation's colours, typography, and logo and emits them as design tokens. Accessibility constrains those choices. If a brand foreground/background pair fails AA contrast, **accessibility wins** — choose an accessible pair from the organisation's palette, or derive an accessible variant of the brand colour, rather than shipping text nobody can read. Surface the conflict to the developer explicitly instead of quietly degrading either the brand or the contrast.
+De companion skill `organisatie-huisstijl` kiest de kleuren, typografie en het logo van de organisatie en levert die als design tokens op. Toegankelijkheid begrenst die keuzes. Faalt een merk-foreground/background-paar op AA-contrast, dan **wint toegankelijkheid** — kies een toegankelijk paar uit het palet van de organisatie, of leid een toegankelijke variant van de merkkleur af, in plaats van tekst op te leveren die niemand kan lezen. Maak dit conflict expliciet aan de ontwikkelaar duidelijk, in plaats van stilzwijgend merk of contrast af te zwakken.
 
-## When you genuinely can't comply
+## Als je echt niet volledig kunt voldoen
 
-If something cannot be made fully conformant in the time available, be honest. Flag it to the developer and record it in the accessibility statement as a known limitation with a remediation plan — statements explicitly allow declaring *partial* conformance. A declared gap is auditable and gets fixed; a hidden one resurfaces as a complaint from the people least able to work around it.
+Als iets binnen de beschikbare tijd niet volledig conform kan worden gemaakt, wees daar dan eerlijk over. Markeer het voor de ontwikkelaar en leg het in de toegankelijkheidsverklaring vast als bekende beperking met een herstelplan — verklaringen staan expliciet *gedeeltelijke* conformiteit toe. Een benoemd gat is auditbaar en wordt gerepareerd; een verborgen gat komt later terug als klacht van de mensen die er het minst omheen kunnen werken.
 
-## Sources
+## Bronnen
 
 - Web Content Accessibility Guidelines (WCAG) 2.2 — W3C Recommendation: https://www.w3.org/TR/WCAG22/
 - How to Meet WCAG 2.2 (Quick Reference): https://www.w3.org/WAI/WCAG22/quickref/
 - DigiToegankelijk — wetgeving en richtlijnen (NL): https://www.digitoegankelijk.nl/
 - Toegankelijkheidsverklaring (invulassistent): https://www.toegankelijkheidsverklaring.nl/
-- EN 301 549 (referenced by the Besluit digitale toegankelijkheid overheid)
+- EN 301 549 (waarnaar het Besluit digitale toegankelijkheid overheid verwijst)
 - NL Design System: https://nldesignsystem.nl/

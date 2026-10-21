@@ -1,46 +1,46 @@
-# Finding an organisation's house style
+# De huisstijl van een organisatie vinden
 
-Read this when you need to locate and extract a Dutch organisation's huisstijl, or work out what to ask for when none is published. It also walks the Gemeente Amsterdam example end to end.
+Lees dit wanneer je de huisstijl van een Nederlandse organisatie moet vinden en extraheren, of wanneer je moet bepalen wat je vraagt als er niets is gepubliceerd. Het werkt ook het voorbeeld van Gemeente Amsterdam van begin tot eind uit.
 
-## Where Dutch government house styles live
+## Waar Nederlandse overheids-huisstijlen te vinden zijn
 
-Search in roughly this order:
+Zoek ongeveer in deze volgorde:
 
-1. **An existing NLDS theme** — NL Design System Themes Storybook, the `nl-design-system/themes` repo, and (for central government) the Rijkshuisstijl Community. An official theme is the most authoritative and least error-prone source. See `references/nl-design-system.md`.
-2. **The organisation's own brand pages** — search for `<organisation> huisstijl`, `<organisation> stijlgids`, `<organisation> merkbeleid`, `<organisation> design system`, or `<organisation> brand guidelines`. Larger municipalities and ministries publish a living style guide.
-3. **developer.overheid.nl** — sometimes links an organisation's front-end/design-system resources.
+1. **Een bestaand NLDS-thema** — NL Design System Themes Storybook, de repository `nl-design-system/themes` en (voor het Rijk) de Rijkshuisstijl Community. Een officieel thema is de meest gezaghebbende en minst foutgevoelige bron. Zie `references/nl-design-system.md`.
+2. **De eigen brandpagina's van de organisatie** — zoek op `<organisatie> huisstijl`, `<organisatie> stijlgids`, `<organisatie> merkbeleid`, `<organisatie> design system` of `<organisatie> brand guidelines`. Grotere gemeenten en ministeries publiceren vaak een levende stijlgids.
+3. **developer.overheid.nl** — bevat soms links naar front-end- of design system-bronnen van een organisatie.
 
-Prefer official, current sources. A Pinterest board, an old logo on a third-party site, or a marketing agency's case study is **not** an authoritative source — note the distinction when you report what you found.
+Geef de voorkeur aan officiële, actuele bronnen. Een Pinterest-bord, een oud logo op een derde site of een marketingcase van een bureau is **geen** gezaghebbende bron — benoem dat onderscheid expliciet wanneer je rapporteert wat je vond.
 
-## What to extract
+## Wat je moet extraheren
 
-- **Colours** — primary, secondary/accent, and a neutral palette (background, surface, border, text). Capture exact hex values and, where stated, which colour is used for what (don't assume the brightest colour is the text colour).
-- **Typography** — heading and body font families, weights, and crucially **how to obtain the font legally** (many government fonts are licensed and only available to suppliers on request). Record a sensible fallback stack.
-- **Logo** — the official asset (SVG if available), plus usage rules: clear space, minimum size, allowed variants, what you may *not* do to it.
-- **Spacing / shape** — border-radius and spacing conventions if specified; they carry a lot of the "feel".
-- **Variants** — any dark-mode or high-contrast version.
+- **Kleuren** — primair, secundair/accent en een neutraal palet (achtergrond, surface, border, tekst). Leg exacte hexwaarden vast en, waar vermeld, welke kleur waarvoor bedoeld is (ga er niet vanuit dat de felste kleur de tekstkleur is).
+- **Typografie** — fontfamilies voor koppen en body, gewichten, en vooral **hoe je het font legaal verkrijgt** (veel overheidsfonts zijn gelicentieerd en alleen op aanvraag voor leveranciers beschikbaar). Leg ook een zinnige fallback stack vast.
+- **Logo** — het officiële asset (bij voorkeur SVG), plus gebruiksregels: clear space, minimale grootte, toegestane varianten en wat je er *niet* mee mag doen.
+- **Spacing / vorm** — border-radius- en spacingconventies als die zijn gespecificeerd; ze dragen veel van het "gevoel".
+- **Varianten** — eventuele dark-mode- of high-contrast-versies.
 
-## Worked example: Gemeente Amsterdam
+## Uitgewerkt voorbeeld: Gemeente Amsterdam
 
-- **Living style guide:** Stijlweb — https://www.amsterdam.nl/stijlweb/ (the single, maintained source for Amsterdam's house style).
-- **Online brand policy:** https://www.amsterdam.nl/digitalservices/online-beleid/merkbeleid/ — states that all departments use the same logo and house style, and that the city communicates via one website (Amsterdam.nl). The design-system rules for online media live here.
-- **Handboek Huisstijl:** https://www.amsterdam.nl/handboekhuisstijl/ — detailed layout and design rules (logo bar, placement grid based on the crosses, etc.).
-- **Typeface:** **Amsterdam Sans** — a bespoke face by Bold Monday with Thonik, successor to Avenir, optimised for digital. Suppliers download it from the typeface page on Stijlweb (licensed — don't self-host without the right to).
-- **Core colours:** **Amsterdam red** and **black** (the red plus the three St Andrew's crosses / Andreaskruisen from the city's coat of arms are the heart of the identity).
-- **Logo:** the three Andreaskruisen with the wordmark; the handbook specifies the exact variant and placement grid. Use the official asset; never recreate it.
-- **NLDS:** Amsterdam is one of the organisations NLDS components are actively built for, so check for an Amsterdam theme/tokens before deriving your own.
+- **Levende stijlgids:** Stijlweb — https://www.amsterdam.nl/stijlweb/ (de ene, onderhouden bron voor de Amsterdamse huisstijl).
+- **Online merkbeleid:** https://www.amsterdam.nl/digitalservices/online-beleid/merkbeleid/ — legt vast dat alle onderdelen hetzelfde logo en dezelfde huisstijl gebruiken en dat de gemeente via één website communiceert (Amsterdam.nl). De design-systemregels voor online media staan hier.
+- **Handboek Huisstijl:** https://www.amsterdam.nl/handboekhuisstijl/ — gedetailleerde layout- en ontwerpregels (logobalk, plaatsingsgrid op basis van de kruisen, enzovoort).
+- **Lettertype:** **Amsterdam Sans** — een maatwerkfont van Bold Monday met Thonik, opvolger van Avenir en geoptimaliseerd voor digitaal gebruik. Leveranciers downloaden het via de lettertypepagina op Stijlweb (gelicentieerd — host het niet zelf zonder het recht daartoe).
+- **Kernkleuren:** **Amsterdam rood** en **zwart** (het rood plus de drie Andreaskruisen uit het stadswapen vormen de kern van de identiteit).
+- **Logo:** de drie Andreaskruisen met woordmerk; het handboek specificeert de exacte variant en het plaatsingsgrid. Gebruik het officiële asset; maak het nooit na.
+- **NLDS:** Amsterdam is een van de organisaties waarvoor actief NLDS-componenten worden gebouwd, dus controleer eerst of er al een Amsterdams thema/tokenset bestaat voordat je zelf iets afleidt.
 
-Note how the example reinforces the rules: the colours and crosses are protected identity, the font is licensed (download via the official page, don't recreate), and the authoritative source is one maintained style guide — not whatever a web search surfaces first.
+Let erop hoe het voorbeeld de regels onderstreept: kleuren en kruisen zijn beschermde identiteit, het font is gelicentieerd (download via de officiële pagina, maak het niet na) en de gezaghebbende bron is één onderhouden stijlgids — niet wat een zoekmachine als eerste toont.
 
-## When nothing is published
+## Als er niets is gepubliceerd
 
-Ask the developer for the checklist in `SKILL.md` ("What to ask for when nothing is published"): logo files, primary/secondary colours, neutral palette, heading/body fonts (and where to obtain them), spacing/radius feel, and any dark/high-contrast variant. If the organisation is small and genuinely has no house style and is not bound to a government identity, you may propose a neutral, accessible default — but say clearly that it is a proposed default, not the organisation's official brand.
+Vraag de ontwikkelaar om de checklist uit `SKILL.md` ("Wat je vraagt als er niets is gepubliceerd"): logobestanden, primaire/secundaire kleuren, neutraal palet, fonts voor koppen/body (en waar die te verkrijgen zijn), spacing/radiusgevoel en eventuele dark/high-contrast-variant. Is de organisatie klein, heeft zij echt geen huisstijl en is zij niet gebonden aan een overheidshuisstijl, dan mag je een neutrale toegankelijke default voorstellen — maar zeg er expliciet bij dat dit een voorstel is en niet het officiële merk van de organisatie.
 
-## Confirmation discipline
+## Discipline rond bevestigen
 
-Whatever you find, present it back before applying: the source URL, the colours, the font, the logo. Get an explicit yes. Brand values pulled from the web are often outdated or unofficial, and a government interface wearing the wrong identity is a trust problem. Never fabricate values to fill a gap — ask instead.
+Wat je ook vindt, leg het terug vóór toepassing: de bron-URL, de kleuren, het font, het logo. Vraag expliciet akkoord. Merkwaarden van het web zijn vaak verouderd of onofficieel, en een overheidsinterface met de verkeerde identiteit is een vertrouwensprobleem. Fabriqueer nooit waarden om een gat te vullen — vraag liever door.
 
-## Sources
+## Bronnen
 
 - Gemeente Amsterdam — Stijlweb: https://www.amsterdam.nl/stijlweb/
 - Gemeente Amsterdam — online merkbeleid: https://www.amsterdam.nl/digitalservices/online-beleid/merkbeleid/

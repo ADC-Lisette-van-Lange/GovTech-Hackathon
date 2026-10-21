@@ -1,66 +1,66 @@
-# WCAG 2.2 level A + AA checklist (for assistant interfaces)
+# WCAG 2.2 niveau A + AA checklist (voor assistentinterfaces)
 
-Use this as the criteria list to walk during final review. It is organised so you spend your attention where it matters most for conversational/chat interfaces, then confirm the rest.
+Gebruik dit als criterialijst tijdens de eindreview. De opbouw is zo gekozen dat je eerst aandacht besteedt aan de punten die het meest wegen voor conversationele/chatinterfaces, en daarna de rest bevestigt.
 
-This list **paraphrases** each success criterion's intent and adds a one-line note on what it means in a chat UI — it is a working aid, not a substitute for the normative text. For the authoritative wording and techniques, use the W3C Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/ (filter to levels A and AA).
+Deze lijst **parafraseert** de bedoeling van elk succescriterium en voegt een korte noot toe over wat dat betekent in een chat-UI — het is een werkhulp, geen vervanging van de normatieve tekst. Gebruik voor de gezaghebbende formulering en technieken de W3C Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/ (filter op niveau A en AA).
 
-Criteria marked **[new in 2.2]** did not exist in WCAG 2.1. Success criterion 4.1.1 "Parsing" was **removed** in 2.2 and is intentionally absent.
+Criteria met **[nieuw in 2.2]** bestonden niet in WCAG 2.1. Succescriterium 4.1.1 "Parsing" is in 2.2 **verwijderd** en ontbreekt hier daarom bewust.
 
-## Contents
+## Inhoud
 
-- [Part A — The criteria that bite hardest in chat UIs](#part-a)
-- [Part B — Full A + AA list, condensed (by POUR)](#part-b)
-  - [Perceivable](#perceivable)
-  - [Operable](#operable)
-  - [Understandable](#understandable)
-  - [Robust](#robust)
+- [Deel A — De criteria die het hardst bijten in chat-UI's](#part-a)
+- [Deel B — Volledige A + AA-lijst, beknopt (volgens POUR)](#part-b)
+  - [Waarneembaar](#perceivable)
+  - [Bedienbaar](#operable)
+  - [Begrijpelijk](#understandable)
+  - [Robuust](#robust)
 
 ---
 
 <a id="part-a"></a>
-## Part A — The criteria that bite hardest in chat UIs
+## Deel A — De criteria die het hardst bijten in chat-UI's
 
-Get these right and you have handled most of what goes wrong in assistant interfaces specifically.
+Krijg deze goed en je hebt het grootste deel aangepakt van wat specifiek in assistentinterfaces misgaat.
 
-1. **1.4.3 Contrast (Minimum) — AA.** Text ≥ 4.5:1, large text ≥ 3:1 against background. Run `scripts/check_contrast.py`. The usual failure: light-grey timestamps, placeholder text, and brand-coloured buttons.
+1. **1.4.3 Contrast (Minimum) — AA.** Gewone tekst heeft ≥ 4,5:1 contrast nodig; grote tekst ≥ 3:1 ten opzichte van de achtergrond. Gebruik `scripts/check_contrast.py`. Veelvoorkomende fouten: lichtgrijze tijdstempels, placeholdertekst en knoppen in merkkleuren.
 
-2. **1.4.11 Non-text Contrast — AA.** UI components and meaningful graphics (icon buttons, input borders, focus indicators, the send arrow) need ≥ 3:1 against adjacent colours. A focus ring you can't see fails this.
+2. **1.4.11 Non-text Contrast — AA.** UI-componenten en betekenisvolle graphics (icon-only knoppen, inputranden, focusindicatoren, verzendpijl) hebben ≥ 3:1 contrast nodig tegen aangrenzende kleuren. Een focusring die je niet kunt zien, faalt hierop.
 
-3. **2.1.1 Keyboard / 2.1.2 No Keyboard Trap — A.** Everything operable by keyboard; focus can always move away again. Test: send a message, open and close any menu/panel, and reach every quick-reply — mouse unplugged.
+3. **2.1.1 Keyboard / 2.1.2 No Keyboard Trap — A.** Alles moet met het toetsenbord bedienbaar zijn; focus moet altijd weer weg kunnen. Test: verstuur een bericht, open en sluit elk menu/paneel, en bereik elke quick reply — zonder muis.
 
-4. **2.4.7 Focus Visible — AA**, and **2.4.11 Focus Not Obscured (Minimum) — AA [new in 2.2].** A visible focus indicator on every focusable element, and that focused element must not be hidden behind a sticky header, sticky composer bar, or floating widget. Chat layouts with fixed top/bottom bars routinely violate 2.4.11.
+4. **2.4.7 Focus Visible — AA**, en **2.4.11 Focus Not Obscured (Minimum) — AA [nieuw in 2.2].** Elk focusbaar element heeft een zichtbare focusindicator, en dat gefocuste element mag niet verborgen raken achter een sticky header, sticky composer bar of zwevende widget. Chatlayouts met vaste boven- of onderbalken schenden 2.4.11 vaak.
 
-5. **4.1.3 Status Messages — AA.** Status changes that don't move focus must be announced via an ARIA live region. This is the criterion behind **announcing streamed assistant replies and the "typing…" state**. Use `aria-live="polite"` (often `role="log"` on the transcript); announce per completed message, not per token.
+5. **4.1.3 Status Messages — AA.** Statuswijzigingen die de focus niet verplaatsen moeten via een ARIA live region worden aangekondigd. Dit criterium zit achter het **aankondigen van gestreamde assistentantwoorden en de status "typt…"**. Gebruik `aria-live="polite"` (vaak met `role="log"` op het transcript); kondig per afgerond bericht aan, niet per token.
 
-6. **4.1.2 Name, Role, Value — A.** Every control exposes a correct name, role, and state to assistive tech. The message input needs a programmatic label; custom chips/toggles need correct roles and pressed/expanded state. Prefer native elements so you get this for free.
+6. **4.1.2 Name, Role, Value — A.** Elke control moet een correcte naam, rol en status aan hulptechnologie doorgeven. Het invoerveld voor berichten heeft een programmatisch label nodig; custom chips/toggles hebben correcte rollen en pressed/expanded-state nodig. Geef de voorkeur aan native elementen, dan krijg je dit grotendeels cadeau.
 
-7. **1.3.1 Info and Relationships — A.** Structure conveyed visually is also available programmatically: the transcript as a list, messages as list items, headings in order, inputs tied to labels. Don't fake structure with styled `<div>`s.
+7. **1.3.1 Info and Relationships — A.** Structuur die visueel wordt overgebracht moet ook programmatisch beschikbaar zijn: het transcript als lijst, berichten als lijstitems, koppen in logische volgorde, inputs gekoppeld aan labels. Fake structuur niet met gestylede `<div>`'s.
 
-8. **1.1.1 Non-text Content — A.** Descriptive `alt` for meaningful images; `alt=""` for decorative ones. Avatars, inline images the assistant returns, and icon-only buttons all need accessible names.
+8. **1.1.1 Non-text Content — A.** Beschrijvende `alt` voor betekenisvolle afbeeldingen; `alt=""` voor decoratieve afbeeldingen. Avatars, inline afbeeldingen die de assistent terugstuurt en icon-only knoppen hebben allemaal toegankelijke namen nodig.
 
-9. **1.4.1 Use of Color — A.** Don't distinguish user vs assistant messages, or signal errors/success, by colour alone — add a label, icon, or text.
+9. **1.4.1 Use of Color — A.** Onderscheid gebruiker en assistent, of fout en succes, niet alleen met kleur — voeg een label, icoon of tekst toe.
 
-10. **2.2.1 Timing Adjustable — A.** If a session or conversation can time out, warn the user and let them extend it; don't drop their input silently. Common in authenticated government flows.
+10. **2.2.1 Timing Adjustable — A.** Kan een sessie of gesprek verlopen, waarschuw de gebruiker dan en laat verlengen toe; laat ingevoerde tekst niet stil verdwijnen. Dit speelt vaak in geauthenticeerde overheidsflows.
 
-11. **2.5.8 Target Size (Minimum) — AA [new in 2.2].** Interactive targets at least 24×24 CSS px (with spacing exceptions). Quick-reply chips, icon buttons, and the send button are the usual offenders.
+11. **2.5.8 Target Size (Minimum) — AA [nieuw in 2.2].** Interactieve targets zijn minstens 24×24 CSS px groot (met uitzonderingen voor spacing). Quick-reply chips, icon-only knoppen en de verzendknop zijn bekende probleemgevallen.
 
-12. **3.3.1 Error Identification / 3.3.2 Labels or Instructions / 3.3.3 Error Suggestion — A/A/AA.** Inputs have visible labels and instructions; errors are identified in text and tied to the field (`aria-describedby`); where known, a correction is suggested.
+12. **3.3.1 Error Identification / 3.3.2 Labels or Instructions / 3.3.3 Error Suggestion — A/A/AA.** Inputs hebben zichtbare labels en instructies; fouten worden in tekst benoemd en aan het veld gekoppeld (`aria-describedby`); waar mogelijk wordt een correctie voorgesteld.
 
-13. **3.3.8 Accessible Authentication (Minimum) — AA [new in 2.2].** If the assistant is behind a login, don't require solving a cognitive puzzle (e.g. transcribing distorted text or doing arithmetic). Allow password managers, copy-paste, and passkeys.
+13. **3.3.8 Accessible Authentication (Minimum) — AA [nieuw in 2.2].** Zit de assistent achter een login, eis dan geen cognitieve puzzel (zoals vervormde tekst overtypen of hoofdrekenen). Laat passwordmanagers, copy-paste en passkeys toe.
 
-14. **2.3.3 Animation from Interactions — AAA (aim for it) + `prefers-reduced-motion`.** Typing-dot animations, message slide-ins, and auto-scroll should respect reduced-motion preferences. (2.3.3 is AAA, but honouring the OS reduced-motion setting is cheap and expected.)
+14. **2.3.3 Animation from Interactions — AAA (streef ernaar) + `prefers-reduced-motion`.** Typing-dot-animaties, message slide-ins en auto-scroll moeten voorkeuren voor minder beweging respecteren. (2.3.3 is AAA, maar de reduced-motion-instelling van het OS respecteren is goedkoop en mag worden verwacht.)
 
 ---
 
 <a id="part-b"></a>
-## Part B — Full A + AA list, condensed (by POUR)
+## Deel B — Volledige A + AA-lijst, beknopt (volgens POUR)
 
-Confirm each of these. Items already detailed in Part A are marked → A#.
+Bevestig elk van deze punten. Items die al in Deel A zijn uitgewerkt, zijn gemarkeerd met → A#.
 
 <a id="perceivable"></a>
-### Perceivable
+### Waarneembaar
 
-- **1.1.1 Non-text Content (A)** — text alternatives for non-text content. → A8
+- **1.1.1 Non-text Content (A)** — tekstalternatieven voor niet-tekstuele content. → A8
 - **1.2.1 Audio-only / Video-only (Prerecorded) (A)** — transcript for audio-only; transcript or audio track for video-only. Relevant if the assistant returns media.
 - **1.2.2 Captions (Prerecorded) (A)** — captions for prerecorded video with audio.
 - **1.2.3 Audio Description or Media Alternative (Prerecorded) (A)** — describe important visual info in prerecorded video.
@@ -82,7 +82,7 @@ Confirm each of these. Items already detailed in Part A are marked → A#.
 - **1.4.13 Content on Hover or Focus (AA)** — tooltips/popovers triggered on hover/focus are dismissable, hoverable, and persistent. Affects chat tooltips and "info" popovers.
 
 <a id="operable"></a>
-### Operable
+### Bedienbaar
 
 - **2.1.1 Keyboard (A)** — all functionality via keyboard. → A3
 - **2.1.2 No Keyboard Trap (A)** — focus can always leave a component. → A3
@@ -106,7 +106,7 @@ Confirm each of these. Items already detailed in Part A are marked → A#.
 - **2.5.8 Target Size (Minimum) (AA) [new in 2.2]** — targets ≥ 24×24px (with spacing exceptions). → A11
 
 <a id="understandable"></a>
-### Understandable
+### Begrijpelijk
 
 - **3.1.1 Language of Page (A)** — page language set (`<html lang="nl">` / `"en"`).
 - **3.1.2 Language of Parts (AA)** — mark inline language changes (e.g. an English phrase inside Dutch content) with `lang`.
@@ -123,7 +123,7 @@ Confirm each of these. Items already detailed in Part A are marked → A#.
 - **3.3.8 Accessible Authentication (Minimum) (AA) [new in 2.2]** — no cognitive-function test required to log in. → A13
 
 <a id="robust"></a>
-### Robust
+### Robuust
 
 - **4.1.2 Name, Role, Value (A)** — correct name/role/value/state for all UI components. → A6
 - **4.1.3 Status Messages (AA)** — status messages exposed to assistive tech without moving focus. → A5
@@ -131,6 +131,6 @@ Confirm each of these. Items already detailed in Part A are marked → A#.
 
 ---
 
-### Quick reminder on verification
+### Korte herinnering over verificatie
 
-Walking this list is a manual review. Pair it with: the contrast script (`scripts/check_contrast.py`), an automated scan (axe-core / pa11y / Lighthouse), a keyboard-only pass, and a screen-reader smoke test. Automated tooling alone catches only part of these criteria — many (focus order, meaningful sequence, error suggestions, label-in-name) require human judgement.
+Deze lijst doorlopen is een handmatige review. Combineer die met: het contrastscript (`scripts/check_contrast.py`), een geautomatiseerde scan (axe-core / pa11y / Lighthouse), een toetsenbord-only pass en een schermlezersmoke test. Geautomatiseerde tooling vangt maar een deel van deze criteria — veel punten (focusvolgorde, betekenisvolle volgorde, foutsuggesties, label-in-name) vragen menselijk oordeel.

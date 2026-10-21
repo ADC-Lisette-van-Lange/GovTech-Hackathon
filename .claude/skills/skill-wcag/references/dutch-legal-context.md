@@ -1,41 +1,41 @@
-# Dutch legal context for digital accessibility
+# Nederlandse juridische context voor digitale toegankelijkheid
 
-Read this when the assistant is being built for a Dutch government body (rijk, provincie, gemeente, waterschap, or a publiekrechtelijke instelling), or whenever the developer asks what accessibility is legally required. It explains the floor you must meet and the obligations beyond the code itself.
+Lees dit wanneer de assistent wordt gebouwd voor een Nederlandse overheidsorganisatie (Rijk, provincie, gemeente, waterschap of publiekrechtelijke instelling), of wanneer de ontwikkelaar vraagt welke toegankelijkheid juridisch vereist is. Het legt de ondergrens uit die je moet halen en de verplichtingen die verder gaan dan alleen de code.
 
-## What the law requires
+## Wat de wet vereist
 
-- Accessibility is **mandatory** for all websites, intranets, extranets, cloud applications, mobile apps, and the content on them, for Dutch government bodies. The obligation lives in the **Besluit digitale toegankelijkheid overheid**, which since July 2023 is part of the **Wet digitale overheid (Wdo)**. (The word "Tijdelijk" has been dropped; the decree itself stays in force.)
-- The decree requires conformance by applying the European standard **EN 301 549**, which incorporates **WCAG 2.1 level A and AA**. That is the binding floor.
-- A valid **accessibility statement (toegankelijkheidsverklaring)** must be published for every website and app — this is a separate legal obligation from the code conforming.
+- Toegankelijkheid is **verplicht** voor alle websites, intranetten, extranetten, cloudapplicaties, mobiele apps en de content daarop van Nederlandse overheidsorganisaties. Die verplichting staat in het **Besluit digitale toegankelijkheid overheid**, dat sinds juli 2023 onderdeel is van de **Wet digitale overheid (Wdo)**. (Het woord "Tijdelijk" is vervallen; het besluit zelf blijft van kracht.)
+- Het besluit vereist conformiteit door toepassing van de Europese norm **EN 301 549**, waarin **WCAG 2.1 niveau A en AA** zijn opgenomen. Dat is de bindende ondergrens.
+- Voor elke website en app moet een geldige **toegankelijkheidsverklaring** worden gepubliceerd — dit is een afzonderlijke wettelijke plicht naast de technische conformiteit van de code.
 
-## WCAG 2.1 vs 2.2 — what to build to
+## WCAG 2.1 versus 2.2 — waar je naartoe bouwt
 
-- **Legal floor:** WCAG **2.1 AA** (via EN 301 549). You must never fall below this.
-- **Build target:** WCAG **2.2 AA**. WCAG 2.2 was published by W3C in October 2023 but is **not yet legally mandatory** for government bodies, because it has not been incorporated into EN 301 549 yet, and there is no fixed date for that. However, 2.2 is recommended for new builds, central government already reports against 2.2, and because 2.2 is a superset of 2.1, building to 2.2 satisfies the legal floor automatically. So: ship 2.2 AA, treat 2.1 AA as the non-negotiable minimum.
+- **Wettelijke ondergrens:** WCAG **2.1 AA** (via EN 301 549). Daar mag je nooit onder zakken.
+- **Bouwdoel:** WCAG **2.2 AA**. WCAG 2.2 is in oktober 2023 door W3C gepubliceerd, maar is **nog niet wettelijk verplicht** voor overheidsorganisaties omdat het nog niet in EN 301 549 is opgenomen en er nog geen vaste datum voor ligt. Tegelijk wordt 2.2 aanbevolen voor nieuwbouw, rapporteert het Rijk er al op, en voldoet bouwen naar 2.2 automatisch aan de juridische ondergrens omdat 2.2 een superset van 2.1 is. Dus: lever 2.2 AA op, en behandel 2.1 AA als het niet-onderhandelbare minimum.
 
-## The accessibility statement (toegankelijkheidsverklaring)
+## De toegankelijkheidsverklaring
 
-This is the part teams most often forget, and it is legally required.
+Dit is het onderdeel dat teams het vaakst vergeten, en het is wettelijk verplicht.
 
-- Publish a statement for each website/app, conventionally linked from `www.<domein>.nl/toegankelijkheid`.
-- Create it with the official *invulassistent* at https://www.toegankelijkheidsverklaring.nl/ — it walks through a fixed model.
-- The statement declares a conformance status: **fully** compliant, **partially** compliant (with the known issues and a remediation plan), or **not** compliant. Partial conformance is explicitly allowed — so a known, documented gap with a plan is acceptable, while an undeclared gap is not.
-- Compliance must be evidenced by a valid accessibility audit, and websites are expected to be re-tested periodically (the common cadence is at least every three years / 36 months).
-- Practically: even if you cannot fix everything before launch, the statement must still exist and tell the truth about what works and what does not.
+- Publiceer voor elke website/app een verklaring, conventioneel gelinkt vanaf `www.<domein>.nl/toegankelijkheid`.
+- Maak die met de officiële *invulassistent* op https://www.toegankelijkheidsverklaring.nl/ — die loopt een vast model door.
+- De verklaring vermeldt een conformance-status: **volledig** conform, **gedeeltelijk** conform (met bekende issues en een herstelplan) of **niet** conform. Gedeeltelijke conformiteit is expliciet toegestaan — dus een bekende en gedocumenteerde tekortkoming mét plan is acceptabel, een verzwegen tekortkoming niet.
+- Conformiteit moet onderbouwd worden met een geldige toegankelijkheidsaudit, en websites horen periodiek opnieuw getest te worden (gebruikelijke frequentie: minimaal elke drie jaar / 36 maanden).
+- Praktisch betekent dit: ook als je niet alles voor livegang kunt oplossen, moet de verklaring er wel zijn en de waarheid vertellen over wat wel en niet werkt.
 
-## Procurement angle (relevant to vendors)
+## Inkoophoek (relevant voor leveranciers)
 
-Government bodies must procure accessible products and services. If the assistant is built or supplied by an external vendor, that vendor must be able to demonstrate how accessible the product is. Accessibility is therefore a contractual and tender requirement, not only a build-time concern.
+Overheidsorganisaties moeten toegankelijke producten en diensten inkopen. Wordt de assistent gebouwd of geleverd door een externe leverancier, dan moet die leverancier kunnen aantonen hoe toegankelijk het product is. Toegankelijkheid is dus ook een contract- en aanbestedingseis, niet alleen een build concern.
 
-## Beyond government: the EAA
+## Buiten de overheid: de EAA
 
-The **European Accessibility Act (EAA)**, as implemented in Dutch law, applies from **28 June 2025** and extends accessibility requirements to many **private-sector** digital services (for example banking, e-commerce, transport, telecoms). If the assistant is for a private organisation rather than a government body, accessibility may still be legally required under the EAA — confirm scope with the developer rather than assuming it is exempt.
+De **European Accessibility Act (EAA)**, zoals omgezet in Nederlands recht, geldt vanaf **28 juni 2025** en breidt toegankelijkheidseisen uit naar veel **private** digitale diensten (bijvoorbeeld bankieren, e-commerce, vervoer, telecom). Is de assistent voor een private organisatie in plaats van een overheidsorganisatie, dan kan toegankelijkheid dus nog steeds juridisch verplicht zijn onder de EAA — bevestig de scope met de ontwikkelaar in plaats van vrijstelling aan te nemen.
 
-## Who is responsible
+## Wie verantwoordelijk is
 
-Accessibility is not something the web team can deliver alone. It involves management (mandate and budget), procurement (accessible tenders), legal/privacy, designers (house style and contrast), content editors (alt text, plain language, document accessibility), developers, and testers. When you flag accessibility work, flag it as an organisation-wide responsibility, not just a front-end ticket.
+Toegankelijkheid is niet iets dat het webteam alleen kan leveren. Het raakt management (mandaat en budget), inkoop (toegankelijke aanbestedingen), juridisch/privacy, ontwerpers (huisstijl en contrast), contentredacteuren (alt-tekst, duidelijke taal, documenttoegankelijkheid), ontwikkelaars en testers. Als je toegankelijkheidswerk signaleert, signaleer het dan als organisatiebrede verantwoordelijkheid, niet als los front-end-ticket.
 
-## Sources
+## Bronnen
 
 - DigiToegankelijk — wetgeving en richtlijnen: https://www.digitoegankelijk.nl/wetgeving/wat-is-verplicht
 - Digitale Overheid — beleid digitale toegankelijkheid: https://www.digitaleoverheid.nl/overzicht-van-alle-onderwerpen/digitale-inclusie/digitaal-toegankelijk/beleid/

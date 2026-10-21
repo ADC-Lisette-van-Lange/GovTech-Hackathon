@@ -1,41 +1,41 @@
-# Building the pipeline — ingestion, indexing, retrieval
+# De pijplijn bouwen — ingestie, indexering, retrieval
 
-Read this to build the retrieval half of a RAG system well. It is a method with sensible defaults; verify the choices on your own corpus with the `rag-evaluatie` skill — the optimum is corpus-dependent.
+Lees dit om de retrievalhelft van een RAG-systeem goed te bouwen. Het is een methode met verstandige defaults; verifieer de keuzes op je eigen corpus met `rag-evaluatie` — het optimum is corpusafhankelijk.
 
-## 1. Ingestion & chunking
+## 1. Ingestie en chunking
 
-- **Chunk with structure in mind.** Split on document structure (sections, pages, headings) rather than blind fixed-size windows that cut sentences in half. **Page-level chunking** is a strong, consistent default across mixed datasets; the optimum still varies per corpus, so treat it as a starting point to measure, not a fixed truth.
-- **Keep chunk metadata.** Carry source id, title, section, date/version, and access level on every chunk — you need it for citations, filtering, lineage, and the time model.
-- **Mind the size/quality trade-off.** Smaller chunks improve precision but can lose context; larger chunks keep context but dilute relevance and cost more tokens. Over-aggressive chunking can save energy while measurably hurting answer quality — measure both.
+- **Chunk met oog voor structuur.** Splits op documentstructuur (secties, pagina's, koppen) in plaats van op blinde vensters met vaste grootte die zinnen halveren. **Chunking op paginaniveau** is een sterke, consistente default voor gemengde datasets; het optimum verschilt nog steeds per corpus, dus gebruik het als meetbaar startpunt, niet als vaste waarheid.
+- **Bewaar metadata per chunk.** Neem bron-id, titel, sectie, datum/versie en access level mee op elke chunk — nodig voor citaties, filtering, lineage en het tijdsmodel.
+- **Let op de trade-off tussen grootte en kwaliteit.** Kleinere chunks verbeteren precision maar kunnen context verliezen; grotere chunks houden context vast maar verdunnen relevantie en kosten meer tokens. Te agressieve chunking kan energie besparen terwijl de antwoordkwaliteit aantoonbaar daalt — meet beide.
 
 ## 2. Embeddings
 
-- **Match the language.** For Dutch corpora use a strong Dutch embedding model (the open E5-NL models are a good option) rather than an English-centric default — embedding quality drives retrieval quality.
-- **Version your embedding model.** A change of embedding model invalidates the index; re-embed and re-evaluate when you switch.
-- **Consider fine-tuned / domain embeddings** for narrow domains if generic embeddings retrieve poorly.
+- **Laat taal en model aansluiten.** Gebruik voor Nederlandse corpora een sterk Nederlands embeddingmodel (de open E5-NL-modellen zijn een goede optie) in plaats van een Engels-gecentreerde default — embeddingkwaliteit stuurt retrievalkwaliteit.
+- **Versioneer je embeddingmodel.** Een wijziging in embeddingmodel maakt de index ongeldig; re-embed en evalueer opnieuw wanneer je wisselt.
+- **Overweeg fine-tuned / domeinembeddings** voor smalle domeinen als generieke embeddings slecht retrieven.
 
 ## 3. Vector store
 
-- **Prefer self-hostable, open options** — Qdrant, Milvus, or Weaviate — or Elasticsearch if your organisation already runs it. Avoid lock-in to a proprietary cloud vector database; data residency and exit also matter for government (see digital-sovereignty practices).
-- **Use metadata filtering** (access level, source, date) at query time so retrieval respects authorisation and recency.
-- Many of these stores also support **semantic caching** for repeated queries — useful for high-frequency FAQs.
+- **Geef de voorkeur aan self-hostable, open opties** — Qdrant, Milvus of Weaviate — of Elasticsearch als je organisatie dat al draait. Vermijd lock-in op een propriëtaire cloud vector database; dataresidentie en exitstrategieën tellen ook in overheidscontext (zie praktijken rond digitale soevereiniteit).
+- **Gebruik metadatafiltering** (access level, bron, datum) tijdens querytime, zodat retrieval autorisatie en actualiteit respecteert.
+- Veel van deze stores ondersteunen ook **semantic caching** voor herhaalde queries — nuttig voor veelgestelde FAQ's.
 
 ## 4. Retrieval
 
-- **Hybrid search by default.** Combine **BM25** (lexical, great for exact terms, names, codes) with **vector similarity** (semantic, great for paraphrase). Fuse the results (e.g. weighted or reciprocal-rank fusion). Neither alone is as robust as the combination, especially for government text full of specific terms and reference numbers.
-- **Rerank the top candidates.** Retrieve a wider set, then reorder with a cross-encoder/reranker before passing the best few to the model. This usually lifts precision more than fiddling with the base retriever.
-- **Set a relevance threshold.** If nothing clears the bar, return "no confident source found" — that feeds the abstain/escalation behaviour, rather than forcing a weak answer.
-- **Tune top-k deliberately.** More passages can help recall but add tokens, latency, and noise; find the smallest k that meets your quality bar.
+- **Hybrid search als standaard.** Combineer **BM25** (lexicaal, sterk op exacte termen, namen, codes) met **vectorsimilariteit** (semantisch, sterk op parafrases). Fuseer de resultaten (bijv. weighted of reciprocal-rank fusion). Geen van beide is los zo robuust als de combinatie, zeker niet bij overheidsteksten vol specifieke termen en referentienummers.
+- **Rerank de beste kandidaten.** Haal een bredere set op en herschik die daarna met een cross-encoder/reranker voordat je de beste paar naar het model stuurt. Dit verhoogt precision meestal meer dan eindeloos sleutelen aan de basisretriever.
+- **Stel een relevantiedrempel in.** Als niets de lat haalt, retourneer dan "geen bron met voldoende vertrouwen gevonden" — dat voedt abstain-/escalatiegedrag, in plaats van een zwak antwoord af te dwingen.
+- **Tune top-k bewust.** Meer passages kunnen recall helpen, maar voegen tokens, latency en ruis toe; zoek de kleinste k die je kwaliteitslat haalt.
 
-## 5. Tiered (layered) retrieval
+## 5. Getrapte (layered) retrieval
 
-Search a narrow, high-precision layer first (e.g. curated FAQs), and only fall back to a broader, lower-precision layer (e.g. full legislation) when the first layer has no good answer. This keeps common questions fast and cheap and reserves heavy retrieval for the hard cases — the WetWijzer project saw positive results with this pattern.
+Doorzoek eerst een smalle laag met hoge precision (bijvoorbeeld gecureerde FAQ's), en val pas terug op een bredere laag met lagere precision (bijvoorbeeld volledige wetgeving) als de eerste laag geen goed antwoord oplevert. Zo blijven veelvoorkomende vragen snel en goedkoop en bewaar je zware retrieval voor de moeilijke gevallen — het project WetWijzer zag goede resultaten met dit patroon.
 
-## 6. Efficiency (tune with quality, not against it)
+## 6. Efficiëntie (tune mét kwaliteit, niet ertegenin)
 
-Chunk size, thresholds, and passage count each move both quality and energy/cost. Don't optimise one blind to the other: measure answer quality alongside tokens/latency, and use semantic caching for repeated questions. (See the efficient-inference practice; and the `kleinste-model-per-taak` skill for right-sizing the generation model — strong retrieval often lets a smaller model answer well.)
+Chunkgrootte, thresholds en passageaantallen beïnvloeden allemaal zowel kwaliteit als energie/kosten. Optimaliseer het ene niet blind ten koste van het andere: meet antwoordkwaliteit naast tokens/latency en gebruik semantic caching voor herhaalde vragen. (Zie de praktijk voor efficiënte inferentie; en `kleinste-model-per-taak` voor right-sizing van het generatiemodel — sterke retrieval laat vaak een kleiner model goed antwoorden.)
 
-## Sources
+## Bronnen
 
 - Dense vs. sparse retrieval: https://dev.to/qvfagundes/dense-vs-sparse-retrieval-mastering-faiss-bm25-and-hybrid-search-4kb1
 - NVIDIA — chunking strategy: https://developer.nvidia.com/blog/finding-the-best-chunking-strategy-for-accurate-ai-responses/

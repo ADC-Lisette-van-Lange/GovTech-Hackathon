@@ -1,44 +1,44 @@
-# AI Act risk classification — <assistant name>
+# AI Act-risicoclassificatie — <naam assistent>
 
-> A short, dated record of how this assistant is classified under the EU AI Act,
-> with reasoning. Drafted with input from the developer; signed off by the
-> compliance officer / legal. This is the first item in the toetsingsdossier
-> (see the `skill-iama` skill).
+> Een korte, gedateerde vastlegging van hoe deze assistent onder de EU AI Act
+> wordt geclassificeerd, inclusief onderbouwing. Opgesteld met input van de
+> ontwikkelaar; afgetekend door compliance / juridisch. Dit is het eerste
+> onderdeel van het toetsingsdossier (zie `skill-iama`).
 
-- **System / assistant:**
-- **Short description of what it does and who it affects:**
-- **Date / version covered:**
-- **Drafted by:**  | **Signed off by (compliance/legal):**
+- **Systeem / assistent:**
+- **Korte beschrijving van wat het doet en wie het raakt:**
+- **Datum / gedekte versie:**
+- **Opgesteld door:**  | **Afgetekend door (compliance/juridisch):**
 
-## Classification
-- **Category:** ☐ Prohibited (art. 5) ☐ High-risk (Annex III) ☐ Limited-risk / transparency (art. 50) ☐ Minimal
-- **If high-risk — Annex III area:**
-- **Reasoning** (why this category; which use case it matches; what tipped a borderline call):
-- **Art. 6 "no significant risk" carve-out claimed?** ☐ No ☐ Yes → justification (and note: profiling is always high-risk):
+## Classificatie
+- **Categorie:** ☐ Verboden (art. 5) ☐ Hoog risico (Annex III) ☐ Beperkt risico / transparantie (art. 50) ☐ Minimaal
+- **Als hoog risico — Annex III-domein:**
+- **Onderbouwing** (waarom deze categorie; bij welke use case dit aansluit; wat de doorslag gaf bij een grensgeval):
+- **Wordt de carve-out "geen significant risico" uit art. 6 geclaimd?** ☐ Nee ☐ Ja → onderbouwing (let op: profiling is altijd hoog risico):
 
-## Role
-- **Our role:** ☐ Deployer ☐ Provider ☐ Both
-- **Reasoning** (e.g. using a vendor system as-is = deployer; building or substantially modifying / putting on market under own name = provider):
+## Rol
+- **Onze rol:** ☐ Deployer ☐ Provider ☐ Beide
+- **Onderbouwing** (bijv. een leverancierssysteem ongewijzigd gebruiken = deployer; zelf bouwen of substantieel wijzigen / onder eigen naam op de markt brengen = provider):
 
-## Obligations triggered (high-level — confirm with compliance)
-- ☐ Art. 4 AI literacy (always)
-- ☐ Art. 50 transparency disclosure (any user-facing assistant)
-- ☐ High-risk system requirements art. 9–15 (provider-led)
-- ☐ Art. 26 deployer duties
-- ☐ Art. 27 FRIA (public-body / public-service deployer) → trigger the `skill-iama` skill
-- ☐ Conformity assessment + CE marking (provider)
-- ☐ EU-database registration (art. 49)
+## Geactiveerde verplichtingen (hoog niveau — bevestig met compliance)
+- ☐ Art. 4 AI-geletterdheid (altijd)
+- ☐ Transparantiemelding art. 50 (elke gebruikersgerichte assistent)
+- ☐ Hoog-risico systeemeisen art. 9–15 (provider-gedreven)
+- ☐ Plichten voor deployers uit art. 26
+- ☐ FRIA art. 27 (publieke / publieke-dienst deployer) → activeer `skill-iama`
+- ☐ Conformiteitsbeoordeling + CE-markering (provider)
+- ☐ Registratie in EU-database (art. 49)
 
-## Timeline note
-- **Applicable date for the triggered obligations** (verify current status — Digital Omnibus is amending these): 
-- **Preparation already under way?** (what, by whom):
+## Opmerking over tijdlijn
+- **Toepasselijke datum voor de geactiveerde verplichtingen** (controleer actuele status — Digital Omnibus wijzigt dit):
+- **Is voorbereiding al gestart?** (wat, door wie):
 
-## Open items
-| Item | Owner | Deadline |
+## Open punten
+| Punt | Eigenaar | Deadline |
 |---|---|---|
 | … | | |
 
-## Routed to
-- Compliance / legal: ☐  (name / date)
-- Privacy officer (FG/DPO) for DPIA: ☐  (name / date)
-- IAMA facilitator (if FRIA needed): ☐  (name / date)
+## Gerouteerd naar
+- Compliance / juridisch: ☐  (naam / datum)
+- Privacy officer (FG/DPO) voor DPIA: ☐  (naam / datum)
+- IAMA-begeleider (indien FRIA nodig): ☐  (naam / datum)

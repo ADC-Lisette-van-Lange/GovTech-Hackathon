@@ -1,60 +1,60 @@
-# NL Design System (NLDS) — how theming works
+# NL Design System (NLDS) — hoe theming werkt
 
-Read this when applying a house style via NLDS: it explains the token model, where to find existing themes, how to build one, and the licensing rules you must respect.
+Lees dit wanneer je een huisstijl via NLDS toepast: het legt het tokenmodel uit, waar je bestaande thema's vindt, hoe je er zelf een bouwt en welke licentieregels je moet respecteren.
 
-## What NLDS is
+## Wat NLDS is
 
-NLDS is not a single, fixed design system — it is an **architecture and a community**: a set of standards, processes, and shared building blocks that any government organisation can adopt and theme to its own house style. Its components are **white-label**: they ship with no house style of their own, and you apply an organisation's identity to them through **design tokens** (CSS custom properties that capture design decisions such as colours, fonts, and spacing). The pay-off is that the same component code is reusable across organisations, and an organisation can apply its huisstijl with little or no component development — often just a CSS token file.
+NLDS is geen enkel, vast design system — het is een **architectuur en community**: een set standaarden, processen en gedeelde bouwblokken die elke overheidsorganisatie kan adopteren en thematiseren naar de eigen huisstijl. De componenten zijn **white-label**: ze worden geleverd zonder eigen huisstijl, en je past de identiteit van een organisatie toe via **design tokens** (CSS custom properties die ontwerpkeuzes zoals kleuren, fonts en spacing vastleggen). De opbrengst daarvan is dat dezelfde componentcode herbruikbaar wordt tussen organisaties, terwijl een organisatie de eigen huisstijl kan toepassen met weinig of geen componentontwikkeling — vaak alleen via een CSS-tokenbestand.
 
-NLDS gives you three things:
-1. **A method to apply your house style** — design tokens.
-2. **Infrastructure to test, share, and roll out work** — an example repository with Storybook and visual-regression tests.
-3. **A style guide** to use the organisation's house style consistently.
+NLDS geeft je drie dingen:
+1. **Een methode om huisstijl toe te passen** — design tokens.
+2. **Infrastructuur om werk te testen, delen en uit te rollen** — een voorbeeldrepository met Storybook en visual-regression-tests.
+3. **Een stijlgids** om de huisstijl van de organisatie consequent te gebruiken.
 
-## The three-layer token model: Brand → Common → Component
+## Het tokenmodel met drie lagen: Brand → Common → Component
 
-A design token is a `name` with a `value` (e.g. `link.color` → a blue). The name stays the same across organisations; the value changes per theme. NLDS organises tokens into three layers:
+Een design token is een `name` met een `value` (bijvoorbeeld `link.color` → een blauwtint). De naam blijft gelijk tussen organisaties; de waarde verandert per thema. NLDS ordent tokens in drie lagen:
 
-- **Brand tokens** — the organisation's *raw* values: its specific colours, font families, border radii. Naming here is free; these are the only values that change per organisation. Every house style is essentially a colour palette plus one or more typefaces — NLDS calls these *brand identity design tokens*, usually shortened to "brand tokens".
-- **Common tokens** — the *semantic*, shared decisions with standardised, predictable names that NLDS components actually reference (so a component is reusable across all themes). These get their value from the Brand layer.
-- **Component tokens** — everything a single component needs (e.g. a button's background, a text field's error border). They derive their values from the Common layer, and sometimes directly from Brand.
+- **Brand tokens** — de *ruwe* waarden van de organisatie: specifieke kleuren, fontfamilies, border radii. Naamgeving is hier vrij; dit zijn de enige waarden die per organisatie verschillen. Elke huisstijl is in feite een kleurenpalet plus één of meer lettertypes — NLDS noemt deze *brand identity design tokens*, meestal verkort tot "brand tokens".
+- **Common tokens** — de *semantische*, gedeelde ontwerpbeslissingen met gestandaardiseerde, voorspelbare namen waar NLDS-componenten echt naar verwijzen (zodat componenten herbruikbaar blijven over alle thema's heen). Hun waarde komt uit de Brand-laag.
+- **Component tokens** — alles wat één component nodig heeft (bijvoorbeeld de achtergrond van een knop of de foutborder van een tekstveld). Die waarden komen uit de Common-laag, en soms direct uit Brand.
 
-The key move when theming: **define the organisation's Brand tokens and link them to the Common tokens.** Because the components read Common tokens, the entire interface — buttons, forms, navigation — then adapts to the house style automatically.
+De kernbeweging bij theming: **definieer de Brand-tokens van de organisatie en koppel ze aan de Common-tokens.** Omdat componenten Common-tokens lezen, past de hele interface — knoppen, formulieren, navigatie — zich daarna automatisch aan de huisstijl aan.
 
-## Where to find existing themes (try this before building one)
+## Waar je bestaande thema's vindt (probeer dit vóór je zelf iets bouwt)
 
-- **NL Design System Themes Storybook** — the place to see which organisation themes already exist.
-- **`nl-design-system/themes`** (https://github.com/nl-design-system/themes) — design tokens and themes for organisations that don't run their own Storybook; its `proprietary/example-design-tokens/` includes a template and Dutch instructions for adding a new theme.
-- **Rijkshuisstijl Community** (https://github.com/nl-design-system/rijkshuisstijl-community) — an open-source implementation of the Rijkshuisstijl (central-government house style) as NLDS components. (Community-maintained; not endorsed by the Ministry of General Affairs.)
+- **NL Design System Themes Storybook** — dé plek om te zien welke organisatiethema's al bestaan.
+- **`nl-design-system/themes`** (https://github.com/nl-design-system/themes) — design tokens en thema's voor organisaties zonder eigen Storybook; `proprietary/example-design-tokens/` bevat een template en Nederlandstalige instructies om een nieuw thema toe te voegen.
+- **Rijkshuisstijl Community** (https://github.com/nl-design-system/rijkshuisstijl-community) — een open-source implementatie van de Rijkshuisstijl als NLDS-componenten. (Door de community onderhouden; niet formeel bekrachtigd door Algemene Zaken.)
 
-If an official theme for the target organisation already exists, prefer reusing its tokens over re-deriving them.
+Bestaat er al een officieel thema voor de doelorganisatie, hergebruik dan die tokens in plaats van ze opnieuw af te leiden.
 
-## How to build a theme when none exists
+## Hoe je een thema bouwt als er nog geen bestaat
 
-1. Start from the **example template** repository on GitHub (it already contains the structure, Storybook, and token files to fill in).
-2. Populate the organisation's **Brand tokens** with its real colours and fonts (from its style guide, or from values the developer supplies).
-3. **Link** Brand tokens to the Common tokens the components expect.
-4. Load the resulting CSS token file in the application; the NLDS components adopt the house style with no per-component restyling.
+1. Start met de repository met het **example template** op GitHub (daarin zitten structuur, Storybook en tokenbestanden al klaar om in te vullen).
+2. Vul de **Brand-tokens** van de organisatie met de echte kleuren en fonts (uit de stijlgids, of uit waarden die de ontwikkelaar aanlevert).
+3. **Koppel** de Brand-tokens aan de Common-tokens die componenten verwachten.
+4. Laad het resulterende CSS-tokenbestand in de applicatie; de NLDS-componenten nemen de huisstijl dan over zonder per-component restyling.
 
-`templates/theme-tokens.css.template` in this skill gives a starting skeleton.
+`templates/theme-tokens.css.template` in deze skill geeft hiervoor een startskelet.
 
-## Component maturity (Estafettemodel)
+## Componentvolwassenheid (Estafettemodel)
 
-NLDS tracks component maturity with the *Estafettemodel*. The top status ("Hall of Fame") means a component is a stable, final version, **guaranteed accessible and reusable**, and in production at **at least two organisations with different house styles**. Prefer mature components; treat early-stage ones as provisional.
+NLDS volgt de volwassenheid van componenten met het *Estafettemodel*. De hoogste status ("Hall of Fame") betekent dat een component stabiel en definitief is, **aantoonbaar toegankelijk en herbruikbaar**, en in productie draait bij **minstens twee organisaties met verschillende huisstijlen**. Geef de voorkeur aan volwassen componenten; behandel vroege stadia als voorlopig.
 
-## Licensing and intellectual property
+## Licenties en intellectueel eigendom
 
-- The NLDS **components** are open source under **EUPL 1.2**.
-- The **house style applied to them** is the organisation's intellectual property. You may use NLDS without building your own theme only with the **permission of the theme's maker** — for example, the design system of Gemeente Utrecht is copyrighted. Using another organisation's component or theme will also make your interface look like *that* organisation, which is usually not what you want.
-- **Logos and bespoke fonts are protected/licensed** separately (e.g. Amsterdam Sans). Reference official assets from their official source; don't self-host or recreate them without the right to do so.
+- De NLDS-**componenten** zijn open source onder **EUPL 1.2**.
+- De **huisstijl die erop wordt toegepast** is intellectueel eigendom van de organisatie. Je mag NLDS zonder eigen thema alleen gebruiken met **toestemming van de maker van het thema** — bijvoorbeeld: het design system van Gemeente Utrecht is auteursrechtelijk beschermd. Een component of thema van een andere organisatie gebruiken laat je interface er bovendien uitzien als *die* organisatie, en dat is meestal niet de bedoeling.
+- **Logo's en maatwerkfonts zijn apart beschermd / gelicentieerd** (zoals Amsterdam Sans). Verwijs naar officiële assets vanuit de officiële bron; host of herschep ze niet zonder het recht daartoe.
 
-So: build the *target* organisation's own theme; don't lift another's.
+Dus: bouw het eigen thema van de *doelorganisatie*; til dat van een ander niet over.
 
-## Why this also helps accessibility
+## Waarom dit ook toegankelijkheid helpt
 
-A major reason to prefer NLDS is that its components are built to be accessible, and mature ones are verified as such. Starting from them removes many WCAG failures before they happen — but it does **not** exempt you from checking the house-style choices themselves (especially colour contrast). See the `wcag-accessibility` skill.
+Een belangrijke reden om NLDS te verkiezen is dat de componenten gebouwd zijn met toegankelijkheid in gedachten, en dat volwassen componenten daarop zijn geverifieerd. Van daaruit starten voorkomt veel WCAG-fouten voordat ze ontstaan — maar het ontslaat je **niet** van het controleren van de huisstijlkeuzes zelf (vooral kleurcontrast). Zie `wcag-accessibility`.
 
-## Sources
+## Bronnen
 
 - NL Design System: https://nldesignsystem.nl/
 - Design tokens (handbook): https://nldesignsystem.nl/handboek/huisstijl/design-tokens/

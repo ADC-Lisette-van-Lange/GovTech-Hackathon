@@ -1,57 +1,58 @@
-# Toetsingsdossier — <assistant name>
+# Toetsingsdossier — <naam assistent>
 
-> Purpose: prove, at an audit or enforcement review, that the fundamental-rights and
-> legal analysis was actually performed before deployment and kept current.
-> This outline is filled in *by the responsible humans* (compliance officer, FG/DPO,
-> IAMA facilitator); the coding assistant may help gather and structure the inputs.
-> Retention: at least as long as the system is in use + 5 years; 10 years for
-> high-risk systems (EU AI Act art. 18).
+> Doel: aantonen, bij audit of toezicht, dat de grondrechten- en juridische analyse
+> daadwerkelijk vóór inzet is uitgevoerd en actueel wordt gehouden.
+> Deze outline wordt ingevuld *door de verantwoordelijke mensen* (compliance officer,
+> FG/DPO, IAMA-begeleider); de coding assistant mag helpen bij het verzamelen en
+> structureren van de input.
+> Bewaartermijn: minstens zolang het systeem in gebruik is + 5 jaar; 10 jaar voor
+> hoog-risico systemen (EU AI Act art. 18).
 
-## 0. Administrative
-- System / assistant name:
-- Owner (accountable role):
+## 0. Administratief
+- Naam systeem / assistent:
+- Eigenaar (accountable rol):
 - Compliance officer:
 - Privacy officer (FG/DPO):
-- Date created / last updated:
-- Version of the assistant this dossier covers:
+- Datum aangemaakt / laatst bijgewerkt:
+- Versie van de assistent die dit dossier dekt:
 
-## 1. AI risk classification
-- Category (prohibited / high-risk / limited-risk / minimal):
-- Reasoning (why this category; which Annex III area if high-risk):
-- Provider or deployer role:
-- Decided by / date:
-- (See the `ai-act-high-risk` skill for classification.)
+## 1. AI-risicoclassificatie
+- Categorie (verboden / hoog risico / beperkt risico / minimaal):
+- Onderbouwing (waarom deze categorie; welk Annex III-domein bij hoog risico):
+- Provider- of deployer-rol:
+- Besloten door / datum:
+- (Zie `ai-act-high-risk` voor de classificatie.)
 
-## 2. Legal cross-check result
-Use the table in the IAMA skill's `references/legal-cross-check.md`. For each duty:
-| Duty (law/article) | Discussed in IAMA? | Secured? | Owner | Deadline | Evidence |
+## 2. Uitkomst juridische kruistoets
+Gebruik de tabel uit `references/legal-cross-check.md` van de IAMA-skill. Voor elke plicht:
+| Plicht (wet/artikel) | Besproken in IAMA? | Geborgd? | Eigenaar | Deadline | Bewijs |
 |---|---|---|---|---|---|
 | … | | | | | |
 
-## 3. DPIA outcome (if applicable)
-- DPIA done / reference:
-- Summary of findings:
-- Residual risks and how they are accepted/mitigated:
+## 3. DPIA-uitkomst (indien van toepassing)
+- DPIA uitgevoerd / referentie:
+- Samenvatting van bevindingen:
+- Restrisico's en hoe die worden geaccepteerd/gemitigeerd:
 
-## 4. IAMA report
-- Date / participants (disciplines represented):
-- Key fundamental-rights findings:
-- Agreements and safeguards:
-- (If this IAMA also serves the AI Act art. 27 FRIA: confirm it covers intended
-  purpose, frequency of use, affected groups, risks of harm, human-oversight and
-  mitigation measures — and that the result was notified to the market-surveillance authority.)
+## 4. IAMA-rapport
+- Datum / deelnemers (vertegenwoordigde disciplines):
+- Belangrijkste grondrechtenbevindingen:
+- Afspraken en waarborgen:
+- (Als deze IAMA ook dient als FRIA onder AI Act art. 27: bevestig dat zij doel,
+  gebruiksfrequentie, getroffen groepen, schaderisico's, menselijk toezicht en
+  mitigatiemaatregelen dekt — en dat de uitkomst aan de markttoezichthouder is gemeld.)
 
-## 5. Human-oversight plan
-- Who approves which outputs, at which confidence/risk thresholds:
-- What the overseer can see and do (and how this is verified in practice, not just on paper):
-- Escalation path:
+## 5. Menselijk toezichtplan
+- Wie welke outputs goedkeurt, bij welke confidence-/risicodrempels:
+- Wat de toezichthouder kan zien en doen (en hoe dit in de praktijk wordt geverifieerd, niet alleen op papier):
+- Escalatiepad:
 
-## 6. Registration evidence
-- Verwerkingsregister entry (reference):
-- EU AI database registration (if applicable):
-- Toegankelijkheidsverklaring link (if user-facing — see the `wcag-accessibility` skill):
+## 6. Registratiebewijs
+- Vermelding in verwerkingsregister (referentie):
+- Registratie in EU AI-database (indien van toepassing):
+- Link naar toegankelijkheidsverklaring (indien gebruikersgericht — zie `wcag-accessibility`):
 
-## 7. Re-assessment log
-| Date | Trigger (new purpose / data / model version / monitoring signal) | Outcome | By |
+## 7. Logboek herbeoordelingen
+| Datum | Trigger (nieuw doel / data / modelversie / monitoringssignaal) | Uitkomst | Door |
 |---|---|---|---|
 | … | | | |

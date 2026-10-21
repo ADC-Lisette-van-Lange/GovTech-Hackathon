@@ -1,50 +1,50 @@
-# EU AI Act — obligations and timeline
+# EU AI Act — verplichtingen en tijdlijn
 
-Read this for what high-risk and limited-risk systems must satisfy, and when. Orientation only — verify against the current EUR-Lex text, because the Act was amended in 2026 (Digital Omnibus) and dates may shift again.
+Lees dit om te bepalen waaraan hoog-risico en beperkt-risico systemen moeten voldoen, en vanaf wanneer. Alleen ter oriëntatie — controleer altijd de actuele EUR-Lex-tekst, want de verordening is in 2026 gewijzigd (Digital Omnibus) en data kunnen opnieuw verschuiven.
 
-## High-risk requirements (the system) — articles 9–15
+## Hoog-risico eisen (het systeem) — artikelen 9–15
 
-- **Art. 9 — Risk-management system.** A continuous process to identify, evaluate and mitigate risks across the lifecycle.
-- **Art. 10 — Data & data governance.** Training/validation/test data that is relevant, representative, and as error-free as possible; bias examined and addressed.
-- **Art. 11 — Technical documentation.** Drawn up before deployment and kept current (Annex IV content).
-- **Art. 12 & 19 — Record-keeping / automatic logs.** The system logs events enabling traceability; logs are retained.
-- **Art. 13 — Transparency to deployers.** Instructions for use that let deployers understand and operate the system correctly.
-- **Art. 14 — Human oversight.** Designed so people can effectively oversee it — understand its limits, intervene, and override. Oversight must be real, not nominal.
-- **Art. 15 — Accuracy, robustness & cybersecurity.** Appropriate levels declared and maintained.
+- **Art. 9 — Risicobeheersysteem.** Een continu proces om risico's gedurende de hele levenscyclus te identificeren, beoordelen en mitigeren.
+- **Art. 10 — Data en datagovernance.** Trainings-, validatie- en testdata die relevant, representatief en zo foutvrij mogelijk zijn; bias wordt onderzocht en aangepakt.
+- **Art. 11 — Technische documentatie.** Opgesteld vóór ingebruikname en actueel gehouden (inhoud volgens Annex IV).
+- **Art. 12 en 19 — Logging / automatische logs.** Het systeem logt gebeurtenissen die traceerbaarheid mogelijk maken; logs worden bewaard.
+- **Art. 13 — Transparantie richting deployers.** Gebruiksinstructies die deployers in staat stellen het systeem goed te begrijpen en te bedienen.
+- **Art. 14 — Menselijk toezicht.** Ontworpen zodat mensen effectief toezicht kunnen houden — grenzen begrijpen, ingrijpen en overrulen. Toezicht moet echt zijn, niet alleen formeel.
+- **Art. 15 — Nauwkeurigheid, robuustheid en cybersecurity.** Passende niveaus worden vastgesteld en behouden.
 
-## Obligations on actors — articles 16–27 (selected)
+## Verplichtingen voor actoren — artikelen 16–27 (selectie)
 
-- **Art. 16–18 — Providers.** Ensure the art. 9–15 requirements; maintain a **quality-management system** (art. 17) and **technical documentation** (art. 18); undergo **conformity assessment** and affix **CE marking**.
-- **Art. 26 — Deployers.** Use per instructions; ensure human oversight in practice; monitor operation; keep logs; suspend and report where risks or serious incidents arise; cooperate with authorities.
-- **Art. 27 — Fundamental-rights impact assessment (FRIA).** **Public-body deployers** (and private entities providing public services, plus certain credit/insurance deployers) must perform a FRIA **before first use** and **notify the market-surveillance authority** of the result. → handled by the `skill-iama` skill.
-- **Art. 49 — Registration.** Providers register high-risk systems in the **EU database**; public-authority deployers register their use as well.
+- **Art. 16–18 — Providers.** Borgen de eisen uit art. 9–15; onderhouden een **kwaliteitsmanagementsysteem** (art. 17) en **technische documentatie** (art. 18); doorlopen een **conformiteitsbeoordeling** en brengen **CE-markering** aan.
+- **Art. 26 — Deployers.** Gebruiken het systeem volgens instructies; borgen menselijk toezicht in de praktijk; monitoren de werking; bewaren logs; schorten gebruik op en melden risico's of ernstige incidenten; werken samen met toezichthouders.
+- **Art. 27 — Grondrechteneffectbeoordeling (FRIA).** **Deployers in de publieke sector** (en private partijen die publieke diensten leveren, plus bepaalde deployers in krediet en verzekeringen) moeten **vóór eerste gebruik** een FRIA uitvoeren en de uitkomst **melden aan de markttoezichthouder**. → afhandeling via `skill-iama`.
+- **Art. 49 — Registratie.** Providers registreren hoog-risico systemen in de **EU-database**; publieke deployers registreren ook hun gebruik.
 
-## Limited-risk transparency — article 50
+## Transparantie bij beperkt risico — artikel 50
 
-- Users must be **informed they are interacting with an AI system** (unless obvious).
-- **AI-generated or manipulated content** (text published to inform the public, images, audio, video / deepfakes) must be **disclosed/labelled**.
-- Providers of generative systems must mark synthetic output in a **machine-readable** way.
+- Gebruikers moeten **geïnformeerd worden dat zij met een AI-systeem interageren** (tenzij dat evident is).
+- **Door AI gegenereerde of gemanipuleerde content** (publieke informatieve tekst, beeld, audio, video / deepfakes) moet **zichtbaar worden gelabeld**.
+- Providers van generatieve systemen moeten synthetische output op een **machineleesbare** manier markeren.
 
-For a user-facing assistant, the art. 50 disclosure is also a UI concern — coordinate with the `wcag-accessibility` and `organisatie-huisstijl` work so the disclosure is present, legible, and on-brand.
+Voor een gebruikersgerichte assistent is de melding uit art. 50 ook een UI-vraagstuk — stem af met `wcag-accessibility` en `organisatie-huisstijl` zodat de melding aanwezig, leesbaar en in huisstijl is.
 
-## Always in force — article 4 (AI literacy)
+## Altijd van kracht — artikel 4 (AI-geletterdheid)
 
-Providers and deployers must ensure staff dealing with the system have **sufficient AI literacy**. Enforceable since **2 February 2025**, independent of risk category. Treat it as a standing obligation, not a launch task.
+Providers en deployers moeten zorgen dat medewerkers die met het systeem werken **voldoende AI-geletterdheid** hebben. Dit is afdwingbaar sinds **2 februari 2025**, onafhankelijk van de risicocategorie. Behandel dit als een doorlopende verplichting, niet als een eenmalige livegangstaak.
 
-## Application timeline (moving — verify before relying on a date)
+## Ingangstijdlijn (beweegt — controleer vóór je op een datum vertrouwt)
 
-| Provision | Original date | Status as of mid-2026 |
+| Bepaling | Oorspronkelijke datum | Status medio 2026 |
 |---|---|---|
-| Prohibited practices (art. 5) | 2 Feb 2025 | In force |
-| AI literacy (art. 4) | 2 Feb 2025 | In force |
-| GPAI / general-purpose model obligations | 2 Aug 2025 | In force |
-| Most art. 50 transparency duties | 2 Aug 2026 | Applies (short deferral for marking pre-existing generative output, ~2 Dec 2026) |
-| **Standalone Annex III high-risk (incl. art. 27 FRIA)** | **2 Aug 2026** | **Provisionally deferred to 2 Dec 2027 (Digital Omnibus) — not yet formally adopted; original date stands until it is** |
-| Product-embedded (Annex I) high-risk | 2 Aug 2027 | Provisionally deferred to 2 Aug 2028 |
+| Verboden praktijken (art. 5) | 2 feb 2025 | Van kracht |
+| AI-geletterdheid (art. 4) | 2 feb 2025 | Van kracht |
+| GPAI- / general-purpose modelverplichtingen | 2 aug 2025 | Van kracht |
+| Meeste transparantieverplichtingen uit art. 50 | 2 aug 2026 | Geldt (kort uitstel voor markering van bestaande generatieve output, ~2 dec 2026) |
+| **Zelfstandige Annex III hoog-risico systemen (incl. art. 27 FRIA)** | **2 aug 2026** | **Voorlopig uitgesteld naar 2 dec 2027 (Digital Omnibus) — nog niet formeel aangenomen; oorspronkelijke datum geldt tot die tijd** |
+| Product-ingebedde hoog-risico systemen (Annex I) | 2 aug 2027 | Voorlopig uitgesteld naar 2 aug 2028 |
 
-The **Digital Omnibus on AI** reached a provisional political agreement in May 2026 to defer the high-risk deadlines as shown, prompted by delays in finalising harmonised standards and designating national authorities. Until it is published in the Official Journal, the original timeline applies. **Always confirm the current state** — and remember the deferral is intended as preparation time, with the expectation that compliance work is already under way.
+De **Digital Omnibus on AI** bereikte in mei 2026 een voorlopig politiek akkoord om de hoog-risico deadlines uit te stellen zoals hierboven weergegeven, mede door vertraging in geharmoniseerde standaarden en het aanwijzen van nationale autoriteiten. Tot publicatie in het Publicatieblad geldt de oorspronkelijke tijdlijn. **Bevestig altijd de actuele stand** — en onthoud dat het uitstel bedoeld is als voorbereidingstijd, met de verwachting dat compliancewerk allang loopt.
 
-## Sources
+## Bronnen
 
 - EU AI Act — full text (EUR-Lex): https://eur-lex.europa.eu/eli/reg/2024/1689/oj
 - Implementation timeline: https://artificialintelligenceact.eu/implementation-timeline/

@@ -1,30 +1,30 @@
-# IAMA, DPIA and the AI Act FRIA — how they relate
+# IAMA, DPIA en de AI Act FRIA — hoe ze zich tot elkaar verhouden
 
-Read this to explain to the developer which assessment is which, where they overlap, and why doing one does not excuse the others. None of this is legal advice — it is orientation so the developer asks the right people the right questions.
+Lees dit om aan de ontwikkelaar uit te leggen welke beoordeling wat doet, waar ze overlappen en waarom de ene uitvoeren de andere niet overbodig maakt. Niets hiervan is juridisch advies — het is oriëntatie zodat de ontwikkelaar de juiste mensen de juiste vragen stelt.
 
-## The three instruments
+## De drie instrumenten
 
-- **DPIA — Data Protection Impact Assessment (AVG art. 35).** Focuses on **data**: what personal data is processed, on what lawful basis, with what risks to privacy, and how those are mitigated. Required for processing likely to result in a high risk to data subjects — which is almost always the case for AI systems handling citizen data. Owned by the organisation with the FG/DPO.
-- **IAMA — Impact Assessment Mensenrechten en Algoritmes (BZK).** A Dutch deliberation instrument focused on **people and fundamental rights**: which rights the system touches (dignity, equality, privacy, access to remedy), who is affected, what could go wrong, and what safeguards apply. It is a structured, multidisciplinary discussion, not a form one person fills in.
-- **FRIA — Fundamental Rights Impact Assessment (EU AI Act art. 27).** A legal obligation on certain **deployers** of Annex III high-risk systems — notably **bodies governed by public law and private entities providing public services** (and specific private deployers in credit scoring and life/health insurance pricing). It must be done **before first use** and describe the intended purpose, the period and frequency of use, the categories of persons affected, the specific risks of harm, the human-oversight measures, and the mitigations. The deployer must **notify the market-surveillance authority** of the results (a template is provided by the European AI Office).
+- **DPIA — Data Protection Impact Assessment (AVG art. 35).** Richt zich op **data**: welke persoonsgegevens worden verwerkt, op welke grondslag, met welke privacyrisico's en hoe die worden gemitigeerd. Vereist voor verwerkingen die waarschijnlijk een hoog risico voor betrokkenen opleveren — wat bij AI-systemen met burgerdata vrijwel altijd zo is. Eigendom van de organisatie, met de FG/DPO.
+- **IAMA — Impact Assessment Mensenrechten en Algoritmes (BZK).** Een Nederlands deliberatie-instrument gericht op **mensen en grondrechten**: welke rechten het systeem raakt (waardigheid, gelijkheid, privacy, toegang tot rechtsherstel), wie worden geraakt, wat kan misgaan en welke waarborgen gelden. Het is een gestructureerd, multidisciplinair gesprek, geen formulier dat één persoon invult.
+- **FRIA — Fundamental Rights Impact Assessment (EU AI Act art. 27).** Een wettelijke plicht voor bepaalde **deployers** van Annex III hoog-risico systemen — met name **publiekrechtelijke lichamen en private partijen die publieke diensten leveren** (plus specifieke private deployers in kredietscoring en levens-/zorgverzekeringsprijsstelling). Deze moet **vóór eerste gebruik** worden uitgevoerd en moet doel, periode en frequentie van gebruik, categorieën getroffen personen, concrete schaderisico's, maatregelen voor menselijk toezicht en mitigaties beschrijven. De deployer moet de uitkomst **melden aan de markttoezichthouder** (de Europese AI Office levert hiervoor een template).
 
-## How they fit together for a Dutch public body
+## Hoe dit samenvalt voor een Nederlandse publieke organisatie
 
-- The **FRIA is the legal obligation**; the **IAMA is the instrument** that operationalises much of it. A well-run IAMA can supply most of what an Article 27 FRIA requires — but check it actually covers the FRIA's mandatory points before treating the obligation as met.
-- The **DPIA and the FRIA overlap but are not identical.** Article 27(6) allows a deployer to rely on an existing DPIA only where it already covers the FRIA's elements; otherwise the FRIA must add the missing fundamental-rights analysis. A DPIA that "ticked every data box" can still miss systemic-discrimination and access-to-remedy risks the FRIA is designed to catch.
-- Practical sequence for an Annex III, public-body assistant: confirm the **AI Act classification** (`ai-act-high-risk` skill) → run/refresh the **DPIA** with the FG → run the **IAMA**, scoped to also satisfy the **FRIA** points → **cross-check** outcomes against the concrete legal duties (`references/legal-cross-check.md`) → **notify** the market-surveillance authority of the FRIA result → assemble the **dossier**.
+- De **FRIA is de wettelijke verplichting**; de **IAMA is het instrument** dat een groot deel daarvan operationaliseert. Een goed uitgevoerde IAMA kan het meeste opleveren wat een FRIA onder artikel 27 vraagt — maar controleer wel of alle verplichte FRIA-punten daadwerkelijk zijn afgedekt.
+- De **DPIA en de FRIA overlappen, maar zijn niet identiek.** Artikel 27(6) staat een deployer toe op een bestaande DPIA te steunen, maar alleen voor zover die al de FRIA-elementen dekt; anders moet de FRIA de ontbrekende grondrechtenanalyse toevoegen. Een DPIA die "alle datavakjes afvinkt" kan nog steeds systemische discriminatie- en rechtsbeschermingsrisico's missen die de FRIA juist moet vangen.
+- Praktische volgorde voor een Annex III-assistent bij een publieke organisatie: bevestig de **AI Act-classificatie** (`ai-act-high-risk`) → voer de **DPIA** uit of actualiseer die met de FG → voer de **IAMA** uit, zo afgebakend dat ook de **FRIA**-punten worden gedekt → **kruistoets** de uitkomsten tegen de concrete juridische plichten (`references/legal-cross-check.md`) → **meld** de FRIA-uitkomst aan de markttoezichthouder → stel het **dossier** samen.
 
-## When each is triggered
+## Wanneer welk instrument triggert
 
-- **DPIA**: whenever personal data is processed with likely high risk (most citizen-facing AI).
-- **IAMA**: whenever fundamental rights may be affected — recommended broadly for government algorithms, and effectively required to do the FRIA well.
-- **FRIA**: when the system is **Annex III high-risk** *and* the deployer is a public body / public-service provider (or a covered private deployer). Tied to the high-risk obligations' application date — see the `ai-act-high-risk` skill for the (currently moving) timeline.
+- **DPIA**: zodra persoonsgegevens worden verwerkt met waarschijnlijk hoog risico (de meeste burgergerichte AI).
+- **IAMA**: zodra grondrechten geraakt kunnen worden — breed aanbevolen voor overheidsalgoritmen, en feitelijk nodig om een FRIA goed uit te voeren.
+- **FRIA**: wanneer het systeem **Annex III hoog risico** is *en* de deployer een publieke organisatie / publieke dienstverlener is (of een andere gedekte private deployer). Gekoppeld aan de ingangsdatum van de hoog-risico verplichtingen — zie `ai-act-high-risk` voor de huidige, bewegende tijdlijn.
 
-## Reuse and updates
+## Hergebruik en actualisatie
 
-Article 27 lets deployers rely, in similar cases, on a previously conducted FRIA or a provider's equivalent assessment — but it **must be updated** whenever its elements change or go out of date. The same discipline applies to the IAMA and DPIA: reopen them on any material change (new purpose, new data, new model version, monitoring signals).
+Artikel 27 staat toe dat deployers in vergelijkbare gevallen steunen op een eerder uitgevoerde FRIA of een gelijkwaardige beoordeling van de provider — maar deze **moet worden bijgewerkt** zodra onderdelen veranderen of verouderen. Diezelfde discipline geldt voor IAMA en DPIA: open ze opnieuw bij elke materiële wijziging (nieuw doel, nieuwe data, nieuwe modelversie, signalen uit monitoring).
 
-## Sources
+## Bronnen
 
 - IAMA (BZK): https://www.rijksoverheid.nl/documenten/rapporten/2021/02/25/impact-assessment-mensenrechten-en-algoritmes
 - EU AI Act art. 27 (FRIA): https://artificialintelligenceact.eu/article/27/
