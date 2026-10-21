@@ -33,7 +33,7 @@ Een publieke organisatie kan ook *provider* worden — bijvoorbeeld door een eig
 
 ## De classificatie vastleggen
 
-Leg een korte, gedateerde classificatie vast met onderbouwing (zie `templates/risicoclassificatie.md`): de categorie, het Annex III-domein (indien van toepassing), de provider/deployer-rol, de rechtvaardiging voor de art. 6 carve-out (als die wordt geclaimd), en open opvolgacties. Dit dossierstuk is het eerste onderdeel van het toetsingsdossier (zie `skill-iama`).
+Leg een korte, gedateerde classificatie vast met onderbouwing (zie `templates/risicoclassificatie.md`): de categorie, het Annex III-domein (indien van toepassing), de provider/deployer-rol, de rechtvaardiging voor de art. 6 carve-out (als die wordt geclaimd), en open opvolgacties. Dit dossierstuk is het eerste onderdeel van het toetsingsdossier (zie `iama`).
 
 ## Bronnen
 

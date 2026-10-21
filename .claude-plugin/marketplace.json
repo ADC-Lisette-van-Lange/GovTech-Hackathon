@@ -1,0 +1,11 @@
+{
+  "name": "adc-consulting",
+  "owner": { "name": "ADC Consulting" },
+  "plugins": [
+    {
+      "name": "plugin-skills",
+      "source": "./",
+      "description": "Skills voor het verantwoord bouwen van digitale assistenten in de (Nederlandse) publieke sector."
+    }
+  ]
+}

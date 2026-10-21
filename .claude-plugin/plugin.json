@@ -1,0 +1,8 @@
+{
+  "name": "plugin-skills",
+  "version": "1.0.0",
+  "description": "Skills voor het verantwoord bouwen van digitale assistenten in de (Nederlandse) publieke sector: IAMA, EU AI Act, privacy, algoritmeregister, WCAG, huisstijl, modelkeuze, menselijke controle, LLMOps en RAG.",
+  "author": { "name": "ADC Consulting" },
+  "repository": "https://github.com/ADC-Consulting/Skills-Framework",
+  "skills": ["./.claude/skills/"]
+}

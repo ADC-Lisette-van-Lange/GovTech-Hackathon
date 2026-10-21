@@ -13,7 +13,7 @@ Kies bewust per use case; de juiste keuze hangt af van het systeemtype, het risi
 
 ### Wanneer is human-in-the-loop verplicht (en niet alleen optioneel)?
 
-- Het systeem is **hoog risico** onder de EU AI Act (Annex III) → **art. 14** vereist effectief menselijk toezicht; voor publieke deployers is dit onderdeel van de **FRIA uit art. 27**. Gebruik `ai-act-high-risk` en `skill-iama`.
+- Het systeem is **hoog risico** onder de EU AI Act (Annex III) → **art. 14** vereist effectief menselijk toezicht; voor publieke deployers is dit onderdeel van de **FRIA uit art. 27**. Gebruik `ai-act-high-risk` en `iama`.
 - Het systeem produceert een **uitsluitend geautomatiseerde beslissing met juridische of vergelijkbaar significante gevolgen** voor een persoon → **AVG art. 22**: er moet betekenisvolle menselijke tussenkomst zijn, of een erkende uitzondering die juridisch is onderbouwd.
 - Bij twijfel behandel je toezicht als verplicht totdat de classificatie anders uitwijst.
 

@@ -3,7 +3,7 @@
 > Vul dit in voor de oplossing. Het bepaalt hoe een mens de controle houdt, en of
 > die controle optioneel is (laag risico) of verplicht (hoog risico). Dit is de
 > uitgewerkte versie van sectie 5 ("Menselijk toezichtplan") uit het
-> toetsingsdossier van `skill-iama` — koppel die twee aan elkaar.
+> toetsingsdossier van `iama` — koppel die twee aan elkaar.
 
 ## 0. Risico en verplichting
 - **Risicoclassificatie** (uit `ai-act-high-risk`): ☐ Minimaal ☐ Beperkt ☐ Hoog risico ☐ Verboden

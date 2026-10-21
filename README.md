@@ -29,3 +29,24 @@ De skills in `.claude/skills/` begeleiden ontwikkelaars stap voor stap langs rel
 
 ---
 
+
+## Installatie
+
+### Claude Code (CLI of Code-tabblad in de desktop-app)
+
+Installeer alle skills in één keer als plugin:
+
+```
+/plugin marketplace add ADC-Consulting/Skills-Framework
+/plugin install plugin-skills@adc-consulting
+```
+
+Bijwerken na nieuwe wijzigingen: `/plugin marketplace update adc-consulting`, daarna `/reload-plugins` of een nieuwe sessie.
+
+Werk je in deze repository zelf, dan worden de skills uit `.claude/skills/` al automatisch geladen; de plugin is dan niet nodig.
+
+### Claude-chat (desktop-app of claude.ai)
+
+Upload elke skillmap als zip via **Instellingen → Mogelijkheden → Skills** en zet *Code execution* aan. De zip moet de skillmap bevatten met `SKILL.md` erin.
+
+> Claude gebruikt de `name` uit de `SKILL.md`, niet de mapnaam — `skill-eu-ai-act` heet bijvoorbeeld `ai-act-high-risk`.

@@ -9,7 +9,7 @@ Beoordeel per taak de signalen die bepalen hoeveel modelcapaciteit nodig is:
 - **Inputcomplexiteit** — kort en netjes geformuleerd, of lang, rommelig en multi-document?
 - **Redeneerdiepte** — patroonmatchen / classificeren / extraheren (ondiep), of meerstapsinferentie en synthese (diep)?
 - **Outputstructuur** — een label of korte span (makkelijk te controleren), of open generatie?
-- **Inzet / risico** — raakt een fout iemands rechten, geld of toegang tot een dienst? Hogere inzet verhoogt de kwaliteitslat (en kan `skill-iama` / `ai-act-high-risk` activeren).
+- **Inzet / risico** — raakt een fout iemands rechten, geld of toegang tot een dienst? Hogere inzet verhoogt de kwaliteitslat (en kan `iama` / `ai-act-high-risk` activeren).
 - **Fouttolerantie** — kan een fout goedkoop worden onderschept en gecorrigeerd, of gaat het antwoord direct naar een burger?
 - **Latentiegevoeligheid** — zit dit in een interactief pad waar snelheid UX is, of in een achtergrondtaak?
 - **Volume / frequentie** — bij hoog volume loont right-sizing het meest; zeldzame taken rechtvaardigen zelden veel tuning.

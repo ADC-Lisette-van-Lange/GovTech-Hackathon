@@ -1,6 +1,6 @@
 ---
 name: menselijke-controle
-description: "Gebruik deze skill wanneer je een digitale assistent ontwerpt of bouwt en wilt borgen dat een mens de controle houdt. Elke oplossing moet een human-in-the-loop OPTIE hebben — een echte manier om te beoordelen, in te grijpen, te overrulen of over te nemen — en HOOG-RISICO oplossingen moeten VERPLICHT, niet-omzeilbaar toezicht hebben voordat beslissingen effect krijgen. De skill helpt het juiste toezichtmodel te kiezen (human in / on / above / before the loop), maakt dat toezicht betekenisvol in plaats van een papieren vinkje, en bouwt override- en escalatiepaden in architectuur en UI. Triggers zijn onder meer 'human in the loop', 'HITL', 'menselijke controle', 'menselijk toezicht', 'human oversight', 'escalation', 'override', 'stop button', 'approval step', 'automated decision', 'geautomatiseerde besluitvorming', 'AVG art. 22', 'AI Act article 14', of het afronden van een assistent die beslissingen over mensen ondersteunt. Rond niets af zonder menselijk controlepad — standaard optioneel, verplicht bij hoog risico."
+description: "Gebruik deze skill wanneer je een digitale assistent ontwerpt of bouwt en wilt borgen dat een mens de controle houdt. Elke oplossing moet een human-in-the-loop OPTIE hebben — een echte manier om te beoordelen, in te grijpen, te overrulen of over te nemen — en HOOG-RISICO oplossingen moeten VERPLICHT, niet-omzeilbaar toezicht hebben voordat beslissingen effect krijgen. De skill helpt het juiste toezichtmodel te kiezen (human in / on / above / before the loop), maakt dat toezicht betekenisvol in plaats van een papieren vinkje, en bouwt override- en escalatiepaden in architectuur en UI. Triggers zijn onder meer 'human in the loop', 'HITL', 'menselijke controle', 'menselijk toezicht', 'human oversight', 'escalation', 'override', 'stop button', 'approval step', 'automated decision', 'geautomatiseerde besluitvorming', 'AVG art. 22', 'AI Act article 14', of het afronden van een assistent die beslissingen over mensen ondersteunt."
 ---
 
 # Menselijke controle over de assistent
@@ -10,7 +10,7 @@ Een digitale assistent mag werk ondersteunen, maar mag nooit volledig autonoom b
 ## De twee regels die deze skill afdwingt
 
 1. **Elke oplossing krijgt een human-in-the-loop *optie*.** Wat je met deze skill bouwt moet een echte manier bevatten voor een mens om te beoordelen, in te grijpen, te overrulen of over te nemen — een escalatiepad naar een mens, een override-/stopbediening en de mogelijkheid om de output van de assistent terzijde te leggen. Dit geldt ook voor laag-risico assistenten: een menselijke fallback moet bestaan en bereikbaar zijn.
-2. **Hoog-risico oplossingen krijgen *verplicht*, niet-omzeilbaar menselijk toezicht.** Als de oplossing hoog risico is, moet een mens in de lus zitten **voordat een beslissing effect krijgt**, en die stap mag niet stilzwijgend worden uitgeschakeld of overgeslagen. Haal de risicoclassificatie op via de **`ai-act-high-risk`** skill; als het hoog risico is (of beslissingen over mensen ondersteunt in de zin van AVG art. 22), is human-in-the-loop verplicht en niet optioneel. Leg dit vast in het toezichtplan en, voor publieke organisaties, ook in de FRIA (zie de `skill-iama`).
+2. **Hoog-risico oplossingen krijgen *verplicht*, niet-omzeilbaar menselijk toezicht.** Als de oplossing hoog risico is, moet een mens in de lus zitten **voordat een beslissing effect krijgt**, en die stap mag niet stilzwijgend worden uitgeschakeld of overgeslagen. Haal de risicoclassificatie op via de **`ai-act-high-risk`** skill; als het hoog risico is (of beslissingen over mensen ondersteunt in de zin van AVG art. 22), is human-in-the-loop verplicht en niet optioneel. Leg dit vast in het toezichtplan en, voor publieke organisaties, ook in de FRIA (zie de `iama`).
 
 Kun je niet vaststellen of de oplossing hoog risico is, behandel het toezicht dan als verplicht totdat de classificatie iets anders uitwijst.
 
@@ -49,7 +49,7 @@ Het controlepad is onderdeel van de oplevering, geen beleidsvoetnoot:
 - **logging van menselijke beslissingen** (wie beoordeelde, wat wijzigde, wanneer) voor auditability;
 - heldere **verantwoordelijkheden** — nooit één persoon voor de volledige controle. Leg in een RACI/VERI-matrix vast wie per fase verantwoordelijk is, wie eindverantwoordelijk is voor afwijkend gedrag en wie signalen uit operatie oppakt. Schuif procesverantwoordelijkheid niet af op de individuele beoordelaar.
 
-Leg dit alles vast in `templates/human-oversight-plan.md` (dit voedt ook sectie 5 van het toetsingsdossier uit `skill-iama`).
+Leg dit alles vast in `templates/human-oversight-plan.md` (dit voedt ook sectie 5 van het toetsingsdossier uit `iama`).
 
 ## Noem het niet af zonder controlepad
 

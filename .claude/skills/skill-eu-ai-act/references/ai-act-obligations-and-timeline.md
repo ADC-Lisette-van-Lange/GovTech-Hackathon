@@ -16,7 +16,7 @@ Lees dit om te bepalen waaraan hoog-risico en beperkt-risico systemen moeten vol
 
 - **Art. 16–18 — Providers.** Borgen de eisen uit art. 9–15; onderhouden een **kwaliteitsmanagementsysteem** (art. 17) en **technische documentatie** (art. 18); doorlopen een **conformiteitsbeoordeling** en brengen **CE-markering** aan.
 - **Art. 26 — Deployers.** Gebruiken het systeem volgens instructies; borgen menselijk toezicht in de praktijk; monitoren de werking; bewaren logs; schorten gebruik op en melden risico's of ernstige incidenten; werken samen met toezichthouders.
-- **Art. 27 — Grondrechteneffectbeoordeling (FRIA).** **Deployers in de publieke sector** (en private partijen die publieke diensten leveren, plus bepaalde deployers in krediet en verzekeringen) moeten **vóór eerste gebruik** een FRIA uitvoeren en de uitkomst **melden aan de markttoezichthouder**. → afhandeling via `skill-iama`.
+- **Art. 27 — Grondrechteneffectbeoordeling (FRIA).** **Deployers in de publieke sector** (en private partijen die publieke diensten leveren, plus bepaalde deployers in krediet en verzekeringen) moeten **vóór eerste gebruik** een FRIA uitvoeren en de uitkomst **melden aan de markttoezichthouder**. → afhandeling via `iama`.
 - **Art. 49 — Registratie.** Providers registreren hoog-risico systemen in de **EU-database**; publieke deployers registreren ook hun gebruik.
 
 ## Transparantie bij beperkt risico — artikel 50

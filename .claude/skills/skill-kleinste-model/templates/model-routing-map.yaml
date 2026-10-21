@@ -57,8 +57,8 @@ tasks:
     difficulty: "diepe redenering, open output, hogere inzet, laag volume"
     chosen_route: "large"
     eval_bar: "<definieer kwaliteitsdrempel; overweeg menselijke review voor beslissingen>"
-    escalation: "beslissingen die een persoon raken -> human-in-the-loop (zie skill-IAMA)"
-    notes: "Raken deze uitkomsten rechten of uitkeringen, controleer dan ai-act-high-risk en skill-IAMA."
+    escalation: "beslissingen die een persoon raken -> human-in-the-loop (zie iama)"
+    notes: "Raken deze uitkomsten rechten of uitkeringen, controleer dan ai-act-high-risk en iama."
     last_reviewed: "<YYYY-MM-DD>"
 
 # routing_strategy: "select-then-route"   # of "cascade" (eerst klein, terugvallen bij laag vertrouwen)

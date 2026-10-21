@@ -15,7 +15,7 @@ Kies één centrale plek voor traces, logs en evaluatiescores. Koppel al je LLM-
 - **Langfuse** is het aanbevolen startpunt: volledig self-hostable (AVG-vriendelijk), open-source, en integreert met alle grote frameworks (LangChain, LlamaIndex, OpenAI SDK, Anthropic SDK). Vergelijk met **LangWatch** als alternatief voor jouw organisatieprofiel.
 - Leg per aanroep vast: prompt (versie), model, parameters (temperature, top_p), inputtokens, outputtokens, latency, en de uiteindelijke score.
 - Gebruik **MLflow** als je naast tracing ook experiment-tracking en een modelregistry nodig hebt — met name bij fine-tuning of wanneer reproduceerbaarheid en auditability eisen zijn.
-- Zorg dat de hub volledig losgekoppeld is van de productiedatabase met persoonsgegevens. Tracedata is zelf ook een gegevenstype — pas dataminimalisatie toe (zie ook `skill-privacy-anonymisation`).
+- Zorg dat de hub volledig losgekoppeld is van de productiedatabase met persoonsgegevens. Tracedata is zelf ook een gegevenstype — pas dataminimalisatie toe (zie ook `privacy-anonimisering`).
 
 ## Stap 2 — Bewijk kwaliteit continu met RAGAS en LLM-as-a-judge
 
@@ -42,7 +42,7 @@ Tokenkosten zijn onzichtbaar totdat ze op de factuur staan. Implementeer proacti
 - Stel **tokenbudgetten per team of toepassing** in — niet één globale limiet. Een chatbot voor burgers en een batchproces voor beleid verdienen aparte budgetten.
 - Configureer alerts bij 70%, 90% en 100% van het maandbudget.
 - Log inputtokens en outputtokens afzonderlijk per aanroep — outputtokens zijn doorgaans duurder en beter te optimaliseren (kortere systeemprompts, striktere max_tokens).
-- Evalueer regelmatig of een kleinere of goedkopere modelvariant dezelfde kwaliteitsscores haalt (zie ook `skill-kleinste-model`).
+- Evalueer regelmatig of een kleinere of goedkopere modelvariant dezelfde kwaliteitsscores haalt (zie ook `kleinste-model-per-taak`).
 
 ## Stap 4 — Centraliseer logging en tracing
 
@@ -56,7 +56,7 @@ Tokenkosten zijn onzichtbaar totdat ze op de factuur staan. Implementeer proacti
 Offline evaluatie meet op bekende vragen; online monitoring vangt het onbekende:
 
 - Verzamel negatieve gebruikerssignalen (duim omlaag, afgewezen antwoord, klacht via medewerker) en label ze.
-- Voeg gelabelde mislukte cases toe aan de **golden dataset** van de RAG-evaluatieskill (`skill-rag-evaluatie`) — een evaluatieset die niet groeit met de werkelijkheid is binnen drie maanden verouderd.
+- Voeg gelabelde mislukte cases toe aan de **golden dataset** van de RAG-evaluatieskill (`rag-evaluatie`) — een evaluatieset die niet groeit met de werkelijkheid is binnen drie maanden verouderd.
 - Plan een maandelijkse kwaliteitsreview: bekijk de laagst scorende traces, analyseer patronen, en vertaal bevindingen naar promptverbeteringen of kennisbankupdates.
 
 ## Wat te vermijden
@@ -85,7 +85,7 @@ Offline evaluatie meet op bekende vragen; online monitoring vangt het onbekende:
 
 ## Samenhang met andere skills
 
-- **`skill-rag-evaluatie`** — deze skill richt zich op operationele monitoring in productie; skill-rag-evaluatie behandelt offline evaluatie en de opbouw van een golden dataset vóór go-live. Gebruik beide.
-- **`skill-kleinste-model`** — kostenmonitoring (stap 3) levert de input om te beslissen of een kleiner model ingezet kan worden.
-- **`skill-privacy-anonymisation`** — tracedata en logs mogen geen persoonsgegevens bevatten; de laagscheiding uit de privacy-skill geldt ook voor de observability-hub.
-- **`skill-human-in-the-loop`** — LLM-judges markeren twijfelgevallen voor menselijke review; de escalatiestructuur uit de human-in-the-loop skill bepaalt wie die review doet.
+- **`rag-evaluatie`** — deze skill richt zich op operationele monitoring in productie; rag-evaluatie behandelt offline evaluatie en de opbouw van een golden dataset vóór go-live. Gebruik beide.
+- **`kleinste-model-per-taak`** — kostenmonitoring (stap 3) levert de input om te beslissen of een kleiner model ingezet kan worden.
+- **`privacy-anonimisering`** — tracedata en logs mogen geen persoonsgegevens bevatten; de laagscheiding uit de privacy-skill geldt ook voor de observability-hub.
+- **`menselijke-controle`** — LLM-judges markeren twijfelgevallen voor menselijke review; de escalatiestructuur uit de human-in-the-loop skill bepaalt wie die review doet.
